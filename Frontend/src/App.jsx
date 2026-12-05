@@ -1,0 +1,93 @@
+import React from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+
+import Home from "./Pages/Home";
+import UploadAudio from "./Pages/Protected/UploadAudio";
+import Header from "./components/Header";
+import StarBackground from "./components/StartBackGround";
+import RequirementReview from "./Pages/Protected/Dashboard/RequirementReview";
+import GetStarted from "./Pages/Get-Started";
+import SelectMode from "./Pages/Protected/Select-Mode";
+import TestMeeting from "./Pages/Protected/Test-Meeting";
+import ProjectDashboard from "./Pages/Protected/Dashboard/Project-Dashboard";
+import UserPage from "./Pages/Protected/User/User-Page";
+import Footer from "./components/Footer";
+
+import { NotificationProvider } from "./context/NotificationContext";
+import NotificationToast from "./components/Notifications/NotificationToast";
+import { Toaster } from "react-hot-toast";
+
+function AppLayout() {
+  const location = useLocation();
+
+  // Pages where we suppress the shared shell (Header / StarBackground / Footer)
+  const isMeetingUI        = location.pathname === "/test-meeting";
+  const isUserDashboard    = location.pathname === "/user-dashboard";
+  const isProjectDashboard = location.pathname.startsWith("/project-dashboard");
+
+  return (
+    <>
+      <Toaster
+        position="top-right"
+        containerStyle={{ zIndex: 999999 }}
+        toastOptions={{
+          style: {
+            background: "#0B0F1E",
+            color: "#ffffff",
+            border: "1px solid rgba(34, 211, 238, 0.3)",
+            boxShadow: "0 0 25px rgba(0, 0, 0, 0.8)",
+            fontSize: "13px",
+            borderRadius: "12px",
+          },
+        }}
+      />
+      <NotificationToast />
+      {!isMeetingUI && !isProjectDashboard && <StarBackground />}
+      {!isMeetingUI && !isProjectDashboard && <Header />}
+
+      <Routes>
+        {/* ── Public ────────────────────────────────────────────────── */}
+        <Route path="/"             element={<Home />} />
+        <Route path="/upload-audio" element={<UploadAudio />} />
+        <Route path="/get-started"  element={<GetStarted />} />
+        <Route path="/select-mode"  element={<SelectMode />} />
+        <Route path="/test-meeting" element={<TestMeeting />} />
+
+        {/* ── Protected — Dashboard ─────────────────────────────────── */}
+        <Route path="/user"                         element={<UserPage />} />
+        <Route path="/project-dashboard"            element={<ProjectDashboard />} />
+        <Route path="/project-dashboard/:projectId" element={<ProjectDashboard />} />
+
+        {/* ── Protected — Requirements Review (Agent 1) ────────────── */}
+        <Route
+          path="/requirements-review/:meetingId"
+          element={<RequirementReview />}
+        />
+        <Route
+          path="/project/:projectId/upload"
+          element={<UploadAudio />}
+        />
+        <Route
+          path="/project/:projectId/requirements-review/:meetingId"
+          element={<RequirementReview />}
+        />
+      </Routes>
+
+      {!isMeetingUI && !isUserDashboard && !isProjectDashboard && (
+        <Footer />
+      )}
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <NotificationProvider>
+        <AppLayout />
+      </NotificationProvider>
+    </BrowserRouter>
+  );
+}
+
+export default App;
