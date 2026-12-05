@@ -1,4 +1,4 @@
-# Notification Service
+# ReqIntel — Notification Service
 
 Standalone FastAPI real-time notification and Server-Sent Events (SSE) service backed by Neon Postgres.
 

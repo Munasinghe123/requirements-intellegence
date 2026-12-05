@@ -44,7 +44,7 @@ export function NotificationProvider({ children }) {
 
           // Trigger a custom event in case active dashboards want to react
           window.dispatchEvent(
-            new CustomEvent("sysdesign:new-notification", { detail: newestUnread })
+            new CustomEvent("reqintel:new-notification", { detail: newestUnread })
           );
         }
       }
@@ -103,7 +103,7 @@ export function NotificationProvider({ children }) {
 
           // Dispatch custom event for dashboard/other listeners
           window.dispatchEvent(
-            new CustomEvent("sysdesign:new-notification", { detail: newNotif })
+            new CustomEvent("reqintel:new-notification", { detail: newNotif })
           );
         } else if (payload.event_type === "READ_UPDATE") {
           if (payload.notification_id) {

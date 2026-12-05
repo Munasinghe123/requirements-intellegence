@@ -8,6 +8,11 @@ import * as THREE from 'three';
 
 function ShootingStar() {
   const starRef = useRef();
+  const [initialPosition] = useState(() => [
+    (Math.random() - 0.5) * 50,
+    (Math.random() - 0.5) * 50,
+    (Math.random() - 0.5) * 50,
+  ]);
   const [velocity] = useState(() => new THREE.Vector3(
     (Math.random() - 0.5) * 1.5,
     (Math.random() - 0.5) * 1.5,
@@ -33,47 +38,37 @@ function ShootingStar() {
   });
 
   return (
-    <mesh ref={starRef} position={[
-      (Math.random() - 0.5) * 50,
-      (Math.random() - 0.5) * 50,
-      (Math.random() - 0.5) * 50
-    ]}>
+    <mesh ref={starRef} position={initialPosition}>
       <sphereGeometry args={[0.08, 8, 8]} />
       <meshBasicMaterial color="white" transparent opacity={1} />
     </mesh>
   );
 }
 
-export default function StarBackground() {
+export default function StarBackground({ starCount = 8000, shootingStars = 3 }) {
   return (
-    <Canvas
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        height: '100vh',
-        width: '100vw',
-        zIndex: -1,
-        pointerEvents: 'none',
-        background: '#05050f'
-      }}
-      camera={{ position: [0, 0, 1] }}
+    <div
+      className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
+      style={{ background: "#05050f" }}
     >
+      <Canvas
+        style={{ width: "100%", height: "100%" }}
+        camera={{ position: [0, 0, 1] }}
+      >
+        <Stars
+          radius={100}
+          depth={50}
+          count={starCount}
+          factor={4}
+          saturation={0}
+          fade
+          speed={1}
+        />
 
-      <Stars
-        radius={100}
-        depth={50}
-        count={8000}
-        factor={4}
-        saturation={0}
-        fade
-        speed={1}
-      />
-
-      <ShootingStar />
-      <ShootingStar />
-      <ShootingStar />
-
-    </Canvas>
+        {Array.from({ length: shootingStars }).map((_, idx) => (
+          <ShootingStar key={idx} />
+        ))}
+      </Canvas>
+    </div>
   );
 }

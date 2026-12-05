@@ -61,9 +61,9 @@ export default function ProjectDashboard() {
       }
     };
 
-    window.addEventListener("sysdesign:open-client-review", handleOpenReview);
+    window.addEventListener("reqintel:open-client-review", handleOpenReview);
     return () => {
-      window.removeEventListener("sysdesign:open-client-review", handleOpenReview);
+      window.removeEventListener("reqintel:open-client-review", handleOpenReview);
     };
   }, [projectId]);
 
@@ -101,7 +101,7 @@ export default function ProjectDashboard() {
     const handleNewNotification = () => {
       fetchProjects();
     };
-    window.addEventListener("sysdesign:new-notification", handleNewNotification);
+    window.addEventListener("reqintel:new-notification", handleNewNotification);
 
     // Refresh when user returns to this tab
     const handleVisibility = () => {
@@ -112,7 +112,7 @@ export default function ProjectDashboard() {
     document.addEventListener("visibilitychange", handleVisibility);
 
     return () => {
-      window.removeEventListener("sysdesign:new-notification", handleNewNotification);
+      window.removeEventListener("reqintel:new-notification", handleNewNotification);
       document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, [currentUser?.id, currentUser?.role, dispatch]);

@@ -123,7 +123,7 @@ export default function RequirementReview() {
 
           <p className="text-gray-300 text-sm leading-relaxed max-w-3xl">
             This is the software requirements specification package extracted by{" "}
-            <strong>Requirements Intelligence</strong>. Review all functional requirements,
+            <strong>ReqIntel</strong>. Review all functional requirements,
             quality attributes, external interfaces, and constraints, or submit refinements
             before final approval.
           </p>

@@ -1,13 +1,16 @@
 import React from "react";
 import Logo from "../Images/logo.png";
+import StarBackground from "./StartBackGround";
 
 import { Link } from "react-router-dom";
 
 function Footer() {
   return (
-    <footer className="relative w-full text-gray-400 border-t rounded-t-4xl  border-white/30">
+    <footer className="relative w-full overflow-hidden text-gray-400 border-t rounded-t-4xl border-white/30">
+      <StarBackground starCount={2500} shootingStars={2} />
+
       {/* Main footer */}
-      <div className="w-full px-20 lg:px-30 py-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div className="relative z-10 w-full px-20 lg:px-30 py-10 flex flex-col lg:flex-row items-center justify-between gap-8">
         {/* Brand */}
         <Link to="/" className="flex items-center gap-2">
           <div className="w-32 h-32  rounded-2xl flex items-center justify-center ">
@@ -41,8 +44,8 @@ function Footer() {
       </div>
 
       {/* Bottom */}
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white">
-        © 2026 SystemDesign. All rights reserved.
+      <div className="relative z-10 border-t border-white/10 py-4 text-center text-xs text-white">
+        © 2026 ReqIntel. All rights reserved.
       </div>
     </footer>
   );

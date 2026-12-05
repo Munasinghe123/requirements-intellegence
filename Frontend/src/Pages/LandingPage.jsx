@@ -1,28 +1,63 @@
-import React from "react";
+import React, { useState } from "react";
 import { UserRound } from "lucide-react";
-import roboImage from "../Images/hero.png";
+import audio from "../Images/audio.png";
 import { useNavigate } from "react-router-dom";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import toast from "react-hot-toast";
+import { authApi } from "../api/api";
+import { loginSuccess } from "../Redux/UserSlice";
 import { decideRoute } from "../components/DecideRoute";
+import StarBackground from "../components/StartBackGround";
 
 function LandingPage() {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const [guestLoading, setGuestLoading] = useState(false);
 
   const isAuthenticated = useSelector((state) => state.user.isAuthenticated);
   const user = useSelector((state) => state.user.userInfo);
 
+  const handleGuestLogin = async () => {
+    if (guestLoading) return;
+    try {
+      setGuestLoading(true);
+      const response = await authApi.post("/auth/guest");
+      dispatch(loginSuccess(response.data));
+      toast.success("Signed in as Guest!");
+      navigate(decideRoute(response.data.user));
+    } catch (error) {
+      const message =
+        error.response?.data?.detail ||
+        error.response?.data?.error ||
+        "Unable to start guest session";
+      toast.error(message);
+    } finally {
+      setGuestLoading(false);
+    }
+  };
+
   return (
-    <div className="hero relative h-screen w-full grid grid-cols-2 bg-transparent z-0  xl:pl-30">
-      <div className="relative h-full flex items-start justify-center flex-col space-y-10 ">
+    <div className="hero relative h-screen w-full grid grid-cols-2 bg-transparent z-0 xl:pl-30 overflow-hidden">
+      <StarBackground />
+
+      {/* Subtle top-left diagonal light beam */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-16 z-[1] h-[850px] w-[200px] origin-top-left -rotate-[38deg] bg-gradient-to-b from-cyan-300/20 via-cyan-300/10 to-transparent blur-[65px]"
+      />
+
+      <div className="relative z-10 h-full flex items-start justify-center flex-col space-y-10 ">
         <div className="space-y-10  mt-10">
           <div className="space-y-3">
             <h1
-              className="text-white text-7xl uppercase font-bold"
+              className="text-white uppercase font-bold leading-tight"
               style={{ fontFamily: "Orbitron, sans-serif" }}
             >
-              From <span className="text-cyan-300">Conversations</span> to{" "}
-              <span className="text-cyan-300">Requirements</span>
+              <span className="block text-6xl whitespace-nowrap">From Raw</span>
+              <span className="block text-7xl text-cyan-300 mb-8">Conversations</span>
+              <span className="block text-6xl whitespace-nowrap">To Structured</span>
+              <span className="block text-7xl text-cyan-300">Requirements</span>
             </h1>
 
             <div className="bg-cyan-300/65 w-30 h-0.5 ml-1" />
@@ -84,8 +119,9 @@ function LandingPage() {
                 </button>
               ) : (
                 <button
-                  onClick={() => navigate("/get-started")}
-                  className="relative w-[200px] h-[40px] transition-transform active:scale-95 cursor-pointer"
+                  onClick={handleGuestLogin}
+                  disabled={guestLoading}
+                  className="relative w-[220px] h-[40px] transition-transform active:scale-95 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                   style={{
                     animation: "subtlePulse 2s infinite ease-in-out",
                   }}
@@ -123,9 +159,9 @@ function LandingPage() {
                     />
                   </svg>
 
-                  <span className="relative z-10 flex h-full items-center justify-center gap-2 uppercase font-semibold text-black">
+                  <span className="relative z-10 flex h-full items-center justify-center gap-2 uppercase font-semibold text-black text-sm">
                     <UserRound size={17} strokeWidth={2.5} />
-                    Get Started
+                    {guestLoading ? "Entering..." : "Try as Guest"}
                   </span>
                 </button>
               )}
@@ -152,16 +188,16 @@ function LandingPage() {
         </div>
       </div>
 
-      <div className=" h-[90%] absolute bottom-0 right-30">
+      <div className="h-[90%] absolute bottom-0 right-30 z-[1]">
         {/* Cyan glow */}
         <div
-          className="absolute bottom-0 -right-10 translate-y-1/2 w-[500px]  h-[1000px]
+          className="absolute bottom-10 -right-10 translate-y-1/2 w-[500px]  h-[1000px]
           rounded-full bg-cyan-300/20 blur-[100px] pointer-events-none"
         />
 
         <img
-          src={roboImage}
-          className="relative z-10 w-full h-full object-contain"
+          src={audio}
+          className="relative z-10 -right-20 w-full h-full object-contain"
           alt="AI robot"
         />
       </div>

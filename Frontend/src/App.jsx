@@ -4,7 +4,6 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Home from "./Pages/Home";
 import UploadAudio from "./Pages/Protected/UploadAudio";
 import Header from "./components/Header";
-import StarBackground from "./components/StartBackGround";
 import RequirementReview from "./Pages/Protected/Dashboard/RequirementReview";
 import GetStarted from "./Pages/Get-Started";
 import SelectMode from "./Pages/Protected/Select-Mode";
@@ -42,7 +41,6 @@ function AppLayout() {
         }}
       />
       <NotificationToast />
-      {!isMeetingUI && !isProjectDashboard && <StarBackground />}
       {!isMeetingUI && !isProjectDashboard && <Header />}
 
       <Routes>

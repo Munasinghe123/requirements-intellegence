@@ -1,4 +1,4 @@
-# Auth Service
+# ReqIntel — Auth Service
 
 Standalone FastAPI authentication service handling user registration, login, and JWT verification against the shared Neon Postgres database.
 
@@ -6,6 +6,7 @@ Standalone FastAPI authentication service handling user registration, login, and
 
 - `POST /register` — Register a new user
 - `POST /login` — Authenticate and issue JWT access token
+- `POST /auth/guest` — Start a guest session with a real guest user and JWT token
 - `GET /auth/me` — Verify Bearer JWT and return current user claims
 - `GET /health` — Service health check
 

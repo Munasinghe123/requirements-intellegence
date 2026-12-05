@@ -58,8 +58,8 @@ def transcribe_audio(file_path: str) -> list[dict]:
             headers = {
                 "Authorization": f"Bearer {api_key}",
                 "Content-Type": "application/json",
-                "HTTP-Referer": "https://sysdesign.research",
-                "X-Title": "SysDesign-Agent1",
+                "HTTP-Referer": "https://reqintel.app",
+                "X-Title": "ReqIntel-Agent",
             }
 
             resp = requests.post(

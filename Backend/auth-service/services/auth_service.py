@@ -1,4 +1,5 @@
 import os
+import secrets
 import uuid
 from datetime import datetime, timedelta, timezone
 
@@ -112,6 +113,70 @@ async def login_user(email: str, password: str):
             "name": user["name"],
             "email": user["email"],
             "role": user["role"],
+        }
+    }
+    if token:
+        response["access_token"] = token
+        response["token_type"] = "bearer"
+
+    return response
+
+
+GUEST_EMAIL = os.getenv("GUEST_USER_EMAIL", "guest@reqintel.app").strip().lower()
+GUEST_NAME = os.getenv("GUEST_USER_NAME", "Guest User").strip()
+
+
+async def login_guest_user():
+    if db.pool is None:
+        raise HTTPException(status_code=503, detail="Database connection unavailable")
+
+    select_query = """
+        SELECT id, name, email, role
+        FROM users
+        WHERE email = $1
+    """
+
+    insert_query = """
+        INSERT INTO users (
+            id,
+            name,
+            email,
+            password_hash,
+            role
+        )
+        VALUES ($1, $2, $3, $4, $5)
+        ON CONFLICT (email) DO NOTHING
+        RETURNING id, name, email, role;
+    """
+
+    async with db.pool.acquire() as connection:
+        user = await connection.fetchrow(select_query, GUEST_EMAIL)
+
+        if user is None:
+            random_password_hash = password_hash.hash(secrets.token_urlsafe(32))
+            user = await connection.fetchrow(
+                insert_query,
+                uuid.uuid4(),
+                GUEST_NAME,
+                GUEST_EMAIL,
+                random_password_hash,
+                "USER",
+            )
+            if user is None:
+                user = await connection.fetchrow(select_query, GUEST_EMAIL)
+
+    if user is None:
+        raise HTTPException(status_code=500, detail="Failed to initialize guest session")
+
+    token = create_access_token(str(user["id"]), user["role"])
+
+    response = {
+        "user": {
+            "id": str(user["id"]),
+            "name": user["name"],
+            "email": user["email"],
+            "role": user["role"],
+            "is_guest": True,
         }
     }
     if token:

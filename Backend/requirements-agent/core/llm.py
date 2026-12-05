@@ -3,7 +3,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 
-# Load .env searching up from local service to sysdesign and workspace root
+# Load .env searching up from local service to workspace root
 _base = Path(__file__).resolve()
 for parent in [_base.parent, _base.parents[1], _base.parents[2], _base.parents[3]]:
     env_file = parent / ".env"

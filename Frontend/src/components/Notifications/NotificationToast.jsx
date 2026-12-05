@@ -22,7 +22,7 @@ export default function NotificationToast() {
   const isMeetingReady = toastNotification.type === "MEETING_READY";
   const roomName =
     toastNotification.room_name ||
-    (toastNotification.project_id ? `proj-${toastNotification.project_id.slice(0, 8)}` : "sysdesign-room");
+    (toastNotification.project_id ? `proj-${toastNotification.project_id.slice(0, 8)}` : "reqintel-room");
   const meetingUrl = toastNotification.project_id
     ? `${window.location.origin}/test-meeting?projectId=${toastNotification.project_id}&room=${encodeURIComponent(
         roomName

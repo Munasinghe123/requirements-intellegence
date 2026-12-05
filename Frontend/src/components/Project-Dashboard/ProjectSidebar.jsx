@@ -67,7 +67,7 @@ export default function ProjectSidebar({
             onClick={() => navigate("/project-dashboard")}
             className="flex items-center gap-2 cursor-pointer overflow-hidden"
           >
-            <img src={logo} alt="SysDesign" className="h-10 object-contain" />
+            <img src={logo} alt="ReqIntel" className="h-10 object-contain" />
           </div>
         )}
 

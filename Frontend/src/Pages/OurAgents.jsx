@@ -59,7 +59,7 @@ function OurAgents({ className }) {
         className="text-white text-5xl md:text-7xl uppercase font-bold w-full text-center pt-16 px-4"
         style={{ fontFamily: "Orbitron, sans-serif" }}
       >
-        Requirements <span className="text-cyan-300">Intelligence</span>
+        Req<span className="text-cyan-300">Intel</span> Agent
       </h1>
 
       <section id="about" className="relative px-5 py-16">
@@ -77,7 +77,7 @@ function OurAgents({ className }) {
           >
             <img
               src={requirements}
-              alt="Requirements Intelligence Agent"
+              alt="ReqIntel Agent"
               className="
                 relative z-10
                 w-44 h-44
@@ -92,7 +92,7 @@ function OurAgents({ className }) {
               <h2
                 className="font-['Orbitron'] text-2xl md:text-3xl font-bold tracking-[0.15em] text-white uppercase"
               >
-                Requirements Intelligence Agent
+                ReqIntel — Requirements Intelligence Agent
               </h2>
 
               <p className="text-cyan-100/75 leading-relaxed text-base">

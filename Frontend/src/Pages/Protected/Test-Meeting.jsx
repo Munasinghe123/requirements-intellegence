@@ -375,7 +375,7 @@ function MeetingRoomInner({
                 className="text-lg font-bold tracking-wider text-white uppercase"
                 style={{ fontFamily: "Orbitron, sans-serif" }}
               >
-                SYS<span className="text-cyan-400">DESIGN</span> // LIVE MEETING
+                REQ<span className="text-cyan-400">INTEL</span> // LIVE MEETING
               </h1>
             </div>
 
@@ -667,7 +667,7 @@ export default function TestMeeting() {
 
   const queryParams = new URLSearchParams(location.search);
   const projectId = location.state?.projectId || queryParams.get("projectId") || "";
-  const roomParam = queryParams.get("room") || (projectId ? `proj-${projectId.slice(0, 8)}` : "sysdesign-room");
+  const roomParam = queryParams.get("room") || (projectId ? `proj-${projectId.slice(0, 8)}` : "reqintel-room");
   const currentUser = useSelector((state) => state.user.userInfo);
   const roleQuery = queryParams.get("role") || location.state?.role;
   const roleParam =
@@ -786,7 +786,7 @@ export default function TestMeeting() {
                 className="text-lg font-bold text-white tracking-wider uppercase"
                 style={{ fontFamily: "Orbitron, sans-serif" }}
               >
-                SYS<span className="text-cyan-400">DESIGN</span> // MEETING
+                REQ<span className="text-cyan-400">INTEL</span> // MEETING
               </h1>
               <p className="text-xs text-slate-400">
                 AI-Powered Requirements Elicitation

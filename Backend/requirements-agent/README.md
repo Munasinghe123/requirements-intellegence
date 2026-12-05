@@ -1,4 +1,4 @@
-# Requirements Agent Service
+# ReqIntel — Requirements Agent Service
 
 Pure Requirements Intelligence FastAPI + LangGraph service organized by capability so each domain module can evolve cleanly into a specialized sub-agent or tool:
 

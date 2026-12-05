@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Logo from "../Images/logo.png";
-import { UserRound, LogOut } from "lucide-react";
-import { Link } from "react-router-dom";
+import { UserRound, LogOut, LogIn } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../Redux/UserSlice";
 import NotificationBell from "./Notifications/NotificationBell";
@@ -11,6 +11,7 @@ function Header() {
   const [profileOpen, setProfileOpen] = useState(false);
 
   const dispatch = useDispatch();
+  const location = useLocation();
 
   const isAuthenticated = useSelector((state) => state.user.isAuthenticated);
   const user = useSelector((state) => state.user.userInfo);
@@ -42,29 +43,41 @@ function Header() {
       <Link to="/">
         <img
           src={Logo}
-          className="h-10 w-10 lg:h-10 lg:w-20 object-contain cursor-pointer"
+          className="h-10 w-10 lg:h-10 lg:w-30 object-contain cursor-pointer"
           alt="logo"
         />
       </Link>
 
       {!isAuthenticated ? (
         /* ---------------- UNAUTHENTICATED ---------------- */
-        <div className="flex items-center gap-6 lg:gap-20 px-6 py-2">
-          <span className="text-white hover:text-cyan-300 transition cursor-pointer">
-            About
-          </span>
+        <div className="flex items-center gap-6 lg:gap-14 py-2">
+          <div className="hidden md:flex items-center gap-6 lg:gap-14">
+            <span className="text-white hover:text-cyan-300 transition cursor-pointer">
+              About
+            </span>
 
-          <span className="text-white hover:text-cyan-300 transition cursor-pointer">
-            Contact
-          </span>
+            <span className="text-white hover:text-cyan-300 transition cursor-pointer">
+              Contact
+            </span>
 
-          <span className="text-white hover:text-cyan-300 transition cursor-pointer">
-            Features
-          </span>
+            <span className="text-white hover:text-cyan-300 transition cursor-pointer">
+              Features
+            </span>
 
-          <span className="text-white hover:text-cyan-300 transition cursor-pointer">
-            Examples
-          </span>
+            <span className="text-white hover:text-cyan-300 transition cursor-pointer">
+              Examples
+            </span>
+          </div>
+
+          {location.pathname !== "/get-started" && (
+            <Link
+              to="/get-started"
+              className="inline-flex items-center gap-2 rounded-full border border-cyan-300 backdrop-blur-md px-6 py-2 text-sm font-semibold tracking-wide text-cyan-300 transition-all duration-300 hover:bg-cyan-400 hover:text-black hover:border-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.5)] cursor-pointer"
+            >
+              <LogIn size={16} />
+              <span>Login</span>
+            </Link>
+          )}
         </div>
       ) : (
         /* ---------------- AUTHENTICATED ---------------- */
