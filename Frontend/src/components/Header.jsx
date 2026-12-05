@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Logo from "../Images/logo.png";
 import { UserRound, LogOut, LogIn } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
@@ -8,7 +8,9 @@ import NotificationBell from "./Notifications/NotificationBell";
 
 function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [profileOpen, setProfileOpen] = useState(false);
+  const lastScrollY = useRef(0);
 
   const dispatch = useDispatch();
   const location = useLocation();
@@ -18,7 +20,19 @@ function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
+      const currentY = window.scrollY;
+      setScrolled(currentY > 10);
+
+      if (currentY <= 80) {
+        setVisible(true);
+      } else if (currentY - lastScrollY.current > 6) {
+        setVisible(false);
+        setProfileOpen(false);
+      } else if (lastScrollY.current - currentY > 6) {
+        setVisible(true);
+      }
+
+      lastScrollY.current = currentY;
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -35,9 +49,10 @@ function Header() {
     <div
       className={`fixed top-0 left-0 w-full
         flex items-center justify-between
-        px-6 lg:px-30 z-20 py-2
-        transition-colors duration-300
-        ${scrolled ? "bg-black/30 backdrop-blur-md" : "bg-transparent"}`}
+        px-6 lg:px-30 z-30 py-2
+        transition-all duration-300 ease-out
+        ${visible ? "translate-y-0" : "-translate-y-full"}
+        ${scrolled ? "bg-black/40 backdrop-blur-md border-b border-white/10" : "bg-transparent"}`}
     >
       {/* Logo */}
       <Link to="/">
@@ -72,9 +87,13 @@ function Header() {
           {location.pathname !== "/get-started" && (
             <Link
               to="/get-started"
-              className="inline-flex items-center gap-2 rounded-full border border-cyan-300 backdrop-blur-md px-6 py-2 text-sm font-semibold tracking-wide text-cyan-300 transition-all duration-300 hover:bg-cyan-400 hover:text-black hover:border-cyan-300 hover:shadow-[0_0_20px_rgba(34,211,238,0.5)] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full px-6 py-2 text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_20px_rgba(34,211,238,0.55)] active:scale-95 cursor-pointer"
+              style={{
+                background:
+                  "linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)",
+              }}
             >
-              <LogIn size={16} />
+              <LogIn size={16} strokeWidth={2.5} />
               <span>Login</span>
             </Link>
           )}

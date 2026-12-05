@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { UserRound } from "lucide-react";
+import hero from "../Images/hero.png";
 import audio from "../Images/audio.png";
+import heroTextImage from "../Images/hero-text-image.jpg";
 import { useNavigate } from "react-router-dom";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { useSelector, useDispatch } from "react-redux";
@@ -51,13 +53,25 @@ function LandingPage() {
         <div className="space-y-10  mt-10">
           <div className="space-y-3">
             <h1
-              className="text-white uppercase font-bold leading-tight"
+              className="text-white uppercase font-bold leading-tight space-y-2"
               style={{ fontFamily: "Orbitron, sans-serif" }}
             >
-              <span className="block text-6xl whitespace-nowrap">From Raw</span>
-              <span className="block text-7xl text-cyan-300 mb-8">Conversations</span>
-              <span className="block text-6xl whitespace-nowrap">To Structured</span>
-              <span className="block text-7xl text-cyan-300">Requirements</span>
+              <span className="block text-5xl xl:text-6xl whitespace-nowrap">
+                Turn <span className="text-cyan-300">Meetings</span>
+              </span>
+              <span className="flex items-center gap-4 text-5xl xl:text-6xl whitespace-nowrap">
+                <span>Into Clear</span>
+                <span className="inline-flex h-11 w-36 xl:h-14 xl:w-48 items-center justify-center overflow-hidden rounded-full  bg-black px-2 shadow-[0_0_22px_rgba(34,211,238,0.3)]">
+                  <img
+                    src={heroTextImage}
+                    alt="Voice to requirements"
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+              </span>
+              <span className="block text-6xl xl:text-7xl text-cyan-300">
+                Requirements
+              </span>
             </h1>
 
             <div className="bg-cyan-300/65 w-30 h-0.5 ml-1" />
@@ -66,103 +80,35 @@ function LandingPage() {
           <div className="space-y-7 mt-14">
             <p className="text-white max-w-md text-base leading-relaxed">
               Transform live meetings, audio recordings, and raw documents into
-              structured, IEEE 29148-verified software requirements without
-              weeks of manual analysis.
+              structured, software requirements without
+              weeks of manual analysis
             </p>
 
-            <div className="flex space-x-10 mt-4">
+            <div className="flex items-center space-x-8 mt-4">
               {isAuthenticated ? (
-                 <button
+                <button
                   onClick={() => navigate(decideRoute(user))}
-                  className="relative w-[200px] h-[40px] transition-transform active:scale-95 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-2.5 text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_24px_rgba(34,211,238,0.55)] active:scale-95 cursor-pointer"
                   style={{
-                    animation: "subtlePulse 2s infinite ease-in-out",
+                    background:
+                      "linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)",
                   }}
                 >
-                  <style>{`
-            @keyframes subtlePulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-            }
-        `}</style>
-
-                  <svg
-                    className="absolute inset-0 w-full h-full overflow-visible pointer-events-none"
-                    viewBox="0 0 275 44"
-                    preserveAspectRatio="none"
-                  >
-                    <defs>
-                      <linearGradient
-                        id="buttonGradient"
-                        x1="0%"
-                        y1="0%"
-                        x2="100%"
-                        y2="0%"
-                      >
-                        <stop offset="0%" stopColor="#FFFFFF" />
-                        <stop offset="20%" stopColor="#B8F6FF" />
-                        <stop offset="50%" stopColor="#2DDCFF" />
-                        <stop offset="80%" stopColor="#139DAF" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M273.034 0.5H48.5337C33.2003 14.8333 2.03368 43.5 0.0336752 43.5H231.034L273.034 0.5Z"
-                      fill="url(#buttonGradient)"
-                      stroke="url(#buttonGradient)"
-                    />
-                  </svg>
-
-                  <span className="relative z-10 flex h-full items-center justify-center gap-2 uppercase font-semibold text-black">
-                    <UserRound size={17} strokeWidth={2.5} />
-                    Dashboard
-                  </span>
+                  <UserRound size={17} strokeWidth={2.5} />
+                  <span>Dashboard</span>
                 </button>
               ) : (
                 <button
                   onClick={handleGuestLogin}
                   disabled={guestLoading}
-                  className="relative w-[220px] h-[40px] transition-transform active:scale-95 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-2.5 text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_24px_rgba(34,211,238,0.55)] active:scale-95 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                   style={{
-                    animation: "subtlePulse 2s infinite ease-in-out",
+                    background:
+                      "linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)",
                   }}
                 >
-                  <style>{`
-            @keyframes subtlePulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-            }
-        `}</style>
-
-                  <svg
-                    className="absolute inset-0 w-full h-full overflow-visible pointer-events-none"
-                    viewBox="0 0 275 44"
-                    preserveAspectRatio="none"
-                  >
-                    <defs>
-                      <linearGradient
-                        id="buttonGradient"
-                        x1="0%"
-                        y1="0%"
-                        x2="100%"
-                        y2="0%"
-                      >
-                        <stop offset="0%" stopColor="#FFFFFF" />
-                        <stop offset="20%" stopColor="#B8F6FF" />
-                        <stop offset="50%" stopColor="#2DDCFF" />
-                        <stop offset="80%" stopColor="#139DAF" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M273.034 0.5H48.5337C33.2003 14.8333 2.03368 43.5 0.0336752 43.5H231.034L273.034 0.5Z"
-                      fill="url(#buttonGradient)"
-                      stroke="url(#buttonGradient)"
-                    />
-                  </svg>
-
-                  <span className="relative z-10 flex h-full items-center justify-center gap-2 uppercase font-semibold text-black text-sm">
-                    <UserRound size={17} strokeWidth={2.5} />
-                    {guestLoading ? "Entering..." : "Try as Guest"}
-                  </span>
+                  <UserRound size={17} strokeWidth={2.5} />
+                  <span>{guestLoading ? "Entering..." : "Try as Guest"}</span>
                 </button>
               )}
 
@@ -196,10 +142,43 @@ function LandingPage() {
         />
 
         <img
-          src={audio}
-          className="relative z-10 -right-20 w-full h-full object-contain"
+          src={hero}
+          className="relative z-10 -right-10 w-full h-full object-contain"
           alt="AI robot"
         />
+      </div>
+
+      {/* Floating Glassmorphism Marketing Stat Card (right-aligned with Header Login button) */}
+      <div className="absolute bottom-4 right-6 lg:right-30 z-20 w-[310px] rounded-2xl border border-cyan-300/30 bg-white/[0.06] p-5 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_30px_rgba(34,211,238,0.15),inset_0_1px_0_rgba(255,255,255,0.2)]">
+        {/* Subtle top specular rim */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/75 to-transparent"
+        />
+
+        <div className="grid grid-cols-[1fr_auto] items-center gap-4">
+          {/* Left Column (Primary Stat) */}
+          <div className="min-w-0">
+            <span
+              className="block text-5xl xl:text-6xl font-bold leading-none tracking-tight bg-gradient-to-r from-[#04151F] via-[#083344] to-[#0E7490] bg-clip-text text-transparent drop-shadow-[0_1px_1px_rgba(255,255,255,0.2)]"
+              style={{ fontFamily: "Orbitron, sans-serif" }}
+            >
+              10x
+            </span>
+            <h3 className="mt-2.5 text-xs font-semibold uppercase tracking-wider text-white/90">
+              Faster Spec Delivery
+            </h3>
+          </div>
+
+          {/* Right Column (Compact Visual) */}
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border border-cyan-300/20 bg-black/30 p-1.5">
+            <img
+              src={audio}
+              alt="Audio intelligence"
+              className="h-full w-full object-contain"
+            />
+          </div>
+        </div>
       </div>
     </div>
   );
