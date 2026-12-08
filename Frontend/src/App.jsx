@@ -1,11 +1,11 @@
 import React from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
-import Home from "./Pages/Home";
+import Home from "./Pages/Open/Home";
 import UploadAudio from "./Pages/Protected/UploadAudio";
 import Header from "./components/Header";
 import RequirementReview from "./Pages/Protected/Dashboard/RequirementReview";
-import GetStarted from "./Pages/Get-Started";
+import GetStarted from "./Pages/Open/Get-Started";
 import SelectMode from "./Pages/Protected/Select-Mode";
 import TestMeeting from "./Pages/Protected/Test-Meeting";
 import ProjectDashboard from "./Pages/Protected/Dashboard/Project-Dashboard";
@@ -23,6 +23,8 @@ function AppLayout() {
   const isMeetingUI        = location.pathname === "/test-meeting";
   const isUserDashboard    = location.pathname === "/user-dashboard";
   const isProjectDashboard = location.pathname.startsWith("/project-dashboard");
+  const isHomePage         = location.pathname === "/";
+  const showFooter         = !isMeetingUI && !isUserDashboard && !isProjectDashboard;
 
   return (
     <>
@@ -43,36 +45,40 @@ function AppLayout() {
       <NotificationToast />
       {!isMeetingUI && !isProjectDashboard && <Header />}
 
-      <Routes>
-        {/* ── Public ────────────────────────────────────────────────── */}
-        <Route path="/"             element={<Home />} />
-        <Route path="/upload-audio" element={<UploadAudio />} />
-        <Route path="/get-started"  element={<GetStarted />} />
-        <Route path="/select-mode"  element={<SelectMode />} />
-        <Route path="/test-meeting" element={<TestMeeting />} />
+      <div className={`relative z-10 ${isHomePage ? "" : "bg-[#05050f]"}`}>
+        <Routes>
+          {/* ── Public ────────────────────────────────────────────────── */}
+          <Route path="/"             element={<Home />} />
+          <Route path="/upload-audio" element={<UploadAudio />} />
+          <Route path="/get-started"  element={<GetStarted />} />
+          <Route path="/select-mode"  element={<SelectMode />} />
+          <Route path="/test-meeting" element={<TestMeeting />} />
 
-        {/* ── Protected — Dashboard ─────────────────────────────────── */}
-        <Route path="/user"                         element={<UserPage />} />
-        <Route path="/project-dashboard"            element={<ProjectDashboard />} />
-        <Route path="/project-dashboard/:projectId" element={<ProjectDashboard />} />
+          {/* ── Protected — Dashboard ─────────────────────────────────── */}
+          <Route path="/user"                         element={<UserPage />} />
+          <Route path="/project-dashboard"            element={<ProjectDashboard />} />
+          <Route path="/project-dashboard/:projectId" element={<ProjectDashboard />} />
 
-        {/* ── Protected — Requirements Review (Agent 1) ────────────── */}
-        <Route
-          path="/requirements-review/:meetingId"
-          element={<RequirementReview />}
-        />
-        <Route
-          path="/project/:projectId/upload"
-          element={<UploadAudio />}
-        />
-        <Route
-          path="/project/:projectId/requirements-review/:meetingId"
-          element={<RequirementReview />}
-        />
-      </Routes>
+          {/* ── Protected — Requirements Review (Agent 1) ────────────── */}
+          <Route
+            path="/requirements-review/:meetingId"
+            element={<RequirementReview />}
+          />
+          <Route
+            path="/project/:projectId/upload"
+            element={<UploadAudio />}
+          />
+          <Route
+            path="/project/:projectId/requirements-review/:meetingId"
+            element={<RequirementReview />}
+          />
+        </Routes>
+      </div>
 
-      {!isMeetingUI && !isUserDashboard && !isProjectDashboard && (
-        <Footer />
+      {showFooter && (
+        <div className="sticky bottom-0 z-0">
+          <Footer />
+        </div>
       )}
     </>
   );

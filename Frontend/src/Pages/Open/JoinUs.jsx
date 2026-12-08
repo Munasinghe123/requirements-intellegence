@@ -2,59 +2,56 @@ import React, { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ChevronsDown } from 'lucide-react'
-import roboarm from '../Images/WhyUs/roboarm.png'
-import arm from '../Images/WhyUs/arm.png'
+import roboarm from '../../Images/WhyUs/roboarm.png'
+import arm from '../../Images/WhyUs/arm.png'
 
 gsap.registerPlugin(ScrollTrigger)
 
-function WhyUs({ className }) {
+function JoinUs({ className }) {
   const sectionRef = useRef(null)
   const roboRef = useRef(null)
   const armRef = useRef(null)
   const whyRef = useRef(null)
-  const titleRef = useRef(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 60%',
-          toggleActions: 'play reverse play reverse',
+          start: 'top top',
+          end: '+=1100',
+          pin: true,
+          scrub: 1,
+          anticipatePin: 1,
         },
       })
-
-      // Title fades down
-      tl.fromTo(
-        titleRef.current,
-        { opacity: 0, y: 60 },
-        { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }
-      )
 
       // Robo arm slides in from left
       tl.fromTo(
         roboRef.current,
         { x: '-100%', opacity: 0 },
-        { x: '0%', opacity: 1, duration: 2, ease: 'power3.out' },
-        '-=0.4'
+        { x: '0%', opacity: 1, duration: 1.4, ease: 'power2.out' }
       )
 
-      // Human arm slides in from right
+      // Human arm slides in from right at the same time
       tl.fromTo(
         armRef.current,
         { x: '100%', opacity: 0 },
-        { x: '0%', opacity: 1, duration: 2, ease: 'power3.out' },
-        '<' // same time as robo arm
+        { x: '0%', opacity: 1, duration: 1.4, ease: 'power2.out' },
+        '<'
       )
 
-      // Center image emerges from middle (scale + fade)
-    //   tl.fromTo(
-    //     whyRef.current,
-    //     { opacity: 0, scale: 0.6, y: 40 },
-    //     { opacity: 0.8, scale: 1, y: 0, duration: 2, ease: 'back.out(1.4)' },
-    //     '<'
-    //   )
-     }, sectionRef)
+      // Center HUD ring emerges as the hands meet
+      tl.fromTo(
+        whyRef.current,
+        { opacity: 0, scale: 0.8 },
+        { opacity: 1, scale: 1, duration: 0.9, ease: 'power2.out' },
+        '-=0.8'
+      )
+
+      // Brief hold before unpinning to reveal the Footer curtain
+      tl.to({}, { duration: 0.3 })
+    }, sectionRef)
 
     return () => ctx.revert()
   }, [])
@@ -62,16 +59,14 @@ function WhyUs({ className }) {
   return (
     <div
       ref={sectionRef}
-      className={`rounded-b-4xl   relative z-10 h-screen bg-black w-full overflow-hidden ${className || ''}`}
+      className={`rounded-b-4xl border-b border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.85)] relative z-10 h-screen bg-[linear-gradient(to_bottom,#04070E_0%,#020408_30%,#000000_65%,#000000_100%)] w-full overflow-hidden ${className || ''}`}
     >
       <div className='flex items-center justify-center w-full'>
         <h1
-          ref={titleRef}
-          className='text-white text-7xl uppercase font-bold w-full text-center pt-10 max-w-3xl'
+          className='text-white text-6xl uppercase font-bold w-full text-center pt-10 max-w-3xl'
           style={{ fontFamily: 'Orbitron, sans-serif' }}
         >
-          Let Our <span className='text-cyan-300'>Agent</span> Do{' '}
-          <span className='text-cyan-300'>Your Work</span>
+          Team Up With <span className='text-cyan-300'>ReqIntel</span> Today
         </h1>
       </div>
 
@@ -142,4 +137,4 @@ function WhyUs({ className }) {
   )
 }
 
-export default WhyUs
+export default JoinUs

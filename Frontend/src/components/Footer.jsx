@@ -6,7 +6,7 @@ import StarBackground from "./StartBackGround";
 
 function Footer() {
   return (
-    <footer className="relative w-full overflow-hidden rounded-t-4xl border-t border-white/15 bg-[#05050f] text-white">
+    <footer className="relative w-full overflow-hidden bg-[#05050f] text-white">
       <StarBackground starCount={2500} shootingStars={2} />
 
       {/* Top Navigation & Contact Row */}

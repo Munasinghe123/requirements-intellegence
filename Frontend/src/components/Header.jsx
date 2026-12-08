@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Logo from "../Images/logo.png";
 import { UserRound, LogOut, LogIn } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
@@ -7,10 +7,13 @@ import { logout } from "../Redux/UserSlice";
 import NotificationBell from "./Notifications/NotificationBell";
 
 function Header() {
-  const [scrolled, setScrolled] = useState(false);
+  const [showPill, setShowPill] = useState(false);
   const [visible, setVisible] = useState(true);
   const [profileOpen, setProfileOpen] = useState(false);
   const lastScrollY = useRef(0);
+  const hideTimerRef = useRef(null);
+  const isHoveredRef = useRef(false);
+  const profileOpenRef = useRef(false);
 
   const dispatch = useDispatch();
   const location = useLocation();
@@ -19,17 +22,45 @@ function Header() {
   const user = useSelector((state) => state.user.userInfo);
 
   useEffect(() => {
+    profileOpenRef.current = profileOpen;
+  }, [profileOpen]);
+
+  const clearHideTimer = useCallback(() => {
+    if (hideTimerRef.current) {
+      clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = null;
+    }
+  }, []);
+
+  const scheduleAutoHide = useCallback(() => {
+    clearHideTimer();
+    hideTimerRef.current = setTimeout(() => {
+      if (
+        window.scrollY > 80 &&
+        !isHoveredRef.current &&
+        !profileOpenRef.current
+      ) {
+        setVisible(false);
+      }
+    }, 2500);
+  }, [clearHideTimer]);
+
+  useEffect(() => {
     const handleScroll = () => {
       const currentY = window.scrollY;
-      setScrolled(currentY > 10);
 
       if (currentY <= 80) {
+        clearHideTimer();
         setVisible(true);
+        setShowPill(false);
       } else if (currentY - lastScrollY.current > 6) {
+        clearHideTimer();
         setVisible(false);
         setProfileOpen(false);
       } else if (lastScrollY.current - currentY > 6) {
         setVisible(true);
+        setShowPill(true);
+        scheduleAutoHide();
       }
 
       lastScrollY.current = currentY;
@@ -37,8 +68,23 @@ function Header() {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      clearHideTimer();
+    };
+  }, [clearHideTimer, scheduleAutoHide]);
+
+  const handleMouseEnter = () => {
+    isHoveredRef.current = true;
+    clearHideTimer();
+  };
+
+  const handleMouseLeave = () => {
+    isHoveredRef.current = false;
+    if (window.scrollY > 80 && !profileOpenRef.current) {
+      scheduleAutoHide();
+    }
+  };
 
   const handleLogout = () => {
     dispatch(logout());
@@ -46,74 +92,83 @@ function Header() {
   };
 
   return (
-    <div
-      className={`fixed top-0 left-0 w-full
-        flex items-center justify-between
-        px-6 lg:px-30 z-30 py-2
+    <header
+      className={`fixed top-4 left-0 w-full z-30 flex justify-center px-6 lg:px-30 pointer-events-none
         transition-all duration-300 ease-out
-        ${visible ? "translate-y-0" : "-translate-y-full"}
-        ${scrolled ? "bg-black/40 backdrop-blur-md border-b border-white/10" : "bg-transparent"}`}
+        ${visible ? "translate-y-0 opacity-100" : "-translate-y-[calc(100%+1.5rem)] opacity-0"}`}
     >
-      {/* Logo */}
-      <Link to="/">
-        <img
-          src={Logo}
-          className="h-10 w-10 lg:h-10 lg:w-30 object-contain cursor-pointer"
-          alt="logo"
-        />
-      </Link>
+      <div
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        className={`pointer-events-auto w-full flex items-center justify-between rounded-full py-2
+          transition-all duration-300
+          ${
+            showPill
+              ? "px-5 sm:px-7 bg-white/10 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_12px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.28)]"
+              : "px-0 bg-transparent"
+          }`}
+      >
+        {/* Logo */}
+        <Link to="/" className="shrink-0">
+          <img
+            src={Logo}
+            className="h-9 w-auto lg:h-10 object-contain cursor-pointer"
+            alt="logo"
+          />
+        </Link>
 
-      {!isAuthenticated ? (
-        /* ---------------- UNAUTHENTICATED ---------------- */
-        <div className="flex items-center gap-6 lg:gap-14 py-2">
-          <div className="hidden md:flex items-center gap-6 lg:gap-14">
-            <span className="text-white hover:text-cyan-300 transition cursor-pointer">
-              About
-            </span>
+        {!isAuthenticated ? (
+          /* ---------------- UNAUTHENTICATED ---------------- */
+          <>
+            <nav className="hidden md:flex items-center gap-8 lg:gap-12 text-sm font-medium">
+              <span className="text-white/90 hover:text-cyan-300 transition cursor-pointer">
+                About
+              </span>
 
-            <span className="text-white hover:text-cyan-300 transition cursor-pointer">
-              Contact
-            </span>
+              <span className="text-white/90 hover:text-cyan-300 transition cursor-pointer">
+                Contact
+              </span>
 
-            <span className="text-white hover:text-cyan-300 transition cursor-pointer">
-              Features
-            </span>
+              <span className="text-white/90 hover:text-cyan-300 transition cursor-pointer">
+                Features
+              </span>
 
-            <span className="text-white hover:text-cyan-300 transition cursor-pointer">
-              Examples
-            </span>
-          </div>
+              <span className="text-white/90 hover:text-cyan-300 transition cursor-pointer">
+                Examples
+              </span>
+            </nav>
 
-          {location.pathname !== "/get-started" && (
-            <Link
-              to="/get-started"
-              className="inline-flex items-center gap-2 rounded-full px-6 py-2 text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_20px_rgba(34,211,238,0.55)] active:scale-95 cursor-pointer"
-              style={{
-                background:
-                  "linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)",
-              }}
-            >
-              <LogIn size={16} strokeWidth={2.5} />
-              <span>Login</span>
-            </Link>
-          )}
-        </div>
-      ) : (
-        /* ---------------- AUTHENTICATED ---------------- */
-        <div className="relative flex items-center gap-4">
-          {/* User name */}
-          <div className="flex gap-1.5">
-            <span className="text-white font-medium"> Hi,</span>
-            <span className="text-white font-medium">
-              {user?.name || "User"} !
-            </span>
-          </div>
+            {location.pathname !== "/get-started" ? (
+              <Link
+                to="/get-started"
+                className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs sm:text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_20px_rgba(34,211,238,0.55)] active:scale-95 cursor-pointer shrink-0"
+                style={{
+                  background:
+                    "linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)",
+                }}
+              >
+                <LogIn size={15} strokeWidth={2.5} />
+                <span>Login</span>
+              </Link>
+            ) : (
+              <div className="w-20" />
+            )}
+          </>
+        ) : (
+          /* ---------------- AUTHENTICATED ---------------- */
+          <div className="relative flex items-center gap-4">
+            {/* User name */}
+            <div className="flex gap-1.5">
+              <span className="text-white font-medium"> Hi,</span>
+              <span className="text-white font-medium">
+                {user?.name || "User"} !
+              </span>
+            </div>
 
-          {/* Notifications */}
-          <NotificationBell />
+            {/* Notifications */}
+            <NotificationBell />
 
-          {/* Profile button */}
-         
+            {/* Profile button */}
             <button
               onClick={() => setProfileOpen((prev) => !prev)}
               className="flex items-center justify-center
@@ -129,40 +184,40 @@ function Header() {
             >
               <UserRound size={18} />
             </button>
-         
 
-          {/* Profile dropdown */}
-          {profileOpen && (
-            <div
-              className="absolute right-0 top-14
-                w-44
-                rounded-xl
-                border border-white/10
-                bg-black/80
-                backdrop-blur-xl
-                p-2
-                shadow-xl"
-            >
-              <button
-                onClick={handleLogout}
-                className="flex w-full items-center gap-3
-                  rounded-lg
-                  px-3 py-2
-                  text-sm text-white
-                  transition
-                  hover:bg-white/10
-                  hover:text-red-400
-                  cursor-pointer"
+            {/* Profile dropdown */}
+            {profileOpen && (
+              <div
+                className="absolute right-0 top-14
+                  w-44
+                  rounded-xl
+                  border border-white/10
+                  bg-black/80
+                  backdrop-blur-xl
+                  p-2
+                  shadow-xl"
               >
-                <LogOut size={16} />
+                <button
+                  onClick={handleLogout}
+                  className="flex w-full items-center gap-3
+                    rounded-lg
+                    px-3 py-2
+                    text-sm text-white
+                    transition
+                    hover:bg-white/10
+                    hover:text-red-400
+                    cursor-pointer"
+                >
+                  <LogOut size={16} />
 
-                <span>Logout</span>
-              </button>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
+                  <span>Logout</span>
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </header>
   );
 }
 

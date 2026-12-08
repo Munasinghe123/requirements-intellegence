@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGoogle } from "@fortawesome/free-brands-svg-icons";
-import FloatingInput from "../components/FloatingInput";
+import FloatingInput from "../../components/FloatingInput";
 import React, { useState, useEffect } from "react";
 import {
   SquareUserRound,
@@ -11,12 +11,12 @@ import {
   Eye,
   EyeOff,
 } from "lucide-react";
-import { authApi } from "../api/api";
+import { authApi } from "../../api/api";
 import toast from "react-hot-toast";
 import { useDispatch } from "react-redux";
-import { loginSuccess } from "../Redux/UserSlice";
+import { loginSuccess } from "../../Redux/UserSlice";
 import { useNavigate } from "react-router-dom";
-import { decideRoute } from "../components/DecideRoute";
+import { decideRoute } from "../../components/DecideRoute";
 
 export default function GetStarted() {
   const dispatch = useDispatch();
