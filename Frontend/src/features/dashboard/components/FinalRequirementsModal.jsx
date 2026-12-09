@@ -16,7 +16,6 @@ export default function FinalRequirementsModal({
         className="relative flex max-h-[85vh] w-[850px] max-w-full flex-col overflow-hidden rounded-3xl border border-cyan-400/30 bg-[#080d19] shadow-[0_0_60px_rgba(34,211,238,0.2)] text-white"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-cyan-400/20 px-8 py-6 bg-gradient-to-r from-cyan-950/40 via-[#080d19] to-black">
           <div>
             <p className="text-xs uppercase tracking-[3px] text-cyan-300 font-semibold">
@@ -40,7 +39,6 @@ export default function FinalRequirementsModal({
           </button>
         </div>
 
-        {/* Body */}
         <div className="flex-1 overflow-y-auto px-8 py-6 custom-scrollbar space-y-8">
           {loading ? (
             <div className="flex flex-col items-center justify-center py-20 text-center">
@@ -96,7 +94,6 @@ export default function FinalRequirementsModal({
           )}
         </div>
 
-        {/* Footer */}
         <div className="flex shrink-0 items-center justify-between border-t border-cyan-400/20 bg-[#050b13] px-8 py-4">
           <div className="text-xs md:text-sm text-gray-400 font-medium">
             {totalRequirementsCount} Requirements Total

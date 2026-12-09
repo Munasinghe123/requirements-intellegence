@@ -77,29 +77,12 @@ function Results({ className }) {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const introLetters = introRef.current.querySelectorAll(".intro-letter");
       const letters = revealRef.current.querySelectorAll(".result-letter");
       const cards = revealRef.current.querySelectorAll(".result-card");
 
-      gsap.set(introLetters, { opacity: 0, x: -24 });
       gsap.set(revealRef.current, { autoAlpha: 0 });
       gsap.set(letters, { opacity: 0, x: -24 });
       gsap.set(cards, { opacity: 0, y: 40, scale: 0.92 });
-
-      // Staggered letter slide-in as Results enters the viewport (same motion as RESULTS)
-      gsap.to(introLetters, {
-        opacity: 1,
-        x: 0,
-        duration: 0.6,
-        stagger: 0.015, 
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 75%",
-          end: "top top",
-          scrub: 2,
-        },
-      });
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -176,13 +159,11 @@ function Results({ className }) {
       ref={sectionRef}
       className={`relative ${className || ""} z-10 h-screen w-full overflow-hidden bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.08)_0%,transparent_55%),linear-gradient(to_bottom,#0D1D30_0%,#081322_28%,#050B14_64%,#04070E_100%)]`}
     >
-      {/* Uneven atmospheric cyan haze kept inside bounds so overflow-hidden never clips a seam */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute bottom-[14%] right-[2%] h-[300px] w-[48%] rounded-full bg-cyan-500/18 blur-[120px]" />
         <div className="absolute top-[20%] left-[-4%] h-[280px] w-[42%] rounded-full bg-cyan-900/30 blur-[120px]" />
       </div>
 
-      {/* Stage 1: Full-Page Monumental Intro Heading (fades out on scroll) */}
       <div
         ref={introRef}
         className="absolute inset-0 z-20 flex items-center justify-center px-6 lg:px-30 select-none text-center"
@@ -196,30 +177,19 @@ function Results({ className }) {
               ? "bg-gradient-to-tr from-cyan-400/65 via-cyan-200/90 to-white bg-clip-text text-transparent"
               : "bg-gradient-to-tr from-white/15 via-cyan-200/40 to-cyan-100/75 bg-clip-text text-transparent";
 
-            return segment.text.split(" ").map((word, wordIdx) => (
-              <React.Fragment key={`${segIdx}-${wordIdx}`}>
-                <span className="inline-block whitespace-nowrap">
-                  {word.split("").map((char, charIdx) => (
-                    <span
-                      key={charIdx}
-                      className={`intro-letter inline-block ${gradientClass}`}
-                    >
-                      {char}
-                    </span>
-                  ))}
-                </span>{" "}
+            return (
+              <React.Fragment key={segIdx}>
+                <span className={gradientClass}>{segment.text}</span>{" "}
               </React.Fragment>
-            ));
+            );
           })}
         </h2>
       </div>
 
-      {/* Stage 2: Underneath — Vertical RESULTS (Left) + 4 Layered Folder Cards (Right) */}
       <div
         ref={revealRef}
         className="relative z-10 flex h-full w-full items-center gap-10 lg:gap-16 px-6 lg:px-30 py-8"
       >
-        {/* Left: Vertical R E S U L T S with Stepped Echo Shadow Replicas */}
         <div
           className="flex shrink-0 flex-col items-center justify-center gap-2 sm:gap-3 xl:gap-4 pr-8 sm:pr-12 select-none"
           style={{ fontFamily: "Orbitron, sans-serif" }}
@@ -230,7 +200,6 @@ function Results({ className }) {
               key={idx}
               className="result-letter relative inline-flex items-center justify-center text-5xl sm:text-6xl xl:text-7xl font-bold leading-none"
             >
-              {/* Two stepped ghost replicas echoing to the right */}
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 translate-x-[24px] text-cyan-300/10"
@@ -244,7 +213,6 @@ function Results({ className }) {
                 {char}
               </span>
 
-              {/* Crisp foreground letter */}
               <span className="relative z-10 bg-gradient-to-b from-white via-cyan-200 to-cyan-400 bg-clip-text text-transparent">
                 {char}
               </span>
@@ -252,7 +220,6 @@ function Results({ className }) {
           ))}
         </div>
 
-        {/* Right: 4 Layered Domain Folder Cards */}
         <div className="grid flex-1 grid-cols-2 gap-5 lg:gap-6">
           {DOMAINS.map((domain) => (
             <DomainFolderCard key={domain.id} domain={domain} />

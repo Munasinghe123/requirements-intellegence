@@ -25,7 +25,6 @@ export default function MeetingRoom({
     <div className="flex h-screen w-screen overflow-hidden bg-[#060a12] text-slate-100 font-sans">
       <Toaster position="top-right" />
 
-      {/* Left Column: Video Conference */}
       <div className="flex-1 flex flex-col h-full overflow-hidden border-r border-cyan-500/20">
         <MeetingHeader
           roomName={roomName}
@@ -58,7 +57,6 @@ export default function MeetingRoom({
         )}
       </div>
 
-      {/* Right Column: Live Transcript */}
       <TranscriptPanel
         username={username}
         isProductOwner={meeting.isProductOwner}

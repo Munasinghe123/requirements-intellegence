@@ -1,4 +1,4 @@
-# ReqIntel — Core Platform Service
+# ReqIntel - Core Platform Service
 
 Lightweight FastAPI service handling non-AI workspace functionality:
 

@@ -40,10 +40,9 @@ function Hero() {
   };
 
   return (
-    <div className="hero relative h-screen w-full grid grid-cols-2 bg-transparent z-0 xl:pl-30 overflow-hidden rounded-b-4xl">
+    <div className="hero relative h-screen w-full  grid grid-cols-2 bg-transparent z-0 xl:pl-30 overflow-hidden rounded-b-4xl">
       <StarBackground />
 
-      {/* Subtle top-left diagonal light beam */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 -left-16 z-[1] h-[850px] w-[200px] origin-top-left -rotate-[38deg] bg-gradient-to-b from-cyan-300/20 via-cyan-300/10 to-transparent blur-[65px]"
@@ -135,7 +134,6 @@ function Hero() {
       </div>
 
       <div className="h-[90%] absolute bottom-0 right-30 z-[1]">
-        {/* Cyan glow */}
         <div
           className="absolute bottom-10 -right-10 translate-y-1/2 w-[500px]  h-[1000px]
           rounded-full bg-cyan-300/20 blur-[100px] pointer-events-none"
@@ -148,16 +146,13 @@ function Hero() {
         />
       </div>
 
-      {/* Floating Glassmorphism Marketing Stat Card (right-aligned with Header Login button) */}
       <div className="absolute bottom-4 right-6 lg:right-30 z-20 w-[310px] rounded-2xl border border-cyan-300/30 bg-white/[0.06] p-5 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_30px_rgba(34,211,238,0.15),inset_0_1px_0_rgba(255,255,255,0.2)]">
-        {/* Subtle top specular rim */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/75 to-transparent"
         />
 
         <div className="grid grid-cols-[1fr_auto] items-center gap-4">
-          {/* Left Column (Primary Stat) */}
           <div className="min-w-0">
             <span
               className="block text-5xl xl:text-6xl font-bold leading-none tracking-tight bg-gradient-to-r from-[#04151F] via-[#083344] to-[#0E7490] bg-clip-text text-transparent drop-shadow-[0_1px_1px_rgba(255,255,255,0.2)]"
@@ -170,7 +165,6 @@ function Hero() {
             </h3>
           </div>
 
-          {/* Right Column (Compact Visual) */}
           <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border border-cyan-300/20 bg-black/30 p-1.5">
             <img
               src={audio}

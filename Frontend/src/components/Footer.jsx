@@ -4,14 +4,20 @@ import { Mail, ArrowUp } from "lucide-react";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import StarBackground from "./StartBackGround";
 
+const FOOTER_LINKS = [
+  
+  { label: "Case Studies", to: "/case-studies" },
+  {label:"Resources", to:"/resources"},
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
+];
+
 function Footer() {
   return (
     <footer className="relative w-full overflow-hidden bg-[#05050f] text-white">
       <StarBackground starCount={2500} shootingStars={2} />
 
-      {/* Top Navigation & Contact Row */}
       <div className="relative z-10 w-full px-8 sm:px-14 lg:px-24 pt-8 sm:pt-10 pb-2 flex flex-col sm:flex-row items-start justify-between gap-6">
-        {/* Left: Horizontal Links */}
         <nav className="flex flex-wrap items-center gap-8 text-sm sm:text-base font-medium">
           <Link
             to="/"
@@ -25,21 +31,18 @@ function Footer() {
             <ArrowUp size={16} strokeWidth={2.5} />
             <span>Home</span>
           </Link>
-          <span className="text-white/90 hover:text-cyan-300 transition-colors cursor-pointer w-fit">
-            About
-          </span>
-          <span className="text-white/90 hover:text-cyan-300 transition-colors cursor-pointer w-fit">
-            Contact
-          </span>
-          <span className="text-white/90 hover:text-cyan-300 transition-colors cursor-pointer w-fit">
-            Features
-          </span>
-          <span className="text-white/90 hover:text-cyan-300 transition-colors cursor-pointer w-fit">
-            Examples
-          </span>
+          {FOOTER_LINKS.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="text-white/90 hover:text-cyan-300 transition-colors cursor-pointer w-fit"
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
-        {/* Right: Socials & Details */}
         <div className="flex flex-col sm:items-end gap-3">
           <div className="flex items-center gap-5">
             <a
@@ -79,7 +82,6 @@ function Footer() {
         </div>
       </div>
 
-      {/* Background asymmetric cyan glow behind wordmark (unclipped upward into sky) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[1]"
@@ -89,7 +91,6 @@ function Footer() {
         <div className="absolute -bottom-24 -left-10 h-[180px] w-[35%] rounded-full bg-cyan-300/30 blur-[100px]" />
       </div>
 
-      {/* Bottom Monumental Brand Wordmark */}
       <div className="relative z-[2] w-full pt-2 pb-10 select-none pointer-events-none text-center">
         <span
           className="block w-full text-[12.5vw] font-bold leading-[0.82] tracking-[-0.03em] translate-y-[12%] bg-gradient-to-tr from-white/10 via-cyan-200/35 to-cyan-100/80 bg-clip-text text-transparent"
@@ -99,15 +100,14 @@ function Footer() {
         </span>
       </div>
 
-      {/* Uneven Atmospheric Cyan Fog Layered Over the Wordmark */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[3]"
       >
-        <div className="absolute -bottom-20 -right-10 h-[210px] w-[52%] rounded-full bg-cyan-900/60 blur-[85px]" />
-        <div className="absolute bottom-2 right-[14%] h-[155px] w-[36%] rounded-full bg-cyan-800/45 blur-[80px]" />
-        <div className="absolute -bottom-16 left-[28%] h-[150px] w-[38%] rounded-full bg-teal-950/65 blur-[90px]" />
-        <div className="absolute -bottom-24 -left-6 h-[150px] w-[34%] rounded-full bg-cyan-950/70 blur-[90px]" />
+        <div className="absolute -bottom-20 -right-10 h-[210px] w-[52%] rounded-full bg-slate-900/60 blur-[85px]" />
+        <div className="absolute bottom-2 right-[14%] h-[155px] w-[36%] rounded-full bg-slate-800/35 blur-[80px]" />
+        <div className="absolute -bottom-16 left-[28%] h-[150px] w-[38%] rounded-full bg-slate-950/65 blur-[90px]" />
+        <div className="absolute -bottom-24 -left-6 h-[150px] w-[34%] rounded-full bg-slate-950/70 blur-[90px]" />
       </div>
     </footer>
   );

@@ -30,7 +30,6 @@ export default function ClientRequirementReview({ onClose, projectId }) {
       <div className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-cyan-400/20 bg-[#080A14] shadow-[0_0_60px_rgba(34,211,238,0.2)]">
         <div className="overflow-y-auto custom-scrollbar p-4 md:p-8">
           <div className="mx-auto max-w-4xl space-y-8">
-            {/* Header */}
             <div className="relative p-8 rounded-3xl bg-[#0f172a]/90 border border-cyan-500/30 shadow-2xl backdrop-blur-xl space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>

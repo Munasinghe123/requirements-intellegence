@@ -35,22 +35,22 @@ class GraphState(TypedDict):
     iteration_count: Optional[int]
     convergence_score: Optional[float]
 
-    # HITL — client review interrupt
+    # HITL - client review interrupt
     review_status: Optional[str]
     client_review: Optional[List[Dict]]     # raw items from interrupt resume
     change_set: Optional[Dict]              # {kept, edited, deleted, added}
 
-    # HITL — change analysis
+    # HITL - change analysis
     change_analysis: Optional[Dict]
     accepted_changes: Optional[Dict]
     clarification_changes: Optional[List]
 
-    # HITL — Q&A interrupt
+    # HITL - Q&A interrupt
     clarification_questions: Optional[Dict]
     client_answers: Optional[List[Dict]]
     answer_requirements: Optional[List]
 
-    # HITL — new requirements pipeline
+    # HITL - new requirements pipeline
     new_requirements: Optional[List]
     classified_new_requirements: Optional[List]
     requirements_to_rewrite: Optional[List]

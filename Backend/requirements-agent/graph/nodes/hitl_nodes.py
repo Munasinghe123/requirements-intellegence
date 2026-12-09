@@ -56,7 +56,7 @@ def client_view_node(state: GraphState):
 
 
 def await_client_node(state: GraphState):
-    print("interrupt reached — waiting for client review")
+    print("interrupt reached - waiting for client review")
 
     decision = interrupt(
         {
@@ -130,7 +130,7 @@ def await_client_questions_node(state: GraphState):
     )
 
     if not questions:
-        print("\n[HITL] No clarification questions generated — skipping interrupt.")
+        print("\n[HITL] No clarification questions generated - skipping interrupt.")
         return {"client_answers": []}
 
     print("\n========== WAITING FOR CLIENT ANSWERS ==========")

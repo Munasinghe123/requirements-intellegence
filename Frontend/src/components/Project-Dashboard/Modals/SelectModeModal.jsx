@@ -23,7 +23,6 @@ export default function SelectModeModal({ onClose, onSelectMode }) {
         className="relative w-full max-w-4xl rounded-3xl border border-cyan-400/30 bg-gradient-to-br from-cyan-950/95 via-[#07151B]/95 to-black shadow-[0_0_50px_rgba(34,211,238,0.25)] p-6 md:p-10 my-auto text-white overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div className="flex items-center justify-between border-b border-cyan-400/20 pb-5 mb-8">
           <div>
             <h2
@@ -47,9 +46,7 @@ export default function SelectModeModal({ onClose, onSelectMode }) {
           </button>
         </div>
 
-        {/* Modes Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Mode 1: Meeting */}
           <button
             type="button"
             onClick={() => onSelectMode("meeting")}
@@ -78,7 +75,6 @@ export default function SelectModeModal({ onClose, onSelectMode }) {
             </div>
           </button>
 
-          {/* Mode 2: Upload Audio or Doc */}
           <button
             type="button"
             onClick={() => onSelectMode("upload")}

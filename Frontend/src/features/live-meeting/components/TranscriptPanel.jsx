@@ -34,7 +34,6 @@ export default function TranscriptPanel({
 }) {
   return (
     <div className="w-[430px] flex flex-col h-full bg-[#080d19] border-l border-cyan-500/20 shadow-2xl shrink-0">
-      {/* Stream Header */}
       <div className="p-4 border-b border-cyan-500/20 bg-[#0c1322]">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
@@ -74,7 +73,6 @@ export default function TranscriptPanel({
         </div>
       </div>
 
-      {/* Transcript Feed */}
       <div className="flex-1 overflow-y-auto p-4 space-y-3 custom-scrollbar">
         {transcriptLog.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center p-6 text-slate-500 space-y-3">
@@ -161,7 +159,6 @@ export default function TranscriptPanel({
         <div ref={transcriptBottomRef} />
       </div>
 
-      {/* Manual Note Input */}
       <form
         onSubmit={onManualSubmit}
         className="p-3 border-t border-cyan-500/20 bg-[#0a101f]"
@@ -185,7 +182,6 @@ export default function TranscriptPanel({
         </div>
       </form>
 
-      {/* Role-Specific Action Footer */}
       <div className="p-4 border-t border-cyan-500/20 bg-[#080d19]">
         {isProductOwner ? (
           <button

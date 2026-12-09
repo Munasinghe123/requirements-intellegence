@@ -38,7 +38,7 @@ async def lifespan(app: FastAPI):
         pass
 
 
-app = FastAPI(title="ReqIntel — Core Service", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="ReqIntel - Core Service", version="1.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

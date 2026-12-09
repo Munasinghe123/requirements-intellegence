@@ -47,19 +47,16 @@ function AppLayout() {
 
       <div className={`relative z-10 ${isHomePage ? "" : "bg-[#05050f]"}`}>
         <Routes>
-          {/* ── Public ────────────────────────────────────────────────── */}
           <Route path="/"             element={<Home />} />
           <Route path="/upload-audio" element={<UploadAudio />} />
           <Route path="/get-started"  element={<GetStarted />} />
           <Route path="/select-mode"  element={<SelectMode />} />
           <Route path="/test-meeting" element={<TestMeeting />} />
 
-          {/* ── Protected — Dashboard ─────────────────────────────────── */}
           <Route path="/user"                         element={<UserPage />} />
           <Route path="/project-dashboard"            element={<ProjectDashboard />} />
           <Route path="/project-dashboard/:projectId" element={<ProjectDashboard />} />
 
-          {/* ── Protected — Requirements Review (Agent 1) ────────────── */}
           <Route
             path="/requirements-review/:meetingId"
             element={<RequirementReview />}

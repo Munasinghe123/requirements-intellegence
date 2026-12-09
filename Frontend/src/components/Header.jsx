@@ -1,10 +1,18 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Logo from "../Images/logo.png";
 import { UserRound, LogOut, LogIn } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../Redux/UserSlice";
 import NotificationBell from "./Notifications/NotificationBell";
+
+const NAV_LINKS = [
+ 
+  { label: "Case Studies", to: "/case-studies" },
+  {label:"Resources", to:"/resources"},
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
+];
 
 function Header() {
   const [showPill, setShowPill] = useState(false);
@@ -108,7 +116,6 @@ function Header() {
               : "px-0 bg-transparent"
           }`}
       >
-        {/* Logo */}
         <Link to="/" className="shrink-0">
           <img
             src={Logo}
@@ -121,21 +128,32 @@ function Header() {
           /* ---------------- UNAUTHENTICATED ---------------- */
           <>
             <nav className="hidden md:flex items-center gap-8 lg:gap-12 text-sm font-medium">
-              <span className="text-white/90 hover:text-cyan-300 transition cursor-pointer">
-                About
-              </span>
-
-              <span className="text-white/90 hover:text-cyan-300 transition cursor-pointer">
-                Contact
-              </span>
-
-              <span className="text-white/90 hover:text-cyan-300 transition cursor-pointer">
-                Features
-              </span>
-
-              <span className="text-white/90 hover:text-cyan-300 transition cursor-pointer">
-                Examples
-              </span>
+              {NAV_LINKS.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                  className={({ isActive }) =>
+                    `relative py-1 transition-colors duration-200 ${
+                      isActive
+                        ? "text-cyan-300"
+                        : "text-white/85 hover:text-cyan-300"
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px bg-gradient-to-r from-transparent via-cyan-300 to-transparent shadow-[0_0_8px_rgba(34,211,238,0.85)]"
+                        />
+                      )}
+                    </>
+                  )}
+                </NavLink>
+              ))}
             </nav>
 
             {location.pathname !== "/get-started" ? (
@@ -157,7 +175,6 @@ function Header() {
         ) : (
           /* ---------------- AUTHENTICATED ---------------- */
           <div className="relative flex items-center gap-4">
-            {/* User name */}
             <div className="flex gap-1.5">
               <span className="text-white font-medium"> Hi,</span>
               <span className="text-white font-medium">
@@ -165,10 +182,8 @@ function Header() {
               </span>
             </div>
 
-            {/* Notifications */}
             <NotificationBell />
 
-            {/* Profile button */}
             <button
               onClick={() => setProfileOpen((prev) => !prev)}
               className="flex items-center justify-center
@@ -185,7 +200,6 @@ function Header() {
               <UserRound size={18} />
             </button>
 
-            {/* Profile dropdown */}
             {profileOpen && (
               <div
                 className="absolute right-0 top-14

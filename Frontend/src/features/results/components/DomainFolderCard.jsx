@@ -12,7 +12,6 @@ export default function DomainFolderCard({ domain }) {
 
   return (
     <div className="result-card group relative h-[min(43vh,400px)] w-full overflow-hidden rounded-[28px]  bg-[#070b14] shadow-[0_20px_50px_rgba(0,0,0,0.65)] transition-all duration-300 hover:ring-cyan-300/50 cursor-pointer">
-      {/* LAYER 1 (z-0): Domain Background Image */}
       <img
         src={domain.image}
         alt={domain.title}
@@ -23,7 +22,6 @@ export default function DomainFolderCard({ domain }) {
         className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-black/55 via-black/15 to-black/75 transition-colors duration-500 group-hover:bg-black/45"
       />
 
-      {/* LAYER 2 (z-10): Pop-Up Case Study Metrics Sheet (between BG Image & Folder Flap) */}
       <div className="absolute inset-x-4 top-3.5 bottom-[14%] z-10 flex flex-col justify-between rounded-2xl border border-white/15 bg-black/95 p-4 sm:p-5 backdrop-blur-xl shadow-[0_-14px_35px_rgba(0,0,0,0.8)] translate-y-[56%] scale-[0.95] opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100">
         <div className="flex items-center justify-between gap-2 border-b border-white/15 pb-2.5">
           <div>
@@ -36,7 +34,6 @@ export default function DomainFolderCard({ domain }) {
           </div>
         </div>
 
-        {/* 3x2 Case Study Metrics Grid */}
         <div className="mt-2.5 grid flex-1 grid-cols-3 gap-2">
           {metrics.map((m) => (
             <div
@@ -57,9 +54,7 @@ export default function DomainFolderCard({ domain }) {
         </div>
       </div>
 
-      {/* LAYER 3 (z-20): Front Dark Folder Flap with Angled Tab */}
       <div className="absolute inset-x-0 bottom-0 z-20 h-[30%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-[66%]">
-        {/* Crisp SVG Folder Silhouette */}
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_-10px_24px_rgba(0,0,0,0.65)]"
           viewBox="0 0 400 240"
@@ -78,11 +73,9 @@ export default function DomainFolderCard({ domain }) {
           />
         </svg>
 
-        {/* Folder Front Content */}
         <div className="relative z-10 flex h-full flex-row items-end justify-between gap-3 px-5 sm:px-6 pt-2 pb-4">
           <div className="pointer-events-none absolute -bottom-20 -left-10 h-[150px] w-[52%] rounded-full bg-cyan-800/50 blur-[85px]" />
 
-          {/* Bottom-Left: Heading & Subheading inline with ID */}
           <div className="relative z-10 min-w-0 max-w-[75%]">
             <h3 className="text-base sm:text-2xl font-bold text-white leading-tight truncate">
               {domain.title}
@@ -92,7 +85,6 @@ export default function DomainFolderCard({ domain }) {
             </p>
           </div>
 
-          {/* Bottom-Right: Case Study Number Only (1, 2, 3, 4) */}
           <span
             className="relative z-10 shrink-0 text-2xl sm:text-3xl font-bold leading-none text-cyan-300"
             style={{ fontFamily: "Orbitron, sans-serif" }}

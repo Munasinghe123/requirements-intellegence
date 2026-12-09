@@ -85,7 +85,6 @@ export default function UploadModal({ onClose, projectId, onSubmit }) {
         className="relative w-full max-w-xl rounded-3xl border border-cyan-400/30 bg-gradient-to-br from-cyan-950/95 via-[#07151B]/95 to-black shadow-[0_0_50px_rgba(34,211,238,0.25)] p-6 md:p-8 my-auto text-white overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
         <div className="flex items-center justify-between border-b border-cyan-400/20 pb-4 mb-6">
           <div>
             <h2
@@ -112,7 +111,6 @@ export default function UploadModal({ onClose, projectId, onSubmit }) {
           )}
         </div>
 
-        {/* Drop Zone */}
         <div
           onDragOver={(e) => {
             e.preventDefault();
@@ -168,7 +166,6 @@ export default function UploadModal({ onClose, projectId, onSubmit }) {
           </label>
         </div>
 
-        {/* Status / Error Messages */}
         {statusText && (
           <div className="mt-4 flex items-center gap-2.5 text-xs text-cyan-300 bg-cyan-500/10 border border-cyan-400/20 px-3.5 py-2.5 rounded-xl">
             <div className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-cyan-300 border-t-transparent" />
@@ -183,7 +180,6 @@ export default function UploadModal({ onClose, projectId, onSubmit }) {
           </div>
         )}
 
-        {/* Footer */}
         <div className="mt-6 flex items-center justify-end gap-3 pt-4 border-t border-cyan-400/15">
           {onClose && (
             <button

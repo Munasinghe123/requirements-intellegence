@@ -326,7 +326,6 @@ export default function RequirementReviewList({
         )}
       </div>
 
-      {/* Action Bar */}
       <div className="p-6 rounded-3xl bg-[#0f172a]/95 border border-cyan-500/40 shadow-2xl backdrop-blur-xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <div className="p-3.5 rounded-2xl bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">

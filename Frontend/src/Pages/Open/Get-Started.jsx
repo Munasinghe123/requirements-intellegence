@@ -15,14 +15,15 @@ import { authApi } from "../../api/api";
 import toast from "react-hot-toast";
 import { useDispatch } from "react-redux";
 import { loginSuccess } from "../../Redux/UserSlice";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { decideRoute } from "../../components/DecideRoute";
 
 export default function GetStarted() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
 
-  const [isLogin, setIsLogin] = useState(true);
+  const [isLogin, setIsLogin] = useState(location.state?.mode !== "signup");
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 768);
 
   const [isLoginLoading, setIsLoginLoading] = useState(false);
@@ -116,12 +117,9 @@ export default function GetStarted() {
 
   return (
     <div className="flex items-center justify-center min-h-screen relative py-10">
-      {/* MAIN CARD */}
       <div className="relative bg-black w-[900px] max-w-[95%]  lg:mt-20 h-[500px] backdrop-blur-xl rounded-4xl overflow-hidden shadow-[0_0_40px_rgba(34,211,238,0.35)]">
-        {/* DESKTOP VERSION (SLIDING) */}
         {isDesktop && (
           <>
-            {/* FORM PANEL */}
             <div
               style={{
                 transform: isLogin ? "translateX(0)" : "translateX(100%)",
@@ -218,7 +216,6 @@ export default function GetStarted() {
               )}
             </div>
 
-            {/* ANIMATED PANEL */}
             <div
               style={{
                 transform: isLogin ? "translateX(100%)" : "translateX(0)",
@@ -264,13 +261,11 @@ export default function GetStarted() {
           </>
         )}
 
-        {/* MOBILE VERSION (FLIPPING CARD)*/}
         {!isDesktop && (
           <div className="relative w-full h-full flex items-center justify-center perspective">
             <div
               className={`relative w-full h-full transition-transform duration-700 transform-style-preserve-3d ${isLogin ? "" : "rotate-y-180"}`}
             >
-              {/* FRONT - LOGIN */}
               <form
                 onSubmit={handleLogin}
                 className="absolute inset-0 backface-hidden flex flex-col items-center justify-center p-8"
@@ -314,7 +309,6 @@ export default function GetStarted() {
                 </div>
               </form>
 
-              {/* BACK - REGISTER */}
               <div className="absolute inset-0 backface-hidden rotate-y-180 flex flex-col items-center justify-center p-8">
                 <h2 className="text-3xl font-bold mb-6 text-center text-white">
                   Register

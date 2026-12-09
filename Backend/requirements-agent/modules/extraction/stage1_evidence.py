@@ -6,7 +6,7 @@ Identify and capture all stakeholder statements or segments from transcripts/doc
 that potentially express a software requirement.
 
 Critical Rules:
-1. High recall — capture all potential requirement-related statements.
+1. High recall - capture all potential requirement-related statements.
 2. Preserve original stakeholder wording as much as possible.
 3. Include speaker and contextual information where available.
 4. Extract atomic evidence segments.
