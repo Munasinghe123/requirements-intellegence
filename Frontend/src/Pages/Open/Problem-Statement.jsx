@@ -35,6 +35,7 @@ export default function ProblemStatement({ className }) {
             start: "top 92%",
             end: "top 45%",
             scrub: 1.2,
+            refreshPriority: 9,
           },
         },
       );
@@ -46,6 +47,7 @@ export default function ProblemStatement({ className }) {
           start: "top 92%",
           end: "top 22%",
           scrub: 1.5,
+          refreshPriority: 9,
         },
       });
 
@@ -88,6 +90,7 @@ export default function ProblemStatement({ className }) {
             )}`,
           pin: true,
           scrub: 1,
+          refreshPriority: 8,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
@@ -108,6 +111,8 @@ export default function ProblemStatement({ className }) {
       tl.to({}, { duration: 0.3 });
     }, sectionRef);
 
+    // Refresh in page order (not creation order) so pin spacing stacks correctly
+    ScrollTrigger.sort();
     ScrollTrigger.refresh();
 
     return () => ctx.revert();

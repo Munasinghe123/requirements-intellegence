@@ -91,6 +91,7 @@ function Results({ className }) {
           end: "+=2100",
           pin: true,
           scrub: 1,
+          refreshPriority: 6,
           anticipatePin: 1,
         },
       });
@@ -149,6 +150,8 @@ function Results({ className }) {
       tl.to({}, { duration: 1.2 });
     }, sectionRef);
 
+    // Refresh in page order (not creation order) so pin spacing stacks correctly
+    ScrollTrigger.sort();
     ScrollTrigger.refresh();
 
     return () => ctx.revert();

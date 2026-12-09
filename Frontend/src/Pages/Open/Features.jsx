@@ -131,6 +131,7 @@ export default function Features({ className }) {
           end: "+=1500",
           pin: true,
           scrub: 1,
+          refreshPriority: 7,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
@@ -180,6 +181,8 @@ export default function Features({ className }) {
       tl.to({}, { duration: 0.45 });
     });
 
+    // Refresh in page order (not creation order) so pin spacing stacks correctly
+    ScrollTrigger.sort();
     ScrollTrigger.refresh();
 
     return () => mm.revert();
@@ -188,7 +191,7 @@ export default function Features({ className }) {
   return (
     <section
       ref={sectionRef}
-      className={`relative ${className || ""} z-10 w-full overflow-hidden bg-[#04070E] pt-12 pb-16 sm:pt-14 sm:pb-20 lg:h-screen lg:pt-8 lg:pb-14 lg:flex lg:flex-col lg:justify-center text-white`}
+      className={`relative ${className || ""} z-10 w-full overflow-hidden bg-[#04070E] pt-12 pb-10 sm:pt-14 sm:pb-20 lg:h-screen lg:pt-8 lg:pb-8 lg:flex lg:flex-col lg:justify-center text-white`}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute top-[22%] left-[16%] h-[340px] w-[38%] rounded-full bg-cyan-500/10 blur-[150px]" />

@@ -61,6 +61,7 @@ function JoinUs({ className }) {
             start: 'top 92%',
             end: 'top 35%',
             scrub: 1.2,
+            refreshPriority: 5,
           },
         }
       )
@@ -72,6 +73,7 @@ function JoinUs({ className }) {
           end: '+=1100',
           pin: true,
           scrub: 1,
+          refreshPriority: 4,
           anticipatePin: 1,
         },
       })
@@ -103,6 +105,8 @@ function JoinUs({ className }) {
       tl.to({}, { duration: 0.3 })
     }, sectionRef)
 
+    // Refresh in page order (not creation order) so pin spacing stacks correctly
+    ScrollTrigger.sort()
     ScrollTrigger.refresh()
 
     return () => ctx.revert()
