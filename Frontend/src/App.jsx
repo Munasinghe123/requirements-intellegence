@@ -5,7 +5,7 @@ import Home from "./Pages/Open/Home";
 import UploadAudio from "./Pages/Protected/UploadAudio";
 import Header from "./components/Header";
 import RequirementReview from "./Pages/Protected/Dashboard/RequirementReview";
-import GetStarted from "./Pages/Open/Get-Started";
+import SignUp from "./Pages/Open/SignUp";
 import SelectMode from "./Pages/Protected/Select-Mode";
 import TestMeeting from "./Pages/Protected/Test-Meeting";
 import ProjectDashboard from "./Pages/Protected/Dashboard/Project-Dashboard";
@@ -22,9 +22,11 @@ function AppLayout() {
   // Pages where we suppress the shared shell (Header / StarBackground / Footer)
   const isMeetingUI        = location.pathname === "/test-meeting";
   const isUserDashboard    = location.pathname === "/user-dashboard";
+  const isSignUp = location.pathname === "/signup" || location.pathname === "/get-started";
   const isProjectDashboard = location.pathname.startsWith("/project-dashboard");
   const isHomePage         = location.pathname === "/";
-  const showFooter         = !isMeetingUI && !isUserDashboard && !isProjectDashboard;
+  const showFooter         = !isMeetingUI && !isUserDashboard && !isProjectDashboard && !isSignUp  ;
+
 
   return (
     <>
@@ -43,13 +45,14 @@ function AppLayout() {
         }}
       />
       <NotificationToast />
-      {!isMeetingUI && !isProjectDashboard && <Header />}
+      {!isMeetingUI && !isProjectDashboard && !isSignUp && <Header />}
 
       <div className={`relative z-10 ${isHomePage ? "" : "bg-[#05050f]"}`}>
         <Routes>
           <Route path="/"             element={<Home />} />
           <Route path="/upload-audio" element={<UploadAudio />} />
-          <Route path="/get-started"  element={<GetStarted />} />
+          <Route path="/signup"  element={<SignUp />} />
+          <Route path="/get-started" element={<SignUp />} />
           <Route path="/select-mode"  element={<SelectMode />} />
           <Route path="/test-meeting" element={<TestMeeting />} />
 

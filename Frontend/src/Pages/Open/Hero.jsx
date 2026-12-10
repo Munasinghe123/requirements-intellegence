@@ -107,17 +107,7 @@ function Hero() {
               )}
 
                 
-              <div className="flex items-center space-x-3">
-                <button className="play-btn">
-                  <svg viewBox="0 0 448 512" width="16">
-                    <path
-                      d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"
-                      fill="currentColor"
-                    />
-                  </svg>
-                </button>
-                <span className="text-white"> Watch Demo</span>
-              </div>
+             
             </div>
           </div>
           <div className="absolute  bottom-4 flex items-center gap-6">
