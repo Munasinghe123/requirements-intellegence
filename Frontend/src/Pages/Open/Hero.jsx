@@ -43,11 +43,6 @@ function Hero() {
     <div className="hero relative h-screen w-full  grid grid-cols-2 bg-transparent z-0 xl:pl-30 overflow-hidden rounded-b-4xl">
       <StarBackground />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-16 z-[1] h-[850px] w-[200px] origin-top-left -rotate-[38deg] bg-gradient-to-b from-cyan-300/20 via-cyan-300/10 to-transparent blur-[65px]"
-      />
-
       <div className="relative z-10 h-full flex items-start justify-center flex-col space-y-10 ">
         <div className="space-y-10  mt-10">
           <div className="space-y-3">
@@ -60,7 +55,7 @@ function Hero() {
               </span>
               <span className="flex items-center gap-4 text-5xl xl:text-6xl whitespace-nowrap">
                 <span>Into Clear</span>
-                <span className="inline-flex h-11 w-36 xl:h-14 xl:w-48 items-center justify-center overflow-hidden rounded-full  bg-black px-2 shadow-[0_0_22px_rgba(34,211,238,0.3)]">
+                <span className="inline-flex h-11 w-36 xl:h-14 xl:w-48 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-black px-2">
                   <img
                     src={heroTextImage}
                     alt="Voice to requirements"
@@ -87,7 +82,7 @@ function Hero() {
               {isAuthenticated ? (
                 <button
                   onClick={() => navigate(decideRoute(user))}
-                  className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-2.5 text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_24px_rgba(34,211,238,0.55)] active:scale-95 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-2.5 text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 active:scale-95 cursor-pointer"
                   style={{
                     background:
                       "linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)",
@@ -100,7 +95,7 @@ function Hero() {
                 <button
                   onClick={handleGuestLogin}
                   disabled={guestLoading}
-                  className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-2.5 text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_24px_rgba(34,211,238,0.55)] active:scale-95 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-2.5 text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 active:scale-95 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                   style={{
                     background:
                       "linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)",
@@ -134,11 +129,6 @@ function Hero() {
       </div>
 
       <div className="h-[90%] absolute bottom-0 right-30 z-[1]">
-        <div
-          className="absolute bottom-10 -right-10 translate-y-1/2 w-[500px]  h-[1000px]
-          rounded-full bg-cyan-300/20 blur-[100px] pointer-events-none"
-        />
-
         <img
           src={hero}
           className="relative z-10 -right-10 w-full h-full object-contain"
@@ -146,12 +136,7 @@ function Hero() {
         />
       </div>
 
-      <div className="absolute bottom-4 right-6 lg:right-30 z-20 w-[310px] rounded-2xl border border-cyan-300/30 bg-white/[0.06] p-5 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_30px_rgba(34,211,238,0.15),inset_0_1px_0_rgba(255,255,255,0.2)]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/75 to-transparent"
-        />
-
+      <div className="absolute bottom-4 right-6 lg:right-30 z-20 w-[310px] rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
         <div className="grid grid-cols-[1fr_auto] items-center gap-4">
           <div className="min-w-0">
             <span
