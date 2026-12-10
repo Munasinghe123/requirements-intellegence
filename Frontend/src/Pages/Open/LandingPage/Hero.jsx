@@ -1,16 +1,16 @@
 import React, { useState } from "react";
 import { UserRound } from "lucide-react";
-import hero from "../../Images/hero.png";
-import audio from "../../Images/audio.png";
-import heroTextImage from "../../Images/hero-text-image.jpg";
+import hero from "../../../Images/hero.png";
+import audio from "../../../Images/audio.png";
+import heroTextImage from "../../../Images/hero-text-image.jpg";
 import { useNavigate } from "react-router-dom";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { useSelector, useDispatch } from "react-redux";
 import toast from "react-hot-toast";
-import { authApi } from "../../api/api";
-import { loginSuccess } from "../../Redux/UserSlice";
-import { decideRoute } from "../../components/DecideRoute";
-import StarBackground from "../../components/StartBackGround";
+import { authApi } from "../../../api/api";
+import { loginSuccess } from "../../../Redux/UserSlice";
+import { decideRoute } from "../../../components/DecideRoute";
+import StarBackground from "../../../components/StartBackGround";
 
 function Hero() {
   const navigate = useNavigate();

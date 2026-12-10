@@ -1,11 +1,13 @@
 import React from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
-import Home from "./Pages/Open/Home";
+import Home from "./Pages/Open/LandingPage/Home";
 import UploadAudio from "./Pages/Protected/UploadAudio";
 import Header from "./components/Header";
 import RequirementReview from "./Pages/Protected/Dashboard/RequirementReview";
 import SignUp from "./Pages/Open/SignUp";
+import CaseStudies from "./Pages/Open/CaseStudies/CaseStudies";
+import About from "./Pages/Open/About/About";
 import SelectMode from "./Pages/Protected/Select-Mode";
 import TestMeeting from "./Pages/Protected/Test-Meeting";
 import ProjectDashboard from "./Pages/Protected/Dashboard/Project-Dashboard";
@@ -53,6 +55,8 @@ function AppLayout() {
           <Route path="/upload-audio" element={<UploadAudio />} />
           <Route path="/signup"  element={<SignUp />} />
           <Route path="/get-started" element={<SignUp />} />
+          <Route path="/case-studies" element={<CaseStudies />} />
+          <Route path="/about" element={<About />} />
           <Route path="/select-mode"  element={<SelectMode />} />
           <Route path="/test-meeting" element={<TestMeeting />} />
 

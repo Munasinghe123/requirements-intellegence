@@ -2,15 +2,15 @@ import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Lock, Server, ShieldCheck, ArrowRight } from "lucide-react";
-import liveCaptureImg from "../../Images/Features/live-capture.jpg";
-import multiSourceImg from "../../Images/Features/multi-source.jpg";
-import extractionEngineImg from "../../Images/Features/extraction-engine.jpg";
-import ambiguityAiImg from "../../Images/Features/ambiguity-ai.jpeg";
-import clientSignoffImg from "../../Images/Features/client-signoff.jpg";
-import workspaceImg from "../../Images/Features/workspace.jpg";
-import securityImg from "../../Images/Features/security.jpeg";
-import serverLlmImg from "../../Images/Features/server-llm.jpg";
-import commercialLlmImg from "../../Images/Features/comercial-llm.jpeg";
+import liveCaptureImg from "../../../Images/Features/live-capture.jpg";
+import multiSourceImg from "../../../Images/Features/multi-source.jpg";
+import extractionEngineImg from "../../../Images/Features/extraction-engine.jpg";
+import ambiguityAiImg from "../../../Images/Features/ambiguity-ai.jpeg";
+import clientSignoffImg from "../../../Images/Features/client-signoff.jpg";
+import workspaceImg from "../../../Images/Features/workspace.jpg";
+import securityImg from "../../../Images/Features/security.jpeg";
+import serverLlmImg from "../../../Images/Features/server-llm.jpg";
+import commercialLlmImg from "../../../Images/Features/comercial-llm.jpeg";
 
 gsap.registerPlugin(ScrollTrigger);
 
