@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { UserRound, ArrowUpRight } from 'lucide-react'
+import { UserRound, LogIn } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
 import toast from 'react-hot-toast'
@@ -197,16 +197,12 @@ function JoinUs({ className }) {
 
                 <button
                   onClick={() =>
-                    navigate('/get-started', { state: { mode: 'signup' } })
+                    navigate('/signup', { state: { mode: 'signup' } })
                   }
                   className='group relative w-52 overflow-hidden inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-[#040912]/90 px-6 py-2.5 text-xs sm:text-sm font-semibold uppercase tracking-wide text-white/95 shadow-[0_12px_28px_rgba(0,0,0,0.75)] transition-all duration-300 hover:border-white/40 hover:bg-[#071624] hover:text-cyan-100 active:scale-95 cursor-pointer'
                 >
+                  <LogIn size={15} strokeWidth={2.5} />
                   <span>Sign Up</span>
-                  <ArrowUpRight
-                    size={16}
-                    strokeWidth={2.2}
-                    className='text-cyan-300 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
-                  />
                 </button>
               </div>
             </div>

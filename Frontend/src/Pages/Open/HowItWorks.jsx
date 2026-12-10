@@ -91,16 +91,15 @@ export default function HowItWorks({ className }) {
       if (videoWrapRef.current) {
         gsap.fromTo(
           videoWrapRef.current,
-          { y: 36, opacity: 0 },
+          { scale: 0.76 },
           {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            ease: "power3.out",
+            scale: 1,
+            ease: "none",
             scrollTrigger: {
               trigger: videoWrapRef.current,
-              start: "top 84%",
-              toggleActions: "play none none reverse",
+              start: "top 92%",
+              end: "center center",
+              scrub: 1,
               refreshPriority: 6.5,
             },
           },
@@ -111,7 +110,7 @@ export default function HowItWorks({ className }) {
     ScrollTrigger.sort();
     ScrollTrigger.refresh();
 
-    // Auto-play muted when visible, pause when scrolled away
+    // Play muted when visible, pause when scrolled away
     const videoEl = videoRef.current;
     let observer;
     if (videoEl) {
@@ -119,12 +118,12 @@ export default function HowItWorks({ className }) {
       observer = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting) {
-            videoEl.play().catch(() => {});
-          } else {
+            if (videoEl.paused) videoEl.play().catch(() => {});
+          } else if (!videoEl.paused) {
             videoEl.pause();
           }
         },
-        { threshold: 0.25 },
+        { rootMargin: "150px 0px", threshold: 0.05 },
       );
       observer.observe(videoEl);
     }
@@ -195,18 +194,17 @@ export default function HowItWorks({ className }) {
 
         <div
           ref={videoWrapRef}
-          className="mt-16 lg:mt-20 mx-auto w-full max-w-5xl overflow-hidden rounded-[24px] border border-white/10 bg-[#070C17] shadow-[0_24px_65px_rgba(0,0,0,0.75)]"
+          className="mt-16 lg:mt-20 w-full origin-center overflow-hidden rounded-[24px] border border-white/10 bg-[#070C17] shadow-[0_24px_65px_rgba(0,0,0,0.75)] will-change-transform"
         >
           <div className="relative aspect-video w-full">
             <video
               ref={videoRef}
               src={demoVideo}
               muted
-              autoPlay
               loop
               playsInline
-              preload="metadata"
-              className="h-full w-full object-cover"
+              preload="auto"
+              className="h-full w-full object-cover transform-gpu"
             />
           </div>
         </div>
