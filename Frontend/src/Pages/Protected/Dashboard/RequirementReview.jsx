@@ -95,7 +95,6 @@ export default function RequirementReview() {
   return (
     <div className="min-h-screen w-full pt-28 pb-16 px-4 md:px-12 text-white">
       <div className="max-w-5xl mx-auto space-y-8">
-        {/* HEADER BADGE & TITLE */}
         <div className="relative p-8 rounded-3xl bg-[#0f172a]/90 border border-white/10 shadow-2xl backdrop-blur-xl space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -123,13 +122,12 @@ export default function RequirementReview() {
 
           <p className="text-gray-300 text-sm leading-relaxed max-w-3xl">
             This is the software requirements specification package extracted by{" "}
-            <strong>Requirements Intelligence</strong>. Review all functional requirements,
+            <strong>ReqIntel</strong>. Review all functional requirements,
             quality attributes, external interfaces, and constraints, or submit refinements
             before final approval.
           </p>
         </div>
 
-        {/* SECTION 1: PURPOSE & SCOPE */}
         {(requirements.purpose || requirements.scope) && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {requirements.purpose && (
@@ -162,7 +160,6 @@ export default function RequirementReview() {
           </div>
         )}
 
-        {/* SECTION 2: FUNCTIONAL REQUIREMENTS */}
         <div className="p-8 rounded-3xl bg-[#0f172a]/90 border border-white/10 shadow-2xl backdrop-blur-xl space-y-6">
           <div className="flex items-center justify-between border-b border-white/10 pb-4">
             <h2 className="text-xl font-bold text-cyan-300 tracking-wide flex items-center gap-2">
@@ -210,7 +207,6 @@ export default function RequirementReview() {
           )}
         </div>
 
-        {/* SECTION 3: NON-FUNCTIONAL REQUIREMENTS */}
         <div className="p-8 rounded-3xl bg-[#0f172a]/90 border border-white/10 shadow-2xl backdrop-blur-xl space-y-6">
           <div className="flex items-center justify-between border-b border-white/10 pb-4">
             <h2 className="text-xl font-bold text-purple-300 tracking-wide flex items-center gap-2">
@@ -256,7 +252,6 @@ export default function RequirementReview() {
           )}
         </div>
 
-        {/* SECTION 4: EXTERNAL INTERFACES & CONSTRAINTS */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="p-6 rounded-3xl bg-[#0f172a]/90 border border-white/10 shadow-xl space-y-4">
             <h3 className="text-lg font-bold text-cyan-300 flex items-center gap-2">
@@ -309,7 +304,6 @@ export default function RequirementReview() {
           </div>
         </div>
 
-        {/* BOTTOM ACTION BAR */}
         <div className="sticky bottom-6 p-6 rounded-3xl bg-[#0f172a]/95 border border-cyan-400/30 shadow-[0_0_40px_rgba(0,0,0,0.8)] backdrop-blur-2xl flex flex-col sm:flex-row items-center justify-between gap-4 z-30">
           <div>
             <div className="text-sm font-bold text-white">
@@ -340,7 +334,6 @@ export default function RequirementReview() {
         </div>
       </div>
 
-      {/* REFINEMENT FEEDBACK MODAL */}
       {feedBackModal && (
         <div className="fixed inset-0 bg-black/75 backdrop-blur-md flex items-center justify-center z-50 px-4">
           <div className="relative w-full max-w-2xl bg-[#0f172a] border border-white/10 rounded-3xl shadow-2xl overflow-hidden p-8 space-y-6">

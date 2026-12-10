@@ -16,7 +16,6 @@ const FloatingInput = ({
 
   return (
     <div className="relative w-full">
-      {/* Input */}
       <input
         type={showPassowrd ? "text" : type}
         value={value}
@@ -29,12 +28,10 @@ const FloatingInput = ({
         "
       />
 
-      {/* Icon */}
       {Icon && (
         <Icon className="absolute left-3 top-3.5 text-white peer-focus:text-cyan-400 w-5 h-5 pointer-events-none" />
       )}
 
-      {/* Floating Label */}
       <label
         className="
           absolute left-10 top-3 text-white pointer-events-none

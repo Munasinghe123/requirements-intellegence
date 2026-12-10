@@ -22,7 +22,7 @@ export default function NotificationToast() {
   const isMeetingReady = toastNotification.type === "MEETING_READY";
   const roomName =
     toastNotification.room_name ||
-    (toastNotification.project_id ? `proj-${toastNotification.project_id.slice(0, 8)}` : "sysdesign-room");
+    (toastNotification.project_id ? `proj-${toastNotification.project_id.slice(0, 8)}` : "reqintel-room");
   const meetingUrl = toastNotification.project_id
     ? `${window.location.origin}/test-meeting?projectId=${toastNotification.project_id}&room=${encodeURIComponent(
         roomName
@@ -39,12 +39,10 @@ export default function NotificationToast() {
         onClick={() => handleNotificationClick(toastNotification)}
         className="group relative cursor-pointer overflow-hidden rounded-2xl border border-cyan-400/50 bg-[#0B0F1E]/95 p-5 shadow-[0_0_35px_rgba(34,211,238,0.35)] backdrop-blur-xl transition-all duration-300 hover:border-cyan-300 hover:shadow-[0_0_50px_rgba(34,211,238,0.55)] hover:scale-[1.01]"
       >
-        {/* Glowing backdrop streak */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-transparent opacity-80" />
         <div className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-cyan-500/20 blur-2xl group-hover:bg-cyan-400/30 transition-all duration-500" />
 
         <div className="relative z-10 flex items-start gap-4">
-          {/* Pulsing Bell / Video Icon */}
           <div className="relative mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-400/40 bg-cyan-950/70 text-cyan-300 shadow-[0_0_15px_rgba(34,211,238,0.3)]">
             <span className="absolute -top-1 -right-1 flex h-3 w-3">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
@@ -57,7 +55,6 @@ export default function NotificationToast() {
             )}
           </div>
 
-          {/* Text Content */}
           <div className="flex-1 min-w-0 pr-6">
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full border border-cyan-400/40 bg-cyan-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">
@@ -81,7 +78,6 @@ export default function NotificationToast() {
               {toastNotification.message}
             </p>
 
-            {/* Meeting Link with Copy Button in Notification */}
             {isMeetingReady && meetingUrl && (
               <div
                 className="mt-2.5 space-y-2"
@@ -118,7 +114,6 @@ export default function NotificationToast() {
               </div>
             )}
 
-            {/* Non-meeting action prompt */}
             {!isMeetingReady && (
               <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-cyan-300 group-hover:text-white transition-colors">
                 <RefreshCw size={13} className="animate-spin text-cyan-400" style={{ animationDuration: "3s" }} />
@@ -134,7 +129,6 @@ export default function NotificationToast() {
             )}
           </div>
 
-          {/* Dismiss button */}
           <button
             type="button"
             onClick={(e) => {

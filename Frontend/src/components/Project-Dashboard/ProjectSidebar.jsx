@@ -60,14 +60,13 @@ export default function ProjectSidebar({
         isCollapsed ? "w-20" : "w-80"
       }`}
     >
-      {/* Header with Logo and Collapse Toggle */}
       <div className="flex h-20 shrink-0 items-center justify-between border-b border-white/10 px-4">
         {!isCollapsed && (
           <div
             onClick={() => navigate("/project-dashboard")}
             className="flex items-center gap-2 cursor-pointer overflow-hidden"
           >
-            <img src={logo} alt="SysDesign" className="h-10 object-contain" />
+            <img src={logo} alt="ReqIntel" className="h-10 object-contain" />
           </div>
         )}
 
@@ -88,7 +87,6 @@ export default function ProjectSidebar({
         </button>
       </div>
 
-      {/* Projects List */}
       <div className="flex-1 overflow-y-auto px-3 py-6 custom-scrollbar overflow-x-hidden">
         {!isCollapsed && (
           <div className="flex items-center justify-between px-3">
@@ -136,7 +134,6 @@ export default function ProjectSidebar({
                     `}
                   >
                     {initials}
-                    {/* Tooltip on hover */}
                     <span className="pointer-events-none absolute left-full ml-3 z-50 hidden rounded-md bg-[#111421] px-2.5 py-1.5 text-xs font-medium text-white shadow-xl border border-white/10 group-hover:block whitespace-nowrap">
                       {project.name}
                     </span>
@@ -177,7 +174,6 @@ export default function ProjectSidebar({
         </div>
       </div>
 
-      {/* Bottom Actions */}
       <div className="shrink-0 border-t border-white/10 p-3 space-y-1">
         <div className="w-full space-y-1">
           {userRole === "PRODUCT_OWNER" && (
@@ -200,14 +196,12 @@ export default function ProjectSidebar({
             </button>
           )}
 
-          {/* Notifications */}
           <NotificationBell
             isCollapsed={isCollapsed}
             showLabel={true}
             placement="top-left"
           />
 
-          {/* Account Menu */}
           <div className="relative">
             <button
               type="button"
@@ -258,7 +252,6 @@ export default function ProjectSidebar({
             )}
           </div>
 
-          {/* Settings */}
           <button
             type="button"
             title="Settings"

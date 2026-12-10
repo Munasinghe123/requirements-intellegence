@@ -134,7 +134,6 @@ export default function CreateProjectModal({ isOpen = true, onClose, onCreated }
         "
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Decorative beehive backgrounds */}
         <img
           src={beehiveBg}
           alt=""
@@ -147,7 +146,6 @@ export default function CreateProjectModal({ isOpen = true, onClose, onCreated }
           className="pointer-events-none absolute -bottom-28 -right-24 w-[300px] rotate-180 opacity-20 z-0 select-none"
         />
 
-        {/* Modal Header */}
         <div className="flex items-start justify-between border-b border-cyan-400/20 px-6 md:px-8 py-5 relative z-10 shrink-0 bg-[#07151B]/40 backdrop-blur-sm">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-2">
@@ -178,9 +176,7 @@ export default function CreateProjectModal({ isOpen = true, onClose, onCreated }
           )}
         </div>
 
-        {/* Modal Body */}
         <div className="flex-1 overflow-y-auto overflow-x-hidden px-6 md:px-8 py-6 relative z-10 custom-scrollbar space-y-6">
-          {/* Project Name */}
           <div>
             <label className="mb-2.5 block text-sm font-medium text-gray-300">
               Project Name <span className="text-cyan-400">*</span>
@@ -195,7 +191,6 @@ export default function CreateProjectModal({ isOpen = true, onClose, onCreated }
             />
           </div>
 
-          {/* Add Client */}
           <div>
             <label className="mb-2.5 block text-sm font-medium text-gray-300">
               Add Client <span className="text-cyan-400">*</span>
@@ -346,7 +341,6 @@ export default function CreateProjectModal({ isOpen = true, onClose, onCreated }
             )}
           </div>
 
-          {/* Description */}
           <div>
             <label className="mb-2.5 block text-sm font-medium text-gray-300">
               Project Description
@@ -362,7 +356,6 @@ export default function CreateProjectModal({ isOpen = true, onClose, onCreated }
           </div>
         </div>
 
-        {/* Actions Footer */}
         <div className="flex items-center justify-end gap-3 px-6 md:px-8 py-4 border-t border-cyan-400/15 relative z-10 shrink-0 bg-[#07151B]/60 backdrop-blur-sm">
           {onClose && (
             <button

@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
 from routes.auth_dependency import get_current_user
-from services.auth_service import register_ba, login_user
+from services.auth_service import register_ba, login_user, login_guest_user
 
 auth_routes = APIRouter()
 
@@ -33,6 +33,11 @@ async def login_route(data: LoginRequest):
         data.email,
         data.password,
     )
+
+
+@auth_routes.post("/auth/guest")
+async def guest_login_route():
+    return await login_guest_user()
 
 
 @auth_routes.get("/auth/me")

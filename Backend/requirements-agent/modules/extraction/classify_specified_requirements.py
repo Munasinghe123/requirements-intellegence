@@ -26,12 +26,12 @@ quality attribute)?"
 
 - If the main verb describes a system action or capability
   ("the system shall allow/generate/send/store/display/calculate X"),
-  it is FUNCTIONAL — even if the sentence also mentions a quality word
+  it is FUNCTIONAL - even if the sentence also mentions a quality word
   in passing (e.g. "securely store").
 
-- If the requirement's entire content is a quality attribute —
+- If the requirement's entire content is a quality attribute -
   performance, response time, security, availability, usability,
-  scalability, reliability, maintainability, portability — with no
+  scalability, reliability, maintainability, portability - with no
   distinct new action being introduced, it is NON_FUNCTIONAL.
 
 EXAMPLES:
@@ -58,7 +58,7 @@ appointments without technical knowledge or developer assistance."
 -> non_functional (usability constraint. The capability to "manage
    services/schedules" is ALREADY covered by other functional
    requirements elsewhere. This sentence adds nothing new about WHAT
-   the system does — it only constrains HOW USABLE that existing
+   the system does - it only constrains HOW USABLE that existing
    capability must be, i.e. no technical training required. Any
    requirement whose real payload is "without needing X skill/
    assistance/expertise" is a usability NFR, even though it is
@@ -75,8 +75,8 @@ This pattern can appear in many different surface forms, such as:
 
 Regardless of the exact wording, if the requirement's core payload is
 a claim about ease-of-use, required skill level, or independence from
-technical/developer assistance — and the underlying action (Y) is
-already covered by a separate functional requirement elsewhere — this
+technical/developer assistance - and the underlying action (Y) is
+already covered by a separate functional requirement elsewhere - this
 is a USABILITY constraint, not new functional scope.
 
 Test: strip away the "without needing X" / "non-technical" /
@@ -411,7 +411,7 @@ def reclassify_requirements(specified_requirements: dict) -> dict:
 
     print(f"Total requirements to verify: {len(all_items)}")
 
-    # Only send id + description — never the full object with
+    # Only send id + description - never the full object with
     # source_evidence, to keep the prompt small and the LLM's
     # job narrow.
     items_for_llm = [

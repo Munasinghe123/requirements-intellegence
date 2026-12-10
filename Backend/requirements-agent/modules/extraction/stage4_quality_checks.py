@@ -78,7 +78,7 @@ def run_deterministic_quality_checks(
 
         clean_desc = desc.strip()
 
-        # 2. Reject classification filter — items classified as "reject" are excluded
+        # 2. Reject classification filter - items classified as "reject" are excluded
         if classification == "reject":
             report["rejected_count"] += 1
             report["warnings"].append(f"[Reject] Requirement {req_id} classified as 'reject' (not a software requirement). Excluded.")
@@ -118,7 +118,7 @@ def run_deterministic_quality_checks(
             report["rejected_count"] += 1
             continue
 
-        # 6. Classification validation — uncertain items will be treated as functional in output
+        # 6. Classification validation - uncertain items will be treated as functional in output
         if classification not in ["functional", "non_functional", "uncertain"]:
             report["warnings"].append(f"[Check 6 Warning] Requirement {req_id} had invalid classification '{classification}'. Marked as 'functional'.")
             classification = "functional"

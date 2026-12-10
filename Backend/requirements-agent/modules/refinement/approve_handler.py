@@ -41,7 +41,7 @@ async def approve_endpoint(req):
     """
     meeting_id: str = req.meeting_id
 
-    # Step 1 — Resume LangGraph checkpoint with approved status if applicable
+    # Step 1 - Resume LangGraph checkpoint with approved status if applicable
     if LANGGRAPH_AVAILABLE:
         try:
             from starlette.concurrency import run_in_threadpool
@@ -54,10 +54,10 @@ async def approve_endpoint(req):
         except Exception as exc:
             logger.warning(f"LangGraph resume skipped/failed: {exc}")
 
-    # Step 2 — Fetch approved requirements from checkpointer or DB
+    # Step 2 - Fetch approved requirements from checkpointer or DB
     approved_requirements = await _fetch_requirements(meeting_id)
 
-    # Step 3 — Ensure DB record is marked completed
+    # Step 3 - Ensure DB record is marked completed
     try:
         import core.db as db_mod
         if getattr(db_mod, "pool", None) and meeting_id:

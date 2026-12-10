@@ -58,7 +58,7 @@ STATEMENTS TO REJECT (do NOT normalize these into requirements):
 
 ATOMICITY RULES:
 - If a statement lists multiple distinct system behaviors in a single sentence (e.g., "The system shall detect unclear, incomplete, duplicated, contradictory, and ambiguous requirements"), split each distinct behavior into its own separate requirement candidate.
-- Each requirement candidate must be independently testable — you should be able to write one test case for it.
+- Each requirement candidate must be independently testable - you should be able to write one test case for it.
 - If a statement describes a broad capability AND a specific mechanism, extract the specific mechanism as the requirement.
 
 OUTPUT SCHEMA:

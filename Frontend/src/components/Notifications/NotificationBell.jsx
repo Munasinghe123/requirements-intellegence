@@ -50,7 +50,6 @@ export default function NotificationBell({
 
   return (
     <div className={`relative ${showLabel && !isCollapsed ? "w-full" : "inline-block"}`} ref={containerRef}>
-      {/* Bell Trigger Button */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
@@ -91,7 +90,6 @@ export default function NotificationBell({
         )}
       </button>
 
-      {/* Notifications Dropdown */}
       {isOpen && (
         <div
           className={`absolute z-50 w-[calc(100vw-2rem)] sm:w-80 md:w-96 max-w-[380px] overflow-hidden rounded-2xl border border-cyan-400/30 bg-[#0B0F1E]/95 shadow-[0_0_40px_rgba(0,0,0,0.8)] backdrop-blur-xl animate-in fade-in zoom-in-95 duration-200 ${
@@ -104,7 +102,6 @@ export default function NotificationBell({
               : "right-0 top-full mt-2"
           }`}
         >
-          {/* Header */}
           <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 bg-gradient-to-r from-cyan-950/40 via-transparent to-transparent">
             <div className="flex items-center gap-2">
               <span
@@ -132,7 +129,6 @@ export default function NotificationBell({
             )}
           </div>
 
-          {/* List */}
           <div className="max-h-80 overflow-y-auto divide-y divide-white/5 custom-scrollbar">
             {notifications.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-10 px-4 text-center text-gray-400">
@@ -154,7 +150,6 @@ export default function NotificationBell({
                     !item.is_read ? "bg-cyan-950/20" : "bg-transparent opacity-80 hover:opacity-100"
                   }`}
                 >
-                  {/* Status Indicator */}
                   <div className="mt-1 shrink-0">
                     {!item.is_read ? (
                       <span className="flex h-2.5 w-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
@@ -163,7 +158,6 @@ export default function NotificationBell({
                     )}
                   </div>
 
-                  {/* Notification Content */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-xs font-bold text-white group-hover:text-cyan-200 truncate">
