@@ -121,7 +121,7 @@ export default function ProblemStatement({ className }) {
   return (
     <section
       ref={sectionRef}
-      className={`relative ${className || ""} -mt-px z-10 flex min-h-[115vh] w-full flex-col justify-between gap-12 sm:gap-16 overflow-hidden bg-[#04070E] pt-20 sm:pt-24 pb-6 text-white`}
+      className={`relative ${className || ""} -mt-px z-10 flex min-h-[115vh] w-full flex-col justify-between gap-12 sm:gap-16 overflow-hidden bg-[#04070E] pt-20 sm:pt-24 pb-8 text-white`}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div
@@ -131,8 +131,6 @@ export default function ProblemStatement({ className }) {
               "radial-gradient(ellipse 40% 34% at 0% 0%, #0D1D30 0%, #0D1D30 16%, rgba(13,29,48,0.5) 45%, transparent 100%), radial-gradient(ellipse 40% 34% at 100% 0%, #0D1D30 0%, #0D1D30 16%, rgba(13,29,48,0.5) 45%, transparent 100%)",
           }}
         />
-        <div className="absolute top-[30%] right-[10%] h-[340px] w-[38%] rounded-full bg-cyan-500/12 blur-[140px]" />
-        <div className="absolute bottom-[22%] left-[8%] h-[280px] w-[34%] rounded-full bg-cyan-900/18 blur-[130px]" />
       </div>
 
       <div className="relative z-10 w-full px-6 lg:px-30">
@@ -142,18 +140,18 @@ export default function ProblemStatement({ className }) {
           style={{ fontFamily: "Orbitron, sans-serif" }}
         >
           Software Doesn&apos;t Fail <br /> In{" "}
-          <span className="text-cyan-300 drop-shadow-[0_0_24px_rgba(34,211,238,0.35)]">
+          <span className="text-cyan-300">
             Code.
           </span>{" "}
           It Fails In <br />
-          <span className="text-cyan-300 drop-shadow-[0_0_24px_rgba(34,211,238,0.35)]">
-            Requirements.
+          <span className="text-cyan-300">
+            Requirements
           </span>
         </h2>
 
         <div
           ref={gridRef}
-          className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-[1fr_1.55fr_1fr] gap-4 lg:gap-5 lg:h-[460px] xl:h-[500px]"
+          className="mt-12 lg:mt-14 grid grid-cols-1 lg:grid-cols-[1fr_1.55fr_1fr] gap-4 lg:gap-5 lg:h-[460px] xl:h-[500px]"
         >
           <article
             ref={card1Ref}
@@ -308,7 +306,7 @@ export default function ProblemStatement({ className }) {
 
           <article
             ref={card4Ref}
-            className="group relative flex min-h-[400px] lg:min-h-0 flex-col justify-between overflow-hidden rounded-[26px] border border-cyan-300/30 bg-[#050D18] p-6 xl:p-7 shadow-[0_24px_65px_rgba(0,0,0,0.7),0_0_45px_rgba(34,211,238,0.14)] will-change-transform"
+            className="group relative flex min-h-[400px] lg:min-h-0 flex-col justify-between overflow-hidden rounded-[26px] border border-white/15 bg-[#050D18] p-6 xl:p-7 shadow-[0_24px_65px_rgba(0,0,0,0.7)] will-change-transform"
           >
             <img
               src={problemImg}
@@ -317,11 +315,7 @@ export default function ProblemStatement({ className }) {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(34,211,238,0.28)_0%,rgba(6,24,40,0.75)_48%,rgba(4,9,18,0.96)_100%)]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/90 to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#050912]/70 via-[#050912]/60 to-[#040912]/95"
             />
 
             <div className="relative z-10">
@@ -344,7 +338,7 @@ export default function ProblemStatement({ className }) {
               </h3>
 
               <div
-                className="mt-5 bg-gradient-to-b from-white via-cyan-100 to-cyan-400 bg-clip-text text-5xl xl:text-[62px] font-bold leading-none tracking-tight text-transparent drop-shadow-[0_0_30px_rgba(34,211,238,0.28)]"
+                className="mt-5 bg-gradient-to-b from-white via-cyan-100 to-cyan-400 bg-clip-text text-5xl xl:text-[62px] font-bold leading-none tracking-tight text-transparent"
                 style={{ fontFamily: "Orbitron, sans-serif" }}
               >
                 37%

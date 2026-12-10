@@ -191,13 +191,8 @@ export default function Features({ className }) {
   return (
     <section
       ref={sectionRef}
-      className={`relative ${className || ""} z-10 w-full overflow-hidden bg-[#04070E] pt-12 pb-10 sm:pt-14 sm:pb-20 lg:h-screen lg:pt-8 lg:pb-8 lg:flex lg:flex-col lg:justify-center text-white`}
+      className={`relative ${className || ""} z-10 w-full overflow-hidden bg-[#04070E] py-20 sm:py-24 lg:h-screen lg:py-8 lg:flex lg:flex-col lg:justify-center text-white`}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute top-[22%] left-[16%] h-[340px] w-[38%] rounded-full bg-cyan-500/10 blur-[150px]" />
-        <div className="absolute bottom-[14%] right-[12%] h-[300px] w-[36%] rounded-full bg-cyan-900/20 blur-[140px]" />
-      </div>
-
       <div
         className="relative z-[1] -translate-y-3 w-full select-none pointer-events-none text-center"
         style={{
@@ -253,7 +248,7 @@ export default function Features({ className }) {
                     onClick={() => setActiveIndex(idx)}
                     className={`relative overflow-hidden rounded-[26px] border cursor-pointer transition-[flex-grow,border-color,box-shadow] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isActive
-                        ? "flex-[4.6] border-white/[0.14] bg-[#050912] shadow-[0_30px_80px_rgba(0,0,0,0.85),0_0_50px_rgba(34,211,238,0.1)]"
+                        ? "flex-[4.6] border-white/[0.14] bg-[#050912] shadow-[0_30px_80px_rgba(0,0,0,0.85)]"
                         : "flex-[0.86] border-white/[0.08] bg-[#060B14] shadow-[0_20px_50px_rgba(0,0,0,0.65)]"
                     }`}
                   >
@@ -293,27 +288,6 @@ export default function Features({ className }) {
                       aria-hidden="true"
                       className={`pointer-events-none absolute inset-0 bg-gradient-to-b from-[#060B14]/70 via-[#060B14]/60 to-[#050912]/95 transition-opacity duration-500 ${
                         isActive ? "opacity-0" : "opacity-100"
-                      }`}
-                    />
-
-                    <div
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute inset-0 z-[5] transition-opacity duration-500 ${
-                        isActive ? "opacity-0" : "opacity-100"
-                      }`}
-                    >
-                      <div className="absolute -bottom-12 -right-8 h-[180px] w-[140%] rounded-full bg-cyan-900/60 blur-[50px]" />
-                      <div className="absolute bottom-6 -left-8 h-[135px] w-[110%] rounded-full bg-cyan-700/30 blur-[45px]" />
-                      <div className="absolute -bottom-10 left-1/4 h-[140px] w-[120%] rounded-full bg-teal-950/70 blur-[55px]" />
-                      <div className="absolute top-[22%] -right-6 h-[120px] w-[100%] rounded-full bg-cyan-500/16 blur-[55px]" />
-                    </div>
-
-                    <div
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute inset-x-8 top-0 z-20 h-px bg-gradient-to-r from-transparent to-transparent transition-opacity duration-500 ${
-                        isActive
-                          ? "via-cyan-300/80 opacity-100"
-                          : "via-white/25 opacity-60"
                       }`}
                     />
 
@@ -397,7 +371,7 @@ export default function Features({ className }) {
             </div>
 
             <div
-              className={`absolute inset-0 h-full w-full overflow-hidden rounded-[26px] bg-[#050A14] shadow-[0_30px_85px_rgba(0,0,0,0.88),0_0_55px_rgba(34,211,238,0.14)] ${
+              className={`absolute inset-0 h-full w-full overflow-hidden rounded-[26px] border border-white/[0.1] bg-[#050A14] shadow-[0_30px_85px_rgba(0,0,0,0.88)] ${
                 isFlipped ? "pointer-events-auto" : "pointer-events-none"
               }`}
               style={{
@@ -425,11 +399,6 @@ export default function Features({ className }) {
                 }}
               />
 
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-10 top-0 z-20 h-px bg-gradient-to-r from-transparent via-cyan-300/85 to-transparent"
-              />
-
               <div className="relative z-10 grid h-full w-full grid-cols-12 p-8 xl:p-10">
                 <div className="col-span-5 flex flex-col justify-between pr-6">
                     <h3
@@ -437,7 +406,7 @@ export default function Features({ className }) {
                       style={{ fontFamily: "Orbitron, sans-serif" }}
                     >
                       Confidential Calls{" "}
-                      <span className="text-cyan-300 drop-shadow-[0_0_22px_rgba(34,211,238,0.35)]">
+                      <span className="text-cyan-300">
                         Never Leak.
                       </span>
                     </h3>
@@ -464,11 +433,6 @@ export default function Features({ className }) {
                         <div
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040812] via-[#040812]/90 via-44% to-transparent"
-                        />
-
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-x-6 top-0 z-20 h-px bg-gradient-to-r from-transparent via-cyan-300/75 to-transparent"
                         />
 
                         <div className="relative z-10 flex items-center justify-between gap-2">

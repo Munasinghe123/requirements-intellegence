@@ -6,6 +6,7 @@ import Results from "./Results";
 import ProblemStatement from "./Problem-Statement";
 import Features from "./Features";
 import HowItWorks from "./HowItWorks";
+import FAQ from "./FAQ";
 
 function Home() {
   const rootRef = useRef(null);
@@ -76,6 +77,7 @@ function Home() {
         <Features className="scroll-section" />
         <HowItWorks className="scroll-section" />
         <Results className="scroll-section" />
+         <FAQ className="scroll-section" />
       </div>
       <JoinUs className="scroll-section" />
     </div>

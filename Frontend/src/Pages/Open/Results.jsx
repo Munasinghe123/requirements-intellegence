@@ -160,13 +160,8 @@ function Results({ className }) {
   return (
     <section
       ref={sectionRef}
-      className={`relative ${className || ""} z-10 h-screen w-full overflow-hidden bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.08)_0%,transparent_55%),linear-gradient(to_bottom,#0D1D30_0%,#081322_28%,#050B14_64%,#04070E_100%)]`}
+      className={`relative ${className || ""} z-10 h-screen w-full overflow-hidden bg-[linear-gradient(to_bottom,#0D1D30_0%,#081322_28%,#050B14_64%,#04070E_100%)]`}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute bottom-[14%] right-[2%] h-[300px] w-[48%] rounded-full bg-cyan-500/18 blur-[120px]" />
-        <div className="absolute top-[20%] left-[-4%] h-[280px] w-[42%] rounded-full bg-cyan-900/30 blur-[120px]" />
-      </div>
-
       <div
         ref={introRef}
         className="absolute inset-0 z-20 flex items-center justify-center px-6 lg:px-30 select-none text-center"

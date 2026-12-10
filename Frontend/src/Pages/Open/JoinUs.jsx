@@ -144,7 +144,7 @@ function JoinUs({ className }) {
           <div className='relative flex h-full w-full items-center justify-center rounded-full border-2 border-cyan-400/60 bg-black/70  backdrop-blur-md'>
             <div className='pointer-events-none absolute inset-3 rounded-full border border-dashed border-cyan-300/45 animate-[spin_35s_linear_infinite]' />
 
-            <div className='pointer-events-none absolute inset-6 rounded-full border border-cyan-200/35 bg-[radial-gradient(circle_at_50%_28%,rgba(34,211,238,0.22)_0%,rgba(6,24,38,0.88)_55%,rgba(0,0,0,0.96)_100%)] shadow-[inset_0_0_35px_rgba(34,211,238,0.2)]' />
+            <div className='pointer-events-none absolute inset-6 rounded-full border border-white/15 bg-[#040912]/95' />
 
             <div className='relative z-10 flex flex-col items-center justify-center px-8 text-center'>
               <span
@@ -155,23 +155,23 @@ function JoinUs({ className }) {
               </span>
 
               <span
-                className='mt-1.5 text-base md:text-lg font-bold uppercase tracking-[0.12em] text-white drop-shadow-[0_0_14px_rgba(103,232,249,0.45)]'
+                className='mt-1.5 text-base md:text-lg font-bold uppercase tracking-[0.12em] text-white'
                 style={{ fontFamily: 'Orbitron, sans-serif' }}
               >
                 Ship Clear Specs
               </span>
 
               <div className='my-3 flex w-40 items-center justify-center'>
-                <div className='h-px flex-1 bg-gradient-to-r from-transparent to-cyan-300/80' />
-                <div className='mx-2 h-2 w-2 rotate-45 bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.95)]' />
-                <div className='h-px flex-1 bg-gradient-to-l from-transparent to-cyan-300/80' />
+                <div className='h-px flex-1 bg-gradient-to-r from-transparent to-white/25' />
+                <div className='mx-2 h-2 w-2 rotate-45 bg-cyan-300' />
+                <div className='h-px flex-1 bg-gradient-to-l from-transparent to-white/25' />
               </div>
 
               <div className='mt-1 flex flex-col items-center gap-2.5'>
                 {isAuthenticated ? (
                   <button
                     onClick={() => navigate(decideRoute(user))}
-                    className='w-52 inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_24px_rgba(34,211,238,0.55)] active:scale-95 cursor-pointer'
+                    className='w-52 inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 active:scale-95 cursor-pointer'
                     style={{
                       background:
                         'linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)',
@@ -184,7 +184,7 @@ function JoinUs({ className }) {
                   <button
                     onClick={handleGuestLogin}
                     disabled={guestLoading}
-                    className='w-52 inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_24px_rgba(34,211,238,0.55)] active:scale-95 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed'
+                    className='w-52 inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 active:scale-95 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed'
                     style={{
                       background:
                         'linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)',
@@ -199,12 +199,8 @@ function JoinUs({ className }) {
                   onClick={() =>
                     navigate('/get-started', { state: { mode: 'signup' } })
                   }
-                  className='group relative w-52 overflow-hidden inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-[#040912]/90 px-6 py-2.5 text-xs sm:text-sm font-semibold uppercase tracking-wide text-white/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_12px_28px_rgba(0,0,0,0.75)] transition-all duration-300 hover:border-cyan-300/60 hover:bg-[#071624] hover:text-cyan-100 hover:shadow-[inset_0_1px_0_rgba(103,232,249,0.45),0_0_24px_rgba(34,211,238,0.25)] active:scale-95 cursor-pointer'
+                  className='group relative w-52 overflow-hidden inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-[#040912]/90 px-6 py-2.5 text-xs sm:text-sm font-semibold uppercase tracking-wide text-white/95 shadow-[0_12px_28px_rgba(0,0,0,0.75)] transition-all duration-300 hover:border-white/40 hover:bg-[#071624] hover:text-cyan-100 active:scale-95 cursor-pointer'
                 >
-                  <span
-                    aria-hidden='true'
-                    className='pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-100'
-                  />
                   <span>Sign Up</span>
                   <ArrowUpRight
                     size={16}
