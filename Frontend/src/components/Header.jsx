@@ -119,7 +119,7 @@ function Header() {
         <Link to="/" className="shrink-0">
           <img
             src={Logo}
-            className="h-9 w-auto lg:h-10 object-contain cursor-pointer"
+            className="h-9 w-auto lg:h-8 object-contain cursor-pointer"
             alt="logo"
           />
         </Link>
@@ -156,7 +156,7 @@ function Header() {
               ))}
             </nav>
 
-            {location.pathname !== "/get-started" ? (
+            {location.pathname !== "/signup" ? (
               <Link
                 to="/get-started"
                 className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs sm:text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_20px_rgba(34,211,238,0.55)] active:scale-95 cursor-pointer shrink-0"
@@ -166,7 +166,7 @@ function Header() {
                 }}
               >
                 <LogIn size={15} strokeWidth={2.5} />
-                <span>Login</span>
+                <span>Sign Up</span>
               </Link>
             ) : (
               <div className="w-20" />
