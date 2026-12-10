@@ -1,11 +1,11 @@
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import captureConversationsImg from "../../Images/HowItWorks/capture-converstions.jpg";
-import insightsImg from "../../Images/HowItWorks/insights.jpg";
-import hiddenGapsImg from "../../Images/HowItWorks/hidden-gaps.jpg";
-import clientReviewImg from "../../Images/HowItWorks/client-review.jpg";
-import demoVideo from "../../Images/HowItWorks/video.mp4";
+import captureConversationsImg from "../../../Images/HowItWorks/capture-converstions.jpg";
+import insightsImg from "../../../Images/HowItWorks/insights.jpg";
+import hiddenGapsImg from "../../../Images/HowItWorks/hidden-gaps.jpg";
+import clientReviewImg from "../../../Images/HowItWorks/client-review.jpg";
+import demoVideo from "../../../Images/HowItWorks/video.mp4";
 
 gsap.registerPlugin(ScrollTrigger);
 

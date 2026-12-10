@@ -1,6 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faGoogle } from "@fortawesome/free-brands-svg-icons";
 import { UserRound, Mail, KeyRound, Eye, EyeOff, ArrowLeft } from "lucide-react";
 import { authApi } from "../../api/api";
 import toast from "react-hot-toast";
@@ -11,6 +9,7 @@ import { decideRoute } from "../../components/DecideRoute";
 import logo from "../../Images/logo.png";
 import loginImg from "../../Images/SignUp/login.jpeg";
 import registerImg from "../../Images/SignUp/register.jpg";
+import googleIcon from "../../Images/SignUp/google.png";
 
 export default function SignUp() {
   const dispatch = useDispatch();
@@ -310,7 +309,11 @@ export default function SignUp() {
               onClick={() => toast("Google OAuth is not configured yet.")}
               className="flex w-full items-center justify-center gap-2.5 rounded-full border border-white/20 bg-[#040912]/90 py-2.5 text-xs sm:text-sm font-semibold uppercase tracking-wide text-white/95 transition-all duration-300 hover:border-white/40 hover:bg-[#071624] hover:text-cyan-100 active:scale-95 cursor-pointer"
             >
-              <FontAwesomeIcon icon={faGoogle} className="w-4 h-4" />
+              <img
+                src={googleIcon}
+                alt="Google"
+                className="h-4 w-4 object-contain"
+              />
               <span>Continue with Google</span>
             </button>
 

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Plus } from "lucide-react";
-import faqImg from "../../Images/Faq/faq.jpg";
+import faqImg from "../../../Images/Faq/faq.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 

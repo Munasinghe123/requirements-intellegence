@@ -5,11 +5,11 @@ import { UserRound, LogIn } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useSelector, useDispatch } from 'react-redux'
 import toast from 'react-hot-toast'
-import { authApi } from '../../api/api'
-import { loginSuccess } from '../../Redux/UserSlice'
-import { decideRoute } from '../../components/DecideRoute'
-import roboarm from '../../Images/WhyUs/roboarm.png'
-import arm from '../../Images/WhyUs/arm.png'
+import { authApi } from '../../../api/api'
+import { loginSuccess } from '../../../Redux/UserSlice'
+import { decideRoute } from '../../../components/DecideRoute'
+import roboarm from '../../../Images/WhyUs/roboarm.png'
+import arm from '../../../Images/WhyUs/arm.png'
 
 gsap.registerPlugin(ScrollTrigger)
 

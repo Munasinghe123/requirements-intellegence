@@ -1,12 +1,12 @@
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import DomainFolderCard from "../../features/results/components/DomainFolderCard";
+import DomainFolderCard from "../../../features/results/components/DomainFolderCard";
 
-import ecommerceImg from "../../Images/Results/ecommerce.jpg";
-import foodDeliveryImg from "../../Images/Results/fooddelivery.jpg";
-import healthcareImg from "../../Images/Results/healthcare.jpg";
-import taskManagementImg from "../../Images/Results/taskmanagement.jpg";
+import ecommerceImg from "../../../Images/Results/ecommerce.jpg";
+import foodDeliveryImg from "../../../Images/Results/fooddelivery.jpg";
+import healthcareImg from "../../../Images/Results/healthcare.jpg";
+import taskManagementImg from "../../../Images/Results/taskmanagement.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 

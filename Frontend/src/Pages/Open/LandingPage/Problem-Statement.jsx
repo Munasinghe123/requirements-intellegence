@@ -2,10 +2,10 @@ import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Solution from "./Solution";
-import problemImg from "../../Images/ProblemStatement/problem.jpg";
-import manualDocImg from "../../Images/ProblemStatement/manual-documentation.jpg";
-import scatteredImg from "../../Images/ProblemStatement/scattered-conversations.jpg";
-import hiddenAmbiguityImg from "../../Images/ProblemStatement/hidden-ambiguity.jpg";
+import problemImg from "../../../Images/ProblemStatement/problem.jpg";
+import manualDocImg from "../../../Images/ProblemStatement/manual-documentation.jpg";
+import scatteredImg from "../../../Images/ProblemStatement/scattered-conversations.jpg";
+import hiddenAmbiguityImg from "../../../Images/ProblemStatement/hidden-ambiguity.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
