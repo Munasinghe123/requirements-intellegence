@@ -14,84 +14,43 @@ const STEPS = [
     number: "01",
     title: "Capture Conversations",
     description:
-      "Start a live AI meeting or upload recorded calls, voice notes, and raw documents into one workspace.",
+      "Upload recorded discovery calls, voice memos, and raw specification documents into one shared workspace — no more digging across scattered emails and folders.",
     image: captureConversationsImg,
-    offsetClass: "lg:mt-0",
   },
   {
     number: "02",
     title: "AI Extracts FR & NFR",
     description:
-      "Sensitive data is masked while ReqIntel turns raw discussion into structured Functional and Non-Functional requirements.",
+      "Sensitive client data is masked on your server while ReqIntel automatically turns raw discussion into structured Functional and Non-Functional requirements.",
     image: insightsImg,
-    offsetClass: "lg:mt-14",
   },
   {
     number: "03",
     title: "Clarify Hidden Gaps",
     description:
-      "Vague wishes like 'fast' or 'secure' are flagged automatically with targeted clarification questions.",
+      "Vague wishes like 'make it fast' or 'keep it secure' are flagged automatically with targeted clarification questions so analysts and clients resolve ambiguity together.",
     image: hiddenGapsImg,
-    offsetClass: "lg:mt-28",
   },
   {
     number: "04",
     title: "Review & Sign Off",
     description:
-      "Stakeholders refine, version, and approve every requirement upfront - locking a clean spec for engineering.",
+      "Stakeholders review, refine, version, and approve every requirement upfront — locking a clean, signed-off specification before engineering writes a single line of code.",
     image: clientReviewImg,
-    offsetClass: "lg:mt-42",
   },
 ];
 
 export default function HowItWorks({ className }) {
   const sectionRef = useRef(null);
-  const headerRef = useRef(null);
-  const cardsRef = useRef([]);
   const videoWrapRef = useRef(null);
   const videoRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        headerRef.current,
-        { y: 28, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.75,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: headerRef.current,
-            start: "top 86%",
-            toggleActions: "play none none reverse",
-            refreshPriority: 6.5,
-          },
-        },
-      );
-
-      gsap.fromTo(
-        cardsRef.current.filter(Boolean),
-        { y: 36, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 72%",
-            toggleActions: "play none none reverse",
-            refreshPriority: 6.5,
-          },
-        },
-      );
-
       if (videoWrapRef.current) {
         gsap.fromTo(
           videoWrapRef.current,
-          { scale: 0.76 },
+          { scale: 0.82 },
           {
             scale: 1,
             ease: "none",
@@ -137,64 +96,88 @@ export default function HowItWorks({ className }) {
   return (
     <section
       ref={sectionRef}
-      className={`relative ${className || ""} z-10 w-full overflow-hidden bg-[#04070E] py-20 sm:py-24 text-white`}
+      className={`relative ${className || ""} z-10 w-full overflow-x-clip bg-[#04070E] py-20 sm:py-24 text-white`}
     >
       <div className="relative z-10 w-full px-6 lg:px-30">
-        <div ref={headerRef} className="mb-12 lg:mb-14 text-center">
+        <div className="mb-8 lg:mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 text-left">
           <h2
-            className="text-3xl sm:text-4xl xl:text-5xl font-bold uppercase leading-[1.15] tracking-tight text-white"
-            style={{ fontFamily: "Orbitron, sans-serif" }}
+            className="text-3xl sm:text-4xl xl:text-5xl font-bold leading-[1.15] tracking-tight text-white"
+            style={{ fontFamily: "var(--font-display)" }}
           >
-            Four Steps To{" "}
-            <span className="text-cyan-300">
-              Clear Specs
-            </span>
+            Four Steps To <br />
+            <span className="text-cyan-300">Clear Specs</span>
           </h2>
+
+          <p
+            className="text-xs sm:text-sm font-semibold  tracking-[0.24em] text-slate-300/90"
+            style={{ fontFamily: "var(--font-sans)" }}
+          >
+            Our Process
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-14 xl:gap-x-6 items-start pt-10 xl:pt-14">
+        {/* Sticky Stacked Editorial Rows */}
+        <div className="relative space-y-10 lg:space-y-14">
           {STEPS.map((step, idx) => (
-            <div
+            <article
               key={step.number}
-              ref={(el) => {
-                cardsRef.current[idx] = el;
+              className="sticky grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch"
+              style={{
+                top: `${88 + idx * 68}px`,
+                zIndex: idx + 1,
               }}
-              className={`group relative ${step.offsetClass}`}
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute -top-9 right-4 xl:-top-20 z-0 text-7xl xl:text-9xl font-bold leading-none tracking-tight text-cyan-100/50 transition-colors duration-300 group-hover:text-cyan-300/25"
-                style={{ fontFamily: "Orbitron, sans-serif" }}
-              >
-                {step.number}
-              </span>
+              {/* Left Side: Clean rounded photo (previous photo peeks above rounded top corners) */}
+              <div className="lg:col-span-6">
+                <div className="relative h-[260px] sm:h-[340px] lg:h-[400px] xl:h-[440px] w-full overflow-hidden rounded-2xl bg-[#070C17] shadow-[0_-10px_30px_rgba(0,0,0,0.45)]">
+                  <img
+                    src={step.image}
+                    alt={step.title}
+                    className="h-full w-full object-cover object-center brightness-[0.88] contrast-[1.04]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#04070E]/65 via-transparent to-[#04070E]/90"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04070E] via-[#04070E]/80 via-32% to-transparent"
+                  />
+                </div>
+              </div>
 
-              <article className="relative z-10 flex min-h-[260px] xl:min-h-[290px] flex-col justify-end overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#070C17] p-6 xl:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.55)] transition-[border-color,box-shadow] duration-300 group-hover:border-white/20 group-hover:shadow-[0_24px_60px_rgba(0,0,0,0.7)]">
-                <img
-                  src={step.image}
-                  alt={step.title}
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-70 brightness-[0.85] contrast-[1.05] transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050912] via-[#050912]/80 via-45% to-[#050912]/20"
-                />
-                <div className="relative z-10">
-                  <h3 className="text-lg xl:text-[19px] font-bold tracking-tight text-white">
+              {/* Right Side: Solid backdrop panel so each step cleanly masks the previous description while leaving its title row visible */}
+              <div className="lg:col-span-6 bg-[#04070E] border-t border-white/15 pt-4 pb-8">
+                <div className="flex items-start gap-2.5">
+                  <span
+                    className="mt-1 text-xs font-bold tracking-wider text-cyan-300"
+                    style={{ fontFamily: "var(--font-display)" }}
+                  >
+                    {step.number}
+                  </span>
+                  <h3
+                    className="text-2xl sm:text-3xl xl:text-[32px] font-bold leading-[1.18] tracking-tight text-white"
+                    style={{ fontFamily: "var(--font-display)" }}
+                  >
                     {step.title}
                   </h3>
-                  <p className="mt-2.5 text-xs xl:text-[13px] leading-relaxed text-slate-300/90">
-                    {step.description}
-                  </p>
                 </div>
-              </article>
-            </div>
+
+                <p
+                  className="mt-4 pl-7 text-sm sm:text-base leading-relaxed text-slate-400 max-w-lg"
+                  style={{ fontFamily: "var(--font-sans)" }}
+                >
+                  {step.description}
+                </p>
+              </div>
+            </article>
           ))}
         </div>
 
+        {/* Product Demo Video */}
         <div
           ref={videoWrapRef}
-          className="mt-16 lg:mt-20 w-full origin-center overflow-hidden rounded-[24px] border border-white/10 bg-[#070C17] shadow-[0_24px_65px_rgba(0,0,0,0.75)] will-change-transform"
+          className="mt-20 lg:mt-24 w-full origin-center overflow-hidden rounded-[24px] border border-white/10 bg-[#070C17] shadow-[0_24px_65px_rgba(0,0,0,0.75)] will-change-transform"
         >
           <div className="relative aspect-video w-full">
             <video

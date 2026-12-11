@@ -1,6 +1,5 @@
 import React from "react";
 import ProjectSidebar from "../../../components/Project-Dashboard/ProjectSidebar";
-import SelectModeModal from "../../../components/Project-Dashboard/Modals/SelectModeModal";
 import UploadModal from "../../../components/Project-Dashboard/Modals/UploadModal";
 import EmptyProjectState from "../../../components/Project-Dashboard/Modals/EmptyProjectState";
 import CreateProjectModal from "../../../components/Project-Dashboard/Modals/CreateProjectModal";
@@ -58,7 +57,7 @@ export default function ProjectDashboard() {
               activeProject={activeProject}
               userRole={currentUser?.role}
               analysisStatus={dashboard.analysisStatus}
-              onStartAnalysis={() => dashboard.setShowSelectMode(true)}
+              onStartAnalysis={() => dashboard.setShowUpload(true)}
               onOpenViewRequirements={dashboard.handleOpenViewRequirements}
               onOpenClientReview={() =>
                 dashboard.setShowClientReviewModal(true)
@@ -72,13 +71,6 @@ export default function ProjectDashboard() {
         <ClientRequirementReview
           onClose={dashboard.handleCloseClientReview}
           projectId={projectId}
-        />
-      )}
-
-      {dashboard.showSelectMode && (
-        <SelectModeModal
-          onClose={() => dashboard.setShowSelectMode(false)}
-          onSelectMode={dashboard.handleSelectMode}
         />
       )}
 

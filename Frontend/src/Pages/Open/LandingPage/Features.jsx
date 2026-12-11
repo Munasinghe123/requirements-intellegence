@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Lock, Server, ShieldCheck, ArrowRight } from "lucide-react";
-import liveCaptureImg from "../../../Images/Features/live-capture.jpg";
 import multiSourceImg from "../../../Images/Features/multi-source.jpg";
 import extractionEngineImg from "../../../Images/Features/extraction-engine.jpg";
 import ambiguityAiImg from "../../../Images/Features/ambiguity-ai.jpeg";
@@ -17,17 +16,6 @@ gsap.registerPlugin(ScrollTrigger);
 const FEATURES = [
   {
     id: "01",
-    shortTitle: "Live Capture",
-    title: "Live AI Meeting Capture",
-    solves: "Scattered Conversations",
-    benefit:
-      "Capture every stakeholder decision in real time as calls happen - zero frantic note-taking and zero forgotten side agreements.",
-    image: liveCaptureImg,
-    objectPosition: "50% 35%",
-    grade: "brightness-[0.9] saturate-[0.95] contrast-[1.04]",
-  },
-  {
-    id: "02",
     shortTitle: "Multi-Source",
     title: "Multi-Source Ingestion",
     solves: "Scattered Conversations",
@@ -38,7 +26,7 @@ const FEATURES = [
     grade: "brightness-[0.95] saturate-[1.05] contrast-[1.05]",
   },
   {
-    id: "03",
+    id: "02",
     shortTitle: "FR / NFR Engine",
     title: "Automated FR & NFR Extraction",
     solves: "Manual Documentation Drag",
@@ -49,7 +37,7 @@ const FEATURES = [
     grade: "brightness-[0.88] saturate-[0.9] contrast-[1.04]",
   },
   {
-    id: "04",
+    id: "03",
     shortTitle: "Ambiguity AI",
     title: "Ambiguity Detection",
     solves: "Hidden Ambiguity",
@@ -60,7 +48,7 @@ const FEATURES = [
     grade: "brightness-[0.84] saturate-[0.95] contrast-[1.05]",
   },
   {
-    id: "05",
+    id: "04",
     shortTitle: "Client Sign-Off",
     title: "Interactive Client Review & Sign-Off",
     solves: "Costly Late Rework",
@@ -71,7 +59,7 @@ const FEATURES = [
     grade: "brightness-[0.96] saturate-[1.05] contrast-[1.05]",
   },
   {
-    id: "06",
+    id: "05",
     shortTitle: "Workspace",
     title: "Unified Workspace",
     solves: "Documentation Drag & Rework",
@@ -204,16 +192,16 @@ export default function Features({ className }) {
       >
         <h2
           ref={featuresTitleRef}
-          className="block w-full text-[15.2vw] font-bold uppercase leading-[0.82] tracking-[-0.03em] text-cyan-100/50"
-          style={{ fontFamily: "Orbitron, sans-serif" }}
+          className="block w-full text-[14.2vw] font-bold uppercase leading-[0.82] tracking-[-0.03em] text-cyan-100/50"
+          style={{ fontFamily: "var(--font-display)" }}
         >
           FEATURES
         </h2>
         <h2
           ref={securityTitleRef}
           aria-hidden={!isFlipped}
-          className="hidden lg:block absolute inset-0 w-full text-[15.2vw] font-bold uppercase leading-[0.82] tracking-[-0.03em] text-cyan-100/50 opacity-0"
-          style={{ fontFamily: "Orbitron, sans-serif" }}
+          className="hidden lg:block absolute inset-0 w-full text-[14.2vw] font-bold uppercase leading-[0.82] tracking-[-0.03em] text-cyan-100/50 opacity-0"
+          style={{ fontFamily: "var(--font-display)" }}
         >
           SECURITY
         </h2>
@@ -300,7 +288,7 @@ export default function Features({ className }) {
                     >
                       <span
                         className="text-xs font-semibold tracking-widest text-white/40"
-                        style={{ fontFamily: "Orbitron, sans-serif" }}
+                        style={{ fontFamily: "var(--font-display)" }}
                       >
                         {feature.id}
                       </span>
@@ -309,7 +297,7 @@ export default function Features({ className }) {
                         <span className="h-5 w-px bg-gradient-to-b from-transparent via-white/20 to-transparent" />
                         <span
                           className="[writing-mode:vertical-rl] rotate-180 text-base xl:text-lg font-bold uppercase tracking-[0.16em] text-white/75 whitespace-nowrap"
-                          style={{ fontFamily: "Orbitron, sans-serif" }}
+                          style={{ fontFamily: "var(--font-display)" }}
                         >
                           {feature.shortTitle}
                         </span>
@@ -346,7 +334,7 @@ export default function Features({ className }) {
 
                         <span
                           className="text-xs font-semibold tracking-widest text-white/45"
-                          style={{ fontFamily: "Orbitron, sans-serif" }}
+                          style={{ fontFamily: "var(--font-display)" }}
                         >
                           {feature.id}
                         </span>
@@ -354,8 +342,8 @@ export default function Features({ className }) {
 
                       <div className="mt-auto max-w-lg">
                         <h3
-                          className="text-2xl xl:text-[30px] font-bold uppercase leading-[1.12] tracking-tight text-white"
-                          style={{ fontFamily: "Orbitron, sans-serif" }}
+                          className="text-2xl xl:text-[30px] font-bold leading-[1.12] tracking-tight text-white"
+                          style={{ fontFamily: "var(--font-display)" }}
                         >
                           {feature.title}
                         </h3>
@@ -402,8 +390,8 @@ export default function Features({ className }) {
               <div className="relative z-10 grid h-full w-full grid-cols-12 p-8 xl:p-10">
                 <div className="col-span-5 flex flex-col justify-between pr-6">
                     <h3
-                      className="mt-3 text-2xl xl:text-3xl font-bold uppercase leading-[1.12] tracking-tight text-white"
-                      style={{ fontFamily: "Orbitron, sans-serif" }}
+                      className="mt-3 text-2xl xl:text-3xl font-bold leading-[1.12] tracking-tight text-white"
+                      style={{ fontFamily: "var(--font-display)" }}
                     >
                       Confidential Calls{" "}
                       <span className="text-cyan-300">
@@ -441,7 +429,7 @@ export default function Features({ className }) {
                           </span>
                           <span
                             className="text-xs font-semibold text-white/50"
-                            style={{ fontFamily: "Orbitron, sans-serif" }}
+                            style={{ fontFamily: "var(--font-display)" }}
                           >
                             {pillar.id}
                           </span>
@@ -449,8 +437,8 @@ export default function Features({ className }) {
 
                         <div className="relative z-10 mt-auto">
                           <h4
-                            className="text-base xl:text-lg font-bold uppercase leading-[1.18] tracking-tight text-white"
-                            style={{ fontFamily: "Orbitron, sans-serif" }}
+                            className="text-base xl:text-lg font-bold leading-[1.18] tracking-tight text-white"
+                            style={{ fontFamily: "var(--font-display)" }}
                           >
                             {pillar.title}
                           </h4>
@@ -497,7 +485,7 @@ export default function Features({ className }) {
                         className={`block text-[10px] font-bold ${
                           isActive ? "text-cyan-300" : "text-white/40"
                         }`}
-                        style={{ fontFamily: "Orbitron, sans-serif" }}
+                        style={{ fontFamily: "var(--font-display)" }}
                       >
                         {feature.id}
                       </span>
@@ -553,8 +541,8 @@ export default function Features({ className }) {
                   Zero-Leakage Architecture
                 </span>
                 <h3
-                  className="mt-2.5 text-2xl font-bold uppercase leading-tight text-white"
-                  style={{ fontFamily: "Orbitron, sans-serif" }}
+                  className="mt-2.5 text-2xl font-bold leading-tight text-white"
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   Confidential Calls{" "}
                   <span className="text-cyan-300">Never Leak.</span>
@@ -583,15 +571,15 @@ export default function Features({ className }) {
                       </span>
                       <span
                         className="text-[11px] font-semibold text-white/50"
-                        style={{ fontFamily: "Orbitron, sans-serif" }}
+                        style={{ fontFamily: "var(--font-display)" }}
                       >
                         {pillar.id}
                       </span>
                     </div>
                     <div className="relative z-10 mt-auto">
                       <h4
-                        className="text-sm font-bold uppercase text-white"
-                        style={{ fontFamily: "Orbitron, sans-serif" }}
+                        className="text-sm font-bold text-white"
+                        style={{ fontFamily: "var(--font-display)" }}
                       >
                         {pillar.title}
                       </h4>

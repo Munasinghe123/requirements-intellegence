@@ -68,8 +68,8 @@ export default function CaseStudiesList({
         {/* Filter bar */}
         <div className="border-b border-white/[0.08] pb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <h2
-            className="text-xl sm:text-2xl font-bold uppercase tracking-tight text-white"
-            style={{ fontFamily: "Orbitron, sans-serif" }}
+            className="text-xl sm:text-2xl font-bold tracking-tight text-white"
+            style={{ fontFamily: "var(--font-display)" }}
           >
             Domain <span className="text-cyan-300">Walkthroughs</span>
           </h2>
@@ -123,7 +123,7 @@ export default function CaseStudiesList({
                 <div className="inline-flex items-center gap-3">
                   <span
                     className="text-xs font-semibold tracking-widest text-white/60"
-                    style={{ fontFamily: "Orbitron, sans-serif" }}
+                    style={{ fontFamily: "var(--font-display)" }}
                   >
                     {item.id}
                   </span>
@@ -142,8 +142,8 @@ export default function CaseStudiesList({
               <div className="relative z-10 mt-auto flex items-end justify-between gap-6 pt-16">
                 <div className="max-w-2xl">
                   <h2
-                    className="text-2xl sm:text-3xl xl:text-4xl font-bold uppercase leading-[1.12] tracking-tight text-white"
-                    style={{ fontFamily: "Orbitron, sans-serif" }}
+                    className="text-2xl sm:text-3xl xl:text-4xl font-bold leading-[1.12] tracking-tight text-white"
+                    style={{ fontFamily: "var(--font-display)" }}
                   >
                     {item.title}
                   </h2>
@@ -188,8 +188,8 @@ export default function CaseStudiesList({
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-8">
               <h2
-                className="text-3xl sm:text-5xl xl:text-[54px] font-bold uppercase leading-[1.08] tracking-tight text-white"
-                style={{ fontFamily: "Orbitron, sans-serif" }}
+                className="text-3xl sm:text-5xl xl:text-[54px] font-bold leading-[1.08] tracking-tight text-white"
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 Run ReqIntel <br/> On Your{" "}
                 <span className="text-cyan-300">Next Call.</span>
@@ -288,8 +288,8 @@ export default function CaseStudiesList({
                 </span>
                 <h3
                   id="case-modal-title"
-                  className="mt-1.5 text-xl sm:text-2xl font-bold uppercase leading-tight text-white"
-                  style={{ fontFamily: "Orbitron, sans-serif" }}
+                  className="mt-1.5 text-xl sm:text-2xl font-bold leading-tight text-white"
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   {selectedCase.title}
                 </h3>
@@ -299,7 +299,7 @@ export default function CaseStudiesList({
             {/* Modal body: clean 3-stage artifact flow */}
             <div className="p-6 sm:p-8 space-y-6">
               <div>
-                <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <h4 className="text-[11px] font-semibold tracking-[0.2em] text-slate-500">
                   The Challenge
                 </h4>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
@@ -311,7 +311,7 @@ export default function CaseStudiesList({
                 <div>
                   <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
                     <MessageSquareQuote size={14} />
-                    <span>01 · Raw Meeting Excerpt</span>
+                    <span>01 · Raw Input Excerpt</span>
                   </div>
                   <p className="mt-2 text-sm italic leading-relaxed text-slate-200">
                     {selectedCase.breakdown.rawExcerpt}
@@ -340,7 +340,7 @@ export default function CaseStudiesList({
               </div>
 
               <div className="border-t border-white/[0.08] pt-5">
-                <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <h4 className="text-[11px] font-semibold tracking-[0.2em] text-slate-500">
                   Why It Matters
                 </h4>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-200">

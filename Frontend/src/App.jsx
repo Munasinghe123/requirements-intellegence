@@ -8,8 +8,6 @@ import RequirementReview from "./Pages/Protected/Dashboard/RequirementReview";
 import SignUp from "./Pages/Open/SignUp";
 import CaseStudies from "./Pages/Open/CaseStudies/CaseStudies";
 import About from "./Pages/Open/About/About";
-import SelectMode from "./Pages/Protected/Select-Mode";
-import TestMeeting from "./Pages/Protected/Test-Meeting";
 import ProjectDashboard from "./Pages/Protected/Dashboard/Project-Dashboard";
 import UserPage from "./Pages/Protected/User/User-Page";
 import Footer from "./components/Footer";
@@ -22,12 +20,11 @@ function AppLayout() {
   const location = useLocation();
 
   // Pages where we suppress the shared shell (Header / StarBackground / Footer)
-  const isMeetingUI        = location.pathname === "/test-meeting";
   const isUserDashboard    = location.pathname === "/user-dashboard";
   const isSignUp = location.pathname === "/signup" || location.pathname === "/get-started";
   const isProjectDashboard = location.pathname.startsWith("/project-dashboard");
   const isHomePage         = location.pathname === "/";
-  const showFooter         = !isMeetingUI && !isUserDashboard && !isProjectDashboard && !isSignUp  ;
+  const showFooter         = !isUserDashboard && !isProjectDashboard && !isSignUp;
 
 
   return (
@@ -47,7 +44,7 @@ function AppLayout() {
         }}
       />
       <NotificationToast />
-      {!isMeetingUI && !isProjectDashboard && !isSignUp && <Header />}
+      {!isProjectDashboard && !isSignUp && <Header />}
 
       <div className={`relative z-10 ${isHomePage ? "" : "bg-[#05050f]"}`}>
         <Routes>
@@ -57,8 +54,6 @@ function AppLayout() {
           <Route path="/get-started" element={<SignUp />} />
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/about" element={<About />} />
-          <Route path="/select-mode"  element={<SelectMode />} />
-          <Route path="/test-meeting" element={<TestMeeting />} />
 
           <Route path="/user"                         element={<UserPage />} />
           <Route path="/project-dashboard"            element={<ProjectDashboard />} />

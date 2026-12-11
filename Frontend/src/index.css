@@ -1,10 +1,15 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Geist", sans-serif;
+}
 
 @layer base {
   body {
     background: #05050f;
     margin: 0;
+    font-family: var(--font-sans);
   }
 
   #root {

@@ -2,7 +2,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Mail, ArrowUp } from "lucide-react";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
-import StarBackground from "./StartBackGround";
 
 const FOOTER_LINKS = [
   
@@ -15,9 +14,7 @@ const FOOTER_LINKS = [
 function Footer() {
   return (
     <footer className="relative w-full overflow-hidden bg-[#05050f] text-white">
-      <StarBackground starCount={2500} shootingStars={2} />
-
-      <div className="relative z-10 w-full px-8 sm:px-14 lg:px-24 pt-8 sm:pt-10 pb-2 flex flex-col sm:flex-row items-start justify-between gap-6">
+      <div className="relative z-10 w-full px-6 lg:px-30 pt-8 sm:pt-10 pb-2 flex flex-col sm:flex-row items-start justify-between gap-6">
         <nav className="flex flex-wrap items-center gap-8 text-sm sm:text-base font-medium">
           <Link
             to="/"
@@ -81,34 +78,42 @@ function Footer() {
           </div>
         </div>
       </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1]"
-      >
-        <div className="absolute -bottom-24 -right-12 h-[260px] w-[65%] rounded-full bg-cyan-300/10 blur-[110px]" />
-        <div className="absolute -bottom-28 left-[18%] h-[210px] w-[45%] rounded-full bg-cyan-300/20 blur-[110px]" />
-        <div className="absolute -bottom-24 -left-10 h-[180px] w-[35%] rounded-full bg-cyan-300/30 blur-[100px]" />
-      </div>
-
-      <div className="relative z-[2] w-full pt-2 pb-10 select-none pointer-events-none text-center">
-        <span
-          className="block w-full text-[12.5vw] font-bold leading-[0.82] tracking-[-0.03em] translate-y-[12%] bg-gradient-to-tr from-white/10 via-cyan-200/35 to-cyan-100/80 bg-clip-text text-transparent"
-          style={{ fontFamily: "Orbitron, sans-serif" }}
+      <div className="relative z-[2] w-full px-6 lg:px-30 pt-4 pb-10 select-none pointer-events-none overflow-hidden">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 960 155"
+          className="block w-full h-auto overflow-visible"
+          preserveAspectRatio="xMidYMid meet"
         >
-          ReqIntel
-        </span>
+          <defs>
+            <linearGradient
+              id="footer-reqintel-grad"
+              x1="0%"
+              y1="0%"
+              x2="0%"
+              y2="100%"
+            >
+              <stop offset="0%" stopColor="#CFFAFE" stopOpacity="0.2" />
+              <stop offset="50%" stopColor="#CFFAFE" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="#A5F3FC" stopOpacity="0.03" />
+            </linearGradient>
+          </defs>
+          <text
+            x="0"
+            y="142"
+            textLength="960"
+            lengthAdjust="spacing"
+            fill="url(#footer-reqintel-grad)"
+            fontWeight="700"
+            fontSize="188"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            REQINTEL
+          </text>
+        </svg>
       </div>
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[3]"
-      >
-        <div className="absolute -bottom-20 -right-10 h-[210px] w-[52%] rounded-full bg-slate-900/60 blur-[85px]" />
-        <div className="absolute bottom-2 right-[14%] h-[155px] w-[36%] rounded-full bg-slate-800/35 blur-[80px]" />
-        <div className="absolute -bottom-16 left-[28%] h-[150px] w-[38%] rounded-full bg-slate-950/65 blur-[90px]" />
-        <div className="absolute -bottom-24 -left-6 h-[150px] w-[34%] rounded-full bg-slate-950/70 blur-[90px]" />
-      </div>
+     
     </footer>
   );
 }

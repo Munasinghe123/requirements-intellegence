@@ -8,7 +8,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { decideRoute } from "../../components/DecideRoute";
 import logo from "../../Images/logo.png";
 import loginImg from "../../Images/SignUp/login.jpeg";
-import registerImg from "../../Images/SignUp/register.jpg";
+import registerImg from "../../Images/SignUp/register.jpeg";
 import googleIcon from "../../Images/SignUp/google.png";
 
 export default function SignUp() {
@@ -121,24 +121,34 @@ export default function SignUp() {
     <section className="min-h-screen lg:h-screen w-full bg-black text-white grid grid-cols-1 lg:grid-cols-6 overflow-hidden">
       {/* Left 4 columns: supporting image + editorial text */}
       <div className="hidden lg:block lg:col-span-4 p-4 xl:p-6">
-        <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[28px] border border-white/10 p-10 xl:p-14">
+        <div
+          className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[28px] border border-white/10 bg-[#03060B] p-10 xl:p-14"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 70% 65% at 78% 36%, #072F3D 0%, #041922 42%, #02080E 75%, #000000 100%)",
+          }}
+        >
           <img
             src={loginImg}
             alt="Sign in to ReqIntel"
-            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center brightness-[0.72] contrast-[1.05] transition-opacity duration-500 ${
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center brightness-[0.68] saturate-[0.78] contrast-[1.08] transition-opacity duration-500 ${
               isLogin ? "opacity-100" : "opacity-0"
             }`}
           />
           <img
             src={registerImg}
             alt="Create a ReqIntel account"
-            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center brightness-[0.72] contrast-[1.05] transition-opacity duration-500 ${
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center brightness-[0.68] saturate-[0.78] contrast-[1.08] transition-opacity duration-500 ${
               isLogin ? "opacity-0" : "opacity-100"
             }`}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/45"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#02080E]/70 via-[#041922]/45 to-[#04070E]/90"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#04070E] via-[#04070E]/70 to-transparent"
           />
 
           <div className="relative z-10 flex items-center justify-between">
@@ -153,8 +163,8 @@ export default function SignUp() {
 
           <div className="relative z-10 max-w-2xl">
             <h1
-              className="text-3xl xl:text-4xl font-bold uppercase leading-[1.2] tracking-tight text-white"
-              style={{ fontFamily: "Orbitron, sans-serif" }}
+              className="text-3xl xl:text-4xl font-bold capitalize leading-[1.2] tracking-tight text-white"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               {isLogin
                 ? "Enter your credentials to open your workspace."
@@ -183,8 +193,8 @@ export default function SignUp() {
 
           <div>
             <h2
-              className="text-2xl xl:text-[26px] font-bold uppercase tracking-tight text-white"
-              style={{ fontFamily: "Orbitron, sans-serif" }}
+              className="text-2xl xl:text-[26px] font-bold tracking-tight text-white"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               {isLogin ? "Sign In" : "Create Account"}
             </h2>

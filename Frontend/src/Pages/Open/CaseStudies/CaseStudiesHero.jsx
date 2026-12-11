@@ -1,15 +1,15 @@
 import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ArrowDown } from "lucide-react";
-import caseStudiesImg from "../../../Images/CaseStudies/case-studies.png";
 import heroBgImg from "../../../Images/CaseStudies/hero-bg.jpeg";
-import cardBgImg from "../../../Images/CaseStudies/card-img.jpg";
+import caseStudiesHeroImg from "../../../Images/CaseStudies/hero-image.png";
 
 export default function CaseStudiesHero({ onExploreClick }) {
   const heroRef = useRef(null);
   const titleRef = useRef(null);
-  const personRef = useRef(null);
-  const metaRef = useRef(null);
+  const subjectRef = useRef(null);
+  const headingRef = useRef(null);
+  const ctaRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -20,15 +20,22 @@ export default function CaseStudiesHero({ onExploreClick }) {
       );
 
       gsap.fromTo(
-        personRef.current,
+        subjectRef.current,
         { y: 24, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.95, delay: 0.12, ease: "power3.out" },
       );
 
       gsap.fromTo(
-        metaRef.current,
-        { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.75, delay: 0.28, ease: "power3.out" },
+        [headingRef.current, ctaRef.current].filter(Boolean),
+        { y: 20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          stagger: 0.1,
+          delay: 0.18,
+          ease: "power3.out",
+        },
       );
     }, heroRef);
 
@@ -38,7 +45,7 @@ export default function CaseStudiesHero({ onExploreClick }) {
   return (
     <section
       ref={heroRef}
-      className="relative h-screen w-full overflow-hidden rounded-b-4xl bg-[#03060B] text-white flex items-center justify-center"
+      className="relative h-screen min-h-[640px] w-full overflow-hidden rounded-b-4xl bg-[#03060B] text-white flex items-end"
       style={{
         backgroundImage:
           "radial-gradient(ellipse 70% 65% at 78% 36%, #072F3D 0%, #041922 42%, #02080E 75%, #000000 100%)",
@@ -56,71 +63,89 @@ export default function CaseStudiesHero({ onExploreClick }) {
         className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-[#02080E]/70 via-[#041922]/45 to-[#04070E]/90"
       />
 
-      {/* Monumental sculpted typography behind the subject */}
+      {/* Monumental sculpted watermark behind the subject */}
       <div
         ref={titleRef}
-        className="pointer-events-none select-none relative z-[1] w-full text-center -mt-20 sm:-mt-24 lg:-mt-28 px-4"
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 bottom-[34%] sm:bottom-[36%] lg:bottom-[50%] z-[1] w-full px-6 lg:px-30 overflow-hidden"
       >
-        <h1
-          className="text-[12vw] sm:text-[11.5vw] font-bold uppercase leading-[0.94] tracking-[-0.025em] bg-gradient-to-b from-cyan-100/60 via-cyan-100/35 to-cyan-200/15 bg-clip-text text-transparent"
-          style={{ fontFamily: "Orbitron, sans-serif" }}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 960 155"
+          className="block w-full h-auto overflow-visible"
+          preserveAspectRatio="xMidYMid meet"
         >
-          <span className="block">PROVEN</span>
-          <span className="block">IN ACTION</span>
-        </h1>
+          <defs>
+            <linearGradient
+              id="casestudies-watermark-grad"
+              x1="0%"
+              y1="0%"
+              x2="0%"
+              y2="100%"
+            >
+              <stop offset="0%" stopColor="#CFFAFE" stopOpacity="0.2" />
+              <stop offset="50%" stopColor="#CFFAFE" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="#A5F3FC" stopOpacity="0.03" />
+            </linearGradient>
+          </defs>
+          <text
+            x="0"
+            y="142"
+            textLength="960"
+            lengthAdjust="spacing"
+            fill="url(#casestudies-watermark-grad)"
+            fontWeight="700"
+            fontSize="124"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            CASE STUDIES
+          </text>
+        </svg>
       </div>
 
-      {/* Foreground cutout subject overlapping the typography */}
+      {/* Foreground cutout subject hugging the bottom-right corner */}
       <img
-        ref={personRef}
-        src={caseStudiesImg}
-        alt="Built to perform"
-        className="pointer-events-none absolute bottom-0 left-0 z-10 h-[72%] sm:h-[82%] lg:h-[70%] w-auto max-w-none object-contain object-left-bottom grayscale brightness-[0.28] contrast-[1.15]"
+        ref={subjectRef}
+        src={caseStudiesHeroImg}
+        alt="Team reviewing software requirements"
+        className="pointer-events-none select-none hidden lg:block absolute bottom-0 right-0 z-10 h-[62%] xl:h-[68%] w-auto max-w-none object-contain object-right-bottom brightness-[0.68] saturate-[0.78] contrast-[1.08] drop-shadow-[0_24px_50px_rgba(0,0,0,0.75)]"
       />
 
-      {/* Seamless dark bottom vignette melting the cutout into #04070E below */}
+      {/* Seamless dark bottom vignette melting into #04070E below */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-36 bg-gradient-to-t from-[#04070E] via-[#04070E]/65 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-44 bg-gradient-to-t from-[#04070E] via-[#04070E]/70 to-transparent"
       />
 
-      {/* Bottom-right supporting image card */}
-      <button
-        ref={metaRef}
-        type="button"
-        onClick={onExploreClick}
-        className="group absolute bottom-10 right-6 lg:right-30 z-30 flex h-[185px] w-[290px] sm:w-[320px] flex-col justify-end overflow-hidden rounded-[20px] border border-white/15 bg-[#070C17] p-5 text-left shadow-[0_24px_60px_rgba(0,0,0,0.75)] transition-colors duration-300 hover:border-white/35 cursor-pointer"
-      >
-        <img
-          src={cardBgImg}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center brightness-[0.72] contrast-[1.06] transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#04070E] via-[#04070E]/65 to-[#04070E]/20"
-        />
+      {/* Bottom-left hero heading */}
+      <div className="relative z-30 w-full px-6 lg:px-30 pt-24 pb-12 sm:pb-16 lg:pb-14">
+        <div className="max-w-3xl space-y-8">
+          <h1
+            ref={headingRef}
+            className="text-4xl sm:text-5xl xl:text-6xl font-bold leading-[1.12] tracking-tight text-white"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            <span className="block">Real Projects.</span>
+            <span className="block">Clear Requirements.</span>
+            <span className="block text-cyan-300">Proven in Action</span>
+          </h1>
 
-        <div className="relative z-10 flex flex-col w-full items-left ">
-          
-            <h2
-              className="text-sm sm:text-base font-bold uppercase leading-snug tracking-tight text-white"
-              style={{ fontFamily: "Orbitron, sans-serif" }}
+          <div ref={ctaRef}>
+            <button
+              type="button"
+              onClick={onExploreClick}
+              aria-label="Scroll to Case Studies"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full text-black transition-all duration-300 hover:brightness-110 hover:translate-y-0.5 active:scale-95 cursor-pointer"
+              style={{
+                background:
+                  "linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)",
+              }}
             >
-              Explore Real <br/> Workflows
-            </h2>
-            <div className="flex flex-row items-center justify-between">
-              <p className="text-xs leading-relaxed text-slate-300/85">
-                Raw calls turned into verified specs.
-              </p>
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-black/45 text-white backdrop-blur-md transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-[#04070E]">
-                <ArrowDown size={15} />
-              </span>
-            </div>
-            
+              <ArrowDown size={20} strokeWidth={2.5} />
+            </button>
+          </div>
         </div>
-      </button>
+      </div>
     </section>
   );
 }

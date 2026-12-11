@@ -186,15 +186,7 @@ export function NotificationProvider({ children }) {
     // 2. Dismiss the toast
     setToastNotification(null);
 
-    // 3. For meeting notifications: send client directly to the live meeting room
-    if (notification.type === "MEETING_READY" && notification.project_id) {
-      const room = notification.room_name || `proj-${notification.project_id.slice(0, 8)}`;
-      const meetingUrl = `/test-meeting?projectId=${notification.project_id}&room=${encodeURIComponent(room)}&role=client&autoJoin=true`;
-      window.location.href = meetingUrl;
-      return;
-    }
-
-    // 4. For other notifications (e.g. review requirements, project assigned):
+    // 3. For notifications (e.g. review requirements, project assigned):
     if (notification.project_id) {
       const isReview = notification.type === "REVIEW_REQUIREMENTS";
       const targetPath = `/project-dashboard/${notification.project_id}`;

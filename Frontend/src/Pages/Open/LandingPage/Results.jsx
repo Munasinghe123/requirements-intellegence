@@ -10,12 +10,12 @@ import taskManagementImg from "../../../Images/Results/taskmanagement.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const LETTERS = ["R", "E", "S", "U", "L", "T", "S"];
+const LETTERS = ["R", "e", "s", "u", "l", "t", "s"];
 
 const INTRO_SEGMENTS = [
   { text: "Validated across", highlight: false },
   { text: "4 real-world domains.", highlight: true },
-  { text: "Tested on messy meetings, audio, and docs.", highlight: false },
+  { text: "Tested on messy recordings, audio, and docs.", highlight: false },
   { text: "Let the results speak for themselves.", highlight: true },
 ];
 
@@ -167,8 +167,8 @@ function Results({ className }) {
         className="absolute inset-0 z-20 flex items-center justify-center px-6 lg:px-30 select-none text-center"
       >
         <h2
-          className="w-full text-[clamp(2.5rem,5.4vw,6.2rem)] font-bold uppercase leading-[1.06] tracking-[-0.03em]"
-          style={{ fontFamily: "Orbitron, sans-serif" }}
+          className="w-full text-[clamp(2.5rem,5.4vw,6.2rem)] font-bold capitalize leading-[1.06] tracking-[-0.03em]"
+          style={{ fontFamily: "var(--font-display)" }}
         >
           {INTRO_SEGMENTS.map((segment, segIdx) => {
             const gradientClass = segment.highlight
@@ -190,7 +190,7 @@ function Results({ className }) {
       >
         <div
           className="flex shrink-0 flex-col items-center justify-center gap-2 sm:gap-3 xl:gap-4 pr-8 sm:pr-12 select-none"
-          style={{ fontFamily: "Orbitron, sans-serif" }}
+          style={{ fontFamily: "var(--font-display)" }}
           aria-label="Results"
         >
           {LETTERS.map((char, idx) => (

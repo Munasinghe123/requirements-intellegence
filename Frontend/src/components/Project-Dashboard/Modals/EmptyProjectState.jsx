@@ -8,7 +8,7 @@ export default function EmptyProjectState({ onCreateProject }) {
         <FolderPlus size={44} />
       </div>
       <h2
-        style={{ fontFamily: "Orbitron, sans-serif" }}
+        style={{ fontFamily: "var(--font-display)" }}
         className="text-3xl font-bold uppercase text-white mb-3"
       >
         No Projects <span className="text-cyan-300">Yet</span>

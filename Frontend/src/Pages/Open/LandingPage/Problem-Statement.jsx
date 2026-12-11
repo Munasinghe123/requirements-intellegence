@@ -134,20 +134,28 @@ export default function ProblemStatement({ className }) {
       </div>
 
       <div className="relative z-10 w-full px-6 lg:px-30">
-        <h2
+        <div
           ref={headingRef}
-          className="text-3xl sm:text-4xl xl:text-5xl font-bold uppercase text-center leading-[1.15] tracking-tight text-white"
-          style={{ fontFamily: "Orbitron, sans-serif" }}
+          className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 lg:gap-12"
         >
-          Software Doesn&apos;t Fail <br /> In{" "}
-          <span className="text-cyan-300">
-            Code.
-          </span>{" "}
-          It Fails In <br />
-          <span className="text-cyan-300">
-            Requirements
-          </span>
-        </h2>
+          <h2
+            className="text-3xl sm:text-4xl xl:text-5xl font-bold text-left leading-[1.15] tracking-tight text-white"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Software Doesn&apos;t Fail In{" "}
+            <span className="text-cyan-300">Code.</span>
+            <br />
+            It Fails In <span className="text-cyan-300">Requirements</span>
+          </h2>
+
+          <p
+            className="max-w-md  pl-5 text-sm sm:text-base leading-relaxed text-slate-300/90"
+            style={{ fontFamily: "var(--font-sans)" }}
+          >
+            Costly software rework traces back to ambiguous or incomplete
+            requirements - not engineering
+          </p>
+        </div>
 
         <div
           ref={gridRef}
@@ -181,7 +189,7 @@ export default function ProblemStatement({ className }) {
               </span>
               <span
                 className="text-xs font-semibold text-white/40"
-                style={{ fontFamily: "Orbitron, sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 01
               </span>
@@ -241,7 +249,7 @@ export default function ProblemStatement({ className }) {
                 </span>
                 <span
                   className="text-xs font-semibold text-white/45"
-                  style={{ fontFamily: "Orbitron, sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   02
                 </span>
@@ -283,7 +291,7 @@ export default function ProblemStatement({ className }) {
               <div className="relative z-10 flex items-center justify-between">
                 <span
                   className="text-xs font-semibold text-white/45"
-                  style={{ fontFamily: "Orbitron, sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   03
                 </span>
@@ -325,7 +333,7 @@ export default function ProblemStatement({ className }) {
                 </span>
                 <span
                   className="text-xs font-semibold text-cyan-200/55"
-                  style={{ fontFamily: "Orbitron, sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   04
                 </span>
@@ -339,7 +347,7 @@ export default function ProblemStatement({ className }) {
 
               <div
                 className="mt-5 bg-gradient-to-b from-white via-cyan-100 to-cyan-400 bg-clip-text text-5xl xl:text-[62px] font-bold leading-none tracking-tight text-transparent"
-                style={{ fontFamily: "Orbitron, sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 37%
               </div>
@@ -357,7 +365,7 @@ export default function ProblemStatement({ className }) {
               <div>
                 <div
                   className="text-2xl xl:text-3xl font-bold leading-none text-cyan-300"
-                  style={{ fontFamily: "Orbitron, sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   100×
                 </div>

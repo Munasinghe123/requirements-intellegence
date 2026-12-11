@@ -103,7 +103,7 @@ export default function RequirementReview() {
                 IEEE 29148 Specification Review
               </div>
               <h1
-                style={{ fontFamily: "Orbitron, sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
                 className="text-3xl md:text-4xl font-extrabold text-white"
               >
                 Requirements <span className="text-cyan-300">Package</span>

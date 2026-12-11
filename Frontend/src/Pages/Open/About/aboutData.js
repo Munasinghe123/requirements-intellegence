@@ -24,7 +24,7 @@ export const CORE_VALUES = [
     id: "04",
     title: "One Source Of Truth",
     description:
-      "Live meetings, recorded calls, voice memos, and raw specification docs converge into one clean, versioned requirements package.",
+      "Recorded calls, voice memos, and raw specification docs converge into one clean, versioned requirements package.",
   },
 ];
 
@@ -41,7 +41,7 @@ export const USP_ITEMS = [
     tag: "Beyond Summaries",
     title: "Structured FR & NFR Extraction",
     description:
-      "Generic tools stop at bullet-point recaps. ReqIntel turns raw meetings, audio, and docs directly into categorized Functional and Non-Functional specifications.",
+      "Generic tools stop at bullet-point recaps. ReqIntel turns raw recordings, audio, and docs directly into categorized Functional and Non-Functional specifications.",
   },
   {
     id: "03",
@@ -55,7 +55,7 @@ export const USP_ITEMS = [
     tag: "Locked Alignment",
     title: "Interactive Client Review & Sign-Off",
     description:
-      "Clients review, answer clarifications, and approve every requirement in one versioned workspace — ending scattered email approval loops.",
+      "Clients review, answer clarifications, and approve every requirement in one versioned workspace - ending scattered email approval loops.",
   },
 ];
 

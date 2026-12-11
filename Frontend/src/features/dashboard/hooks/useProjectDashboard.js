@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import api, { coreApi } from "../../../api/api";
 import { updateUser } from "../../../Redux/UserSlice";
 import { setCurrentProject } from "../../../Redux/ProjectSlice";
@@ -9,7 +9,6 @@ import { normalizeRequirementsSections } from "../utils/normalizeRequirements";
 export function useProjectDashboard() {
   const { projectId } = useParams();
   const navigate = useNavigate();
-  const location = useLocation();
   const dispatch = useDispatch();
 
   const currentUser = useSelector((state) => state.user.userInfo);
@@ -21,14 +20,11 @@ export function useProjectDashboard() {
   const [finalRequirementsLoading, setFinalRequirementsLoading] =
     useState(false);
 
-  const [showSelectMode, setShowSelectMode] = useState(false);
   const [showUpload, setShowUpload] = useState(false);
   const [showCreateProject, setShowCreateProject] = useState(false);
   const [showClientReviewModal, setShowClientReviewModal] = useState(
     () => new URLSearchParams(window.location.search).get("review") === "true",
   );
-
-  const autoOpenedForMeeting = useRef(false);
 
   // Listen for custom open-client-review events
   useEffect(() => {
@@ -159,23 +155,6 @@ export function useProjectDashboard() {
     }
   }, [activeProject, activeId, projectId, finalRequirements]);
 
-  // Auto-open requirements modal when arriving from a completed live meeting
-  useEffect(() => {
-    if (
-      location.state?.openRequirements &&
-      !autoOpenedForMeeting.current &&
-      (activeProject || projectId)
-    ) {
-      autoOpenedForMeeting.current = true;
-      handleOpenViewRequirements();
-    }
-  }, [
-    location.state?.openRequirements,
-    activeProject,
-    projectId,
-    handleOpenViewRequirements,
-  ]);
-
   const handleCloseClientReview = () => {
     setShowClientReviewModal(false);
     const url = new URL(window.location.href);
@@ -186,18 +165,6 @@ export function useProjectDashboard() {
         "",
         url.pathname + (url.search ? url.search : ""),
       );
-    }
-  };
-
-  const handleSelectMode = (mode) => {
-    if (mode === "upload") {
-      setShowUpload(true);
-      setShowSelectMode(false);
-    }
-    if (mode === "meeting") {
-      navigate(`/test-meeting?projectId=${projectId}&role=PRODUCT_OWNER`, {
-        state: { projectId, role: "PRODUCT_OWNER" },
-      });
     }
   };
 
@@ -251,8 +218,6 @@ export function useProjectDashboard() {
     finalRequirementsLoading,
     showFinalRequirements,
     setShowFinalRequirements,
-    showSelectMode,
-    setShowSelectMode,
     showUpload,
     setShowUpload,
     showCreateProject,
@@ -261,7 +226,6 @@ export function useProjectDashboard() {
     setShowClientReviewModal,
     handleOpenViewRequirements,
     handleCloseClientReview,
-    handleSelectMode,
     handleUploadComplete,
     handleProjectCreated,
     goToWorkspace: () => navigate("/project-dashboard"),

@@ -46,7 +46,7 @@ export default function ClientRequirementReview({ onClose, projectId }) {
                     <X size={20} />
                   </button>
                   <h1
-                    style={{ fontFamily: "Orbitron, sans-serif" }}
+                    style={{ fontFamily: "var(--font-display)" }}
                     className="text-3xl md:text-4xl font-extrabold text-white"
                   >
                     {review.stage === "questions" ? (

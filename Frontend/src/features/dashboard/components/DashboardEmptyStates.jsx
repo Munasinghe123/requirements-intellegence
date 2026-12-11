@@ -8,7 +8,7 @@ export function ProductOwnerEmptyState() {
         <FolderGit2 size={44} />
       </div>
       <h2
-        style={{ fontFamily: "Orbitron, sans-serif" }}
+        style={{ fontFamily: "var(--font-display)" }}
         className="text-3xl font-bold uppercase text-white"
       >
         Project <span className="text-cyan-300">Workspace</span>
@@ -28,7 +28,7 @@ export function ClientEmptyState() {
         <FolderGit2 size={44} />
       </div>
       <h2
-        style={{ fontFamily: "Orbitron, sans-serif" }}
+        style={{ fontFamily: "var(--font-display)" }}
         className="text-3xl font-bold uppercase text-white"
       >
         Project <span className="text-cyan-300">Review</span>

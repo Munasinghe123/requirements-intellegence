@@ -43,7 +43,7 @@ export const CASE_STUDIES = [
     objectPosition: "50% 40%",
     breakdown: {
       challenge:
-        "Discount stacking, partial refunds, and vendor payout rules often conflict across voice memos, legacy docs, and live meetings.",
+        "Discount stacking, partial refunds, and vendor payout rules often conflict across voice memos, legacy docs, and recorded calls.",
       rawExcerpt:
         '"Customers should be able to return individual items from a multi-vendor cart without messing up promo codes or vendor payouts."',
       ambiguityQuestion:

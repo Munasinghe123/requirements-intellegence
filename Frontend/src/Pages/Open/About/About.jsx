@@ -8,6 +8,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function About() {
   const pageRef = useRef(null);
+  const contentRef = useRef(null);
+
+  const scrollToContent = () => {
+    contentRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -40,8 +45,8 @@ export default function About() {
       ref={pageRef}
       className="min-h-screen border-b border-white/30 rounded-b-4xl w-full bg-[#04070E] text-white overflow-hidden"
     >
-      <AboutHero />
-      <AboutContent />
+      <AboutHero onExploreClick={scrollToContent} />
+      <AboutContent contentRef={contentRef} />
     </main>
   );
 }

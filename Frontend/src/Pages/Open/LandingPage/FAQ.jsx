@@ -15,15 +15,15 @@ const FAQS = [
   },
   {
     id: "02",
-    question: "What inputs can I use besides live meetings?",
+    question: "What inputs can I upload to ReqIntel?",
     answer:
-      "You can capture live stakeholder meetings in real time or upload recorded calls, voice memos, and raw specification documents into the same project workspace.",
+      "You can upload recorded calls, voice memos, and raw specification documents into the same project workspace.",
   },
   {
     id: "03",
-    question: "How is this different from a regular meeting note-taker?",
+    question: "How is this different from a regular transcription tool?",
     answer:
-      "Generic note-takers stop at transcripts and bullet summaries. ReqIntel extracts categorized Functional and Non-Functional requirements, flags hidden ambiguities, generates clarification questions, and guides stakeholders through versioned sign-off.",
+      "Generic transcription tools stop at transcripts and bullet summaries. ReqIntel extracts categorized Functional and Non-Functional requirements, flags hidden ambiguities, generates clarification questions, and guides stakeholders through versioned sign-off.",
   },
   {
     id: "04",
@@ -113,7 +113,17 @@ export default function FAQ({ className }) {
               src={faqImg}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center grayscale opacity-20 brightness-75 contrast-110"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center grayscale opacity-20 brightness-75 contrast-110 blur-[0.5px]"
+              style={{
+                maskImage:
+                  "radial-gradient(ellipse 75% 70% at 45% 52%, black 25%, transparent 100%)",
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 75% 70% at 45% 52%, black 25%, transparent 100%)",
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#02080E]/70 via-[#041922]/45 to-[#04070E]/90"
               style={{
                 maskImage:
                   "radial-gradient(ellipse 75% 70% at 45% 52%, black 25%, transparent 100%)",
@@ -124,8 +134,8 @@ export default function FAQ({ className }) {
 
             <div className="relative z-10">
               <h2
-                className="text-3xl sm:text-4xl xl:text-5xl font-bold uppercase leading-[1.15] tracking-tight text-white"
-                style={{ fontFamily: "Orbitron, sans-serif" }}
+                className="text-3xl sm:text-4xl xl:text-5xl font-bold leading-[1.15] tracking-tight text-white"
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 Frequently Asked{" "}
                 <span className="text-cyan-300">Questions</span>
@@ -153,7 +163,7 @@ export default function FAQ({ className }) {
                             ? "text-cyan-300"
                             : "text-white/35 group-hover:text-white/60"
                         }`}
-                        style={{ fontFamily: "Orbitron, sans-serif" }}
+                        style={{ fontFamily: "var(--font-display)" }}
                       >
                         {item.id}
                       </span>

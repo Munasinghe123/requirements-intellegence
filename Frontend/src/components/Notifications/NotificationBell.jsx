@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Bell, CheckCheck, Sparkles, FolderGit2, Clock, RefreshCw, Video } from "lucide-react";
+import { Bell, CheckCheck, Sparkles, FolderGit2, Clock, RefreshCw } from "lucide-react";
 import { useNotifications } from "../../context/NotificationContext";
 
 export default function NotificationBell({
@@ -105,7 +105,7 @@ export default function NotificationBell({
           <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 bg-gradient-to-r from-cyan-950/40 via-transparent to-transparent">
             <div className="flex items-center gap-2">
               <span
-                style={{ fontFamily: "Orbitron, sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
                 className="text-xs font-bold uppercase tracking-wider text-white"
               >
                 Notifications
@@ -173,53 +173,16 @@ export default function NotificationBell({
                       {item.message}
                     </p>
 
-                    {item.type === "MEETING_READY" && item.project_id && (
-                      <div
-                        className="mt-2.5 space-y-1.5"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <div className="flex items-center gap-1.5">
-                          <div className="flex-1 bg-black/60 border border-cyan-400/30 rounded-lg px-2 py-1 text-[10px] font-mono text-cyan-300 truncate select-all">
-                            {`${window.location.origin}/test-meeting?projectId=${item.project_id}&room=${item.room_name || 'proj-' + item.project_id.slice(0, 8)}&role=client`}
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const url = `${window.location.origin}/test-meeting?projectId=${item.project_id}&room=${item.room_name || 'proj-' + item.project_id.slice(0, 8)}&role=client`;
-                              navigator.clipboard.writeText(url);
-                            }}
-                            className="shrink-0 px-2 py-1 rounded-lg bg-cyan-950/80 border border-cyan-400/40 text-[10px] text-cyan-300 hover:text-white font-medium cursor-pointer"
-                            title="Copy meeting link"
-                          >
-                            Copy
-                          </button>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            handleNotificationClick(item);
-                            setIsOpen(false);
-                          }}
-                          className="w-full py-1.5 px-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-[10px] uppercase tracking-wider flex items-center justify-center gap-1 shadow-sm transition cursor-pointer"
-                        >
-                          <Video size={11} className="animate-pulse" />
-                          <span>Enter Live Meeting Room</span>
-                        </button>
-                      </div>
-                    )}
-
-                    {item.type !== "MEETING_READY" && (
-                      <div className="mt-2 flex items-center gap-1.5 text-[10px] font-semibold text-cyan-400 group-hover:underline">
-                        <RefreshCw size={10} />
-                        <span>
-                          {item.type === "REVIEW_REQUIREMENTS"
-                            ? "Click to review requirements"
-                            : item.type === "CLIENT_REVIEW_COMPLETED"
-                            ? "Click to view project dashboard"
-                            : "Click to refresh and view"}
-                        </span>
-                      </div>
-                    )}
+                    <div className="mt-2 flex items-center gap-1.5 text-[10px] font-semibold text-cyan-400 group-hover:underline">
+                      <RefreshCw size={10} />
+                      <span>
+                        {item.type === "REVIEW_REQUIREMENTS"
+                          ? "Click to review requirements"
+                          : item.type === "CLIENT_REVIEW_COMPLETED"
+                          ? "Click to view project dashboard"
+                          : "Click to refresh and view"}
+                      </span>
+                    </div>
                   </div>
                 </div>
               ))

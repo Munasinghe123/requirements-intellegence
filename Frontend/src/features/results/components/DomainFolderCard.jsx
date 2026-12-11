@@ -27,7 +27,7 @@ export default function DomainFolderCard({ domain }) {
           <div>
             <h4
               className="text-sm sm:text-base font-bold text-white tracking-wide"
-              style={{ fontFamily: "Orbitron, sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               {domain.title}
             </h4>
@@ -45,7 +45,7 @@ export default function DomainFolderCard({ domain }) {
               </span>
               <span
                 className="mt-1 text-base sm:text-lg font-bold leading-none text-white"
-                style={{ fontFamily: "Orbitron, sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 {m.value}
               </span>
@@ -87,7 +87,7 @@ export default function DomainFolderCard({ domain }) {
 
           <span
             className="relative z-10 shrink-0 text-2xl sm:text-3xl font-bold leading-none text-cyan-300"
-            style={{ fontFamily: "Orbitron, sans-serif" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             {Number(domain.id)}
           </span>

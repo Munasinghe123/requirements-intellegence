@@ -154,7 +154,7 @@ export default function CreateProjectModal({ isOpen = true, onClose, onCreated }
             </div>
             <h2
               className="text-2xl md:text-3xl font-bold uppercase tracking-wide text-white"
-              style={{ fontFamily: "Orbitron, sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               New <span className="text-cyan-300">Project</span>
             </h2>
@@ -335,7 +335,7 @@ export default function CreateProjectModal({ isOpen = true, onClose, onCreated }
 
                 <div className="mt-2.5 pt-2.5 border-t border-cyan-400/15 flex items-center gap-2 text-xs text-cyan-300/80">
                   <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                  <span>An invitation to the requirements elicitation meeting will be automatically linked to this client.</span>
+                  <span>This client will be automatically linked to the project for requirements review.</span>
                 </div>
               </div>
             )}

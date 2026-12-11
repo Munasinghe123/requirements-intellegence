@@ -10,7 +10,7 @@ import { decideRoute } from "../../../components/DecideRoute";
 import { CORE_VALUES, DEVELOPER, USP_ITEMS, VISION } from "./aboutData";
 import heroBgImg from "../../../Images/CaseStudies/hero-bg.jpeg";
 
-export default function AboutContent() {
+export default function AboutContent({ contentRef }) {
   const [guestLoading, setGuestLoading] = useState(false);
 
   const navigate = useNavigate();
@@ -38,16 +38,13 @@ export default function AboutContent() {
   };
 
   return (
-    <div className="w-full px-6 lg:px-30 py-20 sm:py-24 space-y-24">
+    <div ref={contentRef} className="w-full px-6 lg:px-30 py-20 sm:py-24 space-y-24">
       {/* 2. Brand Story */}
       <section className="about-reveal grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 border-b border-white/[0.08] pb-20">
         <div className="lg:col-span-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-cyan-300/85">
-            Brand Story
-          </p>
           <h2
-            className="mt-3 text-2xl sm:text-3xl font-bold uppercase leading-[1.16] tracking-tight text-white"
-            style={{ fontFamily: "Orbitron, sans-serif" }}
+            className="mt-3 text-2xl sm:text-3xl font-bold leading-[1.16] tracking-tight text-white"
+            style={{ fontFamily: "var(--font-display)" }}
           >
             Why ReqIntel <span className="text-cyan-300">Exists</span>
           </h2>
@@ -62,7 +59,7 @@ export default function AboutContent() {
           </p>
           <p>
             By the time those misunderstandings surface, teams are already deep
-            into development — burning sprint cycles on rework, missed edge
+            into development - burning sprint cycles on rework, missed edge
             cases, and endless revision threads.
           </p>
           <p>
@@ -83,8 +80,8 @@ export default function AboutContent() {
               Vision &amp; Core Values
             </p>
             <h2
-              className="mt-3 text-2xl sm:text-3xl xl:text-4xl font-bold uppercase leading-[1.15] tracking-tight text-white"
-              style={{ fontFamily: "Orbitron, sans-serif" }}
+              className="mt-3 text-2xl sm:text-3xl xl:text-4xl font-bold leading-[1.15] tracking-tight text-white"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               What Guides <span className="text-cyan-300">Every Decision</span>
             </h2>
@@ -108,13 +105,13 @@ export default function AboutContent() {
             >
               <span
                 className="text-xs font-semibold tracking-widest text-cyan-300/80"
-                style={{ fontFamily: "Orbitron, sans-serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 {item.id}
               </span>
               <h3
-                className="mt-4 text-lg sm:text-xl font-bold uppercase tracking-tight text-white"
-                style={{ fontFamily: "Orbitron, sans-serif" }}
+                className="mt-4 text-lg sm:text-xl font-bold tracking-tight text-white"
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 {item.title}
               </h3>
@@ -133,8 +130,8 @@ export default function AboutContent() {
             USP &amp; What We Do
           </p>
           <h2
-            className="mt-3 text-2xl sm:text-3xl xl:text-4xl font-bold uppercase leading-[1.15] tracking-tight text-white"
-            style={{ fontFamily: "Orbitron, sans-serif" }}
+            className="mt-3 text-2xl sm:text-3xl xl:text-4xl font-bold leading-[1.15] tracking-tight text-white"
+            style={{ fontFamily: "var(--font-display)" }}
           >
             Built Different From{" "}
             <span className="text-cyan-300">Note-Takers</span>
@@ -150,7 +147,7 @@ export default function AboutContent() {
               <div className="lg:col-span-2 flex items-center gap-3">
                 <span
                   className="text-xs font-semibold tracking-widest text-white/40"
-                  style={{ fontFamily: "Orbitron, sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   {item.id}
                 </span>
@@ -160,8 +157,8 @@ export default function AboutContent() {
               </div>
 
               <h3
-                className="lg:col-span-4 text-base sm:text-lg font-bold uppercase leading-snug tracking-tight text-white"
-                style={{ fontFamily: "Orbitron, sans-serif" }}
+                className="lg:col-span-4 text-base sm:text-lg font-bold leading-snug tracking-tight text-white"
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 {item.title}
               </h3>
@@ -194,8 +191,8 @@ export default function AboutContent() {
               Developer
             </p>
             <h2
-              className="mt-3 text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white"
-              style={{ fontFamily: "Orbitron, sans-serif" }}
+              className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-white"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               {DEVELOPER.name}
             </h2>
@@ -274,8 +271,8 @@ export default function AboutContent() {
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-8">
             <h2
-              className="text-3xl sm:text-5xl xl:text-[54px] font-bold uppercase leading-[1.08] tracking-tight text-white"
-              style={{ fontFamily: "Orbitron, sans-serif" }}
+              className="text-3xl sm:text-5xl xl:text-[54px] font-bold leading-[1.08] tracking-tight text-white"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               Start Your Next Project With{" "}
               <span className="text-cyan-300">Clear Specs.</span>
