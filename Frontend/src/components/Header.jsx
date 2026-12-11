@@ -147,7 +147,7 @@ function Header() {
                       {isActive && (
                         <span
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px bg-gradient-to-r from-transparent via-cyan-300 to-transparent shadow-[0_0_8px_rgba(34,211,238,0.85)]"
+                          className="pointer-events-none absolute inset-x-0 -bottom-0.5 h-px bg-cyan-300"
                         />
                       )}
                     </>

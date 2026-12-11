@@ -25,14 +25,14 @@ export default function Solution({ wrapperRef, trackRef }) {
           className="inline-block whitespace-nowrap will-change-transform select-none"
         >
           <h2
-            className="text-[clamp(3rem,7vw,7.5rem)] font-bold uppercase leading-none tracking-[-0.03em]"
-            style={{ fontFamily: "Orbitron, sans-serif" }}
+            className="text-[clamp(3rem,7vw,7.5rem)] font-bold capitalize leading-none tracking-[-0.03em]"
+            style={{ fontFamily: "var(--font-display)" }}
           >
             <span className="bg-gradient-to-r from-white/25 via-cyan-100/75 to-white/95 bg-clip-text text-transparent">
-              I understand your struggles, that&apos;s why I introduce{" "}
+              We understand your struggles, that&apos;s why We introduce{" "}
             </span>
             <span className="text-cyan-300">
-              REQINTEL
+              ReqIntel
             </span>
           </h2>
         </div>

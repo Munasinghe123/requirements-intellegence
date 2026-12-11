@@ -18,7 +18,7 @@ export default function ActiveProjectCard({
   return (
     <div className="w-full max-w-4xl px-4 md:px-8 space-y-10">
       <h1
-        style={{ fontFamily: "Orbitron, sans-serif" }}
+        style={{ fontFamily: "var(--font-display)" }}
         className="text-white text-center text-4xl md:text-5xl uppercase font-bold"
       >
         Awaiting <span className="text-cyan-300">Analysis</span>
@@ -50,7 +50,7 @@ export default function ActiveProjectCard({
 
               <div className="flex flex-1 flex-col justify-center py-6">
                 <h1
-                  style={{ fontFamily: "Orbitron, sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                   className="text-3xl md:text-4xl font-semibold capitalize tracking-wide text-white"
                 >
                   {activeProject?.name}

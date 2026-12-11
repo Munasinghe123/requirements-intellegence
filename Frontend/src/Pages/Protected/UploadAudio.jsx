@@ -83,7 +83,7 @@ function UploadAudio() {
         <div className="flex items-start justify-center w-full h-full flex-col space-y-10">
           <h1
             className="text-white text-6xl uppercase font-bold"
-            style={{ fontFamily: "Orbitron, sans-serif" }}
+            style={{ fontFamily: "var(--font-display)" }}
           >
             Turn <span className="text-cyan-300">Audio</span> And{" "}
             <span className="text-cyan-300">Documents</span> into intelligent{" "}

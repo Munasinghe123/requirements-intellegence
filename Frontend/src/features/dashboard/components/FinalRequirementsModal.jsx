@@ -22,7 +22,7 @@ export default function FinalRequirementsModal({
               Analysis Complete
             </p>
             <h2
-              style={{ fontFamily: "Orbitron, sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
               className="mt-1 text-2xl md:text-3xl font-bold text-white tracking-wide"
             >
               Final Requirements
@@ -65,7 +65,7 @@ export default function FinalRequirementsModal({
             projectFinalRequirements.sections.map((section) => (
               <div key={section.title} className="space-y-4">
                 <h3
-                  style={{ fontFamily: "Orbitron, sans-serif" }}
+                  style={{ fontFamily: "var(--font-display)" }}
                   className="text-lg md:text-xl font-semibold text-cyan-300 tracking-wide"
                 >
                   {section.title}

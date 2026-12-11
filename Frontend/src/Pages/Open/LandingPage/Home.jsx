@@ -52,7 +52,7 @@ function Home() {
     // 2) Web fonts can change element *widths* without changing page height
     //    (e.g. the Solution marquee length that drives the Problem pin duration).
     //    "loadingdone" fires every time a batch of fonts finishes - unlike fonts.ready,
-    //    which may already be resolved before Orbitron has even started downloading.
+    //    which may already be resolved before custom web fonts finish downloading.
     document.fonts?.addEventListener("loadingdone", scheduleResync);
     document.fonts?.ready.then(scheduleResync);
     window.addEventListener("load", scheduleResync);

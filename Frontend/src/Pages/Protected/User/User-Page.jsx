@@ -11,7 +11,7 @@ export default function UserPage() {
     <div className="min-h-screen w-full flex items-center justify-center px-6 flex-col gap-8">
       <h1
         className="text-white text-7xl uppercase font-bold"
-        style={{ fontFamily: "Orbitron, sans-serif" }}
+        style={{ fontFamily: "var(--font-display)" }}
       >
         Create <span className="text-cyan-300">Project</span>
       </h1>

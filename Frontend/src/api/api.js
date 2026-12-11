@@ -49,7 +49,7 @@ export const authApi = axios.create({
 });
 authApi.interceptors.request.use(attachAuthToken);
 
-// Core Platform Service client (port 8003: projects, users, LiveKit)
+// Core Platform Service client (port 8003: projects, users)
 export const coreApi = axios.create({
   baseURL: CORE_API_BASE_URL,
   headers: {

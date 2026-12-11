@@ -89,7 +89,7 @@ export default function UploadModal({ onClose, projectId, onSubmit }) {
           <div>
             <h2
               className="text-2xl font-bold uppercase tracking-wide text-white"
-              style={{ fontFamily: "Orbitron, sans-serif" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               Upload <span className="text-cyan-300">File</span>
             </h2>

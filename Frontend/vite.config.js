@@ -22,7 +22,6 @@ export default defineConfig({
       // Core Platform Service (port 8003)
       '/projects': { target: CORE_SERVICE_TARGET, changeOrigin: true },
       '/users':    { target: CORE_SERVICE_TARGET, changeOrigin: true },
-      '/test/':    { target: CORE_SERVICE_TARGET, changeOrigin: true },
 
       // Notification Service (port 8004)
       '/notifications': { target: NOTIFICATION_SERVICE_TARGET, changeOrigin: true },
@@ -33,7 +32,6 @@ export default defineConfig({
       '/refine-reqs':          { target: REQUIREMENTS_AGENT_TARGET, changeOrigin: true },
       '/approve-reqs':         { target: REQUIREMENTS_AGENT_TARGET, changeOrigin: true },
       '/extract-requirements': { target: REQUIREMENTS_AGENT_TARGET, changeOrigin: true },
-      '/live-meeting':         { target: REQUIREMENTS_AGENT_TARGET, changeOrigin: true },
       '/meetings':             { target: REQUIREMENTS_AGENT_TARGET, changeOrigin: true },
     },
   },
