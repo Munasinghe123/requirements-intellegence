@@ -121,7 +121,7 @@ export default function ProblemStatement({ className }) {
   return (
     <section
       ref={sectionRef}
-      className={`relative ${className || ""} -mt-px z-10 flex min-h-[115vh] w-full flex-col justify-between gap-12 sm:gap-16 overflow-hidden bg-[#04070E] pt-20 sm:pt-24 pb-8 text-white`}
+      className={`relative ${className || ""} -mt-px z-10 flex min-h-[115vh] w-full flex-col justify-between gap-12 sm:gap-16 overflow-hidden bg-[#04070E] pt-12 sm:pt-14 pb-6 text-white`}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div
@@ -138,15 +138,18 @@ export default function ProblemStatement({ className }) {
           ref={headingRef}
           className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 lg:gap-12"
         >
-          <h2
-            className="text-3xl sm:text-4xl xl:text-5xl font-bold text-left leading-[1.15] tracking-tight text-white"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Software Doesn&apos;t Fail In{" "}
-            <span className="text-cyan-300">Code.</span>
-            <br />
-            It Fails In <span className="text-cyan-300">Requirements</span>
-          </h2>
+          <div className="flex flex-col gap-3">
+            <h3 className="text-xs text-white/60">The problem</h3>
+            <h2
+              className="text-3xl sm:text-4xl xl:text-5xl font-bold text-left leading-[1.15] tracking-tight text-white"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Software Doesn&apos;t Fail In{" "}
+              <span className="text-cyan-300">Code</span>
+              <br />
+              It Fails In <span className="text-cyan-300">Requirements</span>
+            </h2>
+          </div>
 
           <p
             className="max-w-md  pl-5 text-sm sm:text-base leading-relaxed text-slate-300/90"
@@ -159,7 +162,7 @@ export default function ProblemStatement({ className }) {
 
         <div
           ref={gridRef}
-          className="mt-12 lg:mt-14 grid grid-cols-1 lg:grid-cols-[1fr_1.55fr_1fr] gap-4 lg:gap-5 lg:h-[460px] xl:h-[500px]"
+          className="mt-12 lg:mt-14 grid grid-cols-1 lg:grid-cols-[1fr_1.55fr_1fr] gap-4 lg:gap-5 lg:h-[calc(100vh-4rem)] lg:min-h-[600px]"
         >
           <article
             ref={card1Ref}

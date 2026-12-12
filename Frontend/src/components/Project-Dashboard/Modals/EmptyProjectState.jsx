@@ -19,7 +19,7 @@ export default function EmptyProjectState({ onCreateProject }) {
       <button
         type="button"
         onClick={onCreateProject}
-        className="flex items-center gap-2 rounded-full border border-cyan-400/60 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(34,211,238,0.4)] transition duration-300 cursor-pointer"
+        className="flex items-center gap-2 rounded-full border border-cyan-400/60 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 px-7 py-3.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(34,211,238,0.4)] transition duration-300 cursor-pointer"
       >
         <Plus size={16} />
         Create Project

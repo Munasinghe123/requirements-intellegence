@@ -120,7 +120,7 @@ function UploadAudio() {
             <button
               onClick={handleUpload}
               disabled={!file || loading}
-              className={`w-full mt-6 py-3.5 rounded-xl font-bold uppercase tracking-wider text-xs transition flex items-center justify-center gap-2
+              className={`w-full mt-6 py-3.5 rounded-xl font-bold text-xs transition flex items-center justify-center gap-2
                         ${
                           !file || loading
                             ? "bg-gray-700 text-gray-400 cursor-not-allowed"

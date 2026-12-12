@@ -74,7 +74,7 @@ export default function ActiveProjectCard({
                         <button
                           type="button"
                           onClick={onOpenViewRequirements}
-                          className="group relative flex w-[270px] justify-center items-center gap-3 cursor-pointer py-3.5 text-sm font-semibold uppercase tracking-[2px] text-cyan-300 rounded-full border border-cyan-400/60 bg-cyan-950/40 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-cyan-300 hover:text-white hover:shadow-[0_0_25px_rgba(34,211,238,0.4)] active:scale-95"
+                          className="group relative flex w-[270px] justify-center items-center gap-3 cursor-pointer py-3.5 text-sm font-semibold text-cyan-300 rounded-full border border-cyan-400/60 bg-cyan-950/40 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-cyan-300 hover:text-white hover:shadow-[0_0_25px_rgba(34,211,238,0.4)] active:scale-95"
                         >
                           <FileText
                             size={18}
@@ -89,7 +89,7 @@ export default function ActiveProjectCard({
                       <button
                         type="button"
                         onClick={onOpenViewRequirements}
-                        className="group relative flex w-[270px] justify-center items-center gap-3 cursor-pointer py-3.5 text-sm font-semibold uppercase tracking-[2px] text-cyan-300 rounded-full border border-cyan-400/60 bg-cyan-950/40 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-cyan-300 hover:text-white hover:shadow-[0_0_25px_rgba(34,211,238,0.4)] active:scale-95"
+                        className="group relative flex w-[270px] justify-center items-center gap-3 cursor-pointer py-3.5 text-sm font-semibold text-cyan-300 rounded-full border border-cyan-400/60 bg-cyan-950/40 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-cyan-300 hover:text-white hover:shadow-[0_0_25px_rgba(34,211,238,0.4)] active:scale-95"
                       >
                         <FileText
                           size={18}
@@ -102,14 +102,14 @@ export default function ActiveProjectCard({
                     <button
                       onClick={onStartAnalysis}
                       type="button"
-                      className="group relative mt-6 flex w-fit items-center gap-3 cursor-pointer px-6 py-3.5 text-sm font-medium uppercase tracking-[2px] text-white rounded-full border border-cyan-400/60 bg-black backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-cyan-200 hover:shadow-[0_0_25px_rgba(34,211,238,0.5)] active:scale-95"
+                      className="group relative mt-6 flex w-fit items-center gap-3 cursor-pointer px-6 py-3.5 text-sm font-medium text-white rounded-full border border-cyan-400/60 bg-black backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-cyan-200 hover:shadow-[0_0_25px_rgba(34,211,238,0.5)] active:scale-95"
                     >
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent" />
                       <Rocket
                         size={17}
                         className="relative z-10 text-cyan-300 group-hover:text-white transition-colors"
                       />
-                      <span className="relative z-10 font-semibold tracking-[2px]">
+                      <span className="relative z-10 font-semibold">
                         Start Analysis
                       </span>
                     </button>
@@ -146,7 +146,7 @@ export default function ActiveProjectCard({
                       <button
                         type="button"
                         onClick={onOpenClientReview}
-                        className="flex w-fit items-center gap-3 rounded-full border border-cyan-400/60 bg-black px-6 py-3.5 text-sm font-medium uppercase tracking-[2px] text-cyan-300 transition-all duration-300 hover:border-cyan-200 hover:text-white hover:shadow-[0_0_20px_rgba(34,211,238,0.4)] cursor-pointer"
+                        className="flex w-fit items-center gap-3 rounded-full border border-cyan-400/60 bg-black px-6 py-3.5 text-sm font-medium text-cyan-300 transition-all duration-300 hover:border-cyan-200 hover:text-white hover:shadow-[0_0_20px_rgba(34,211,238,0.4)] cursor-pointer"
                       >
                         Review Requirements
                       </button>

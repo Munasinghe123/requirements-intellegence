@@ -7,6 +7,7 @@ import Header from "./components/Header";
 import RequirementReview from "./Pages/Protected/Dashboard/RequirementReview";
 import SignUp from "./Pages/Open/SignUp";
 import CaseStudies from "./Pages/Open/CaseStudies/CaseStudies";
+import Resources from "./Pages/Open/Resources/Resources";
 import About from "./Pages/Open/About/About";
 import ProjectDashboard from "./Pages/Protected/Dashboard/Project-Dashboard";
 import UserPage from "./Pages/Protected/User/User-Page";
@@ -53,6 +54,7 @@ function AppLayout() {
           <Route path="/signup"  element={<SignUp />} />
           <Route path="/get-started" element={<SignUp />} />
           <Route path="/case-studies" element={<CaseStudies />} />
+          <Route path="/resources" element={<Resources />} />
           <Route path="/about" element={<About />} />
 
           <Route path="/user"                         element={<UserPage />} />

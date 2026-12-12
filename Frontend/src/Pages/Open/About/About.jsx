@@ -2,7 +2,12 @@ import React, { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AboutHero from "./AboutHero";
-import AboutContent from "./AboutContent";
+import AboutStory from "./AboutStory";
+import AboutMissionVision from "./AboutMissionVision";
+import AboutOriginStory from "./AboutOriginStory";
+import AboutDeveloper from "./AboutDeveloper";
+import JoinUs from "../LandingPage/JoinUs";
+
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -43,10 +48,14 @@ export default function About() {
   return (
     <main
       ref={pageRef}
-      className="min-h-screen border-b border-white/30 rounded-b-4xl w-full bg-[#04070E] text-white overflow-hidden"
+      className="min-h-screen w-full bg-[#04070E] text-white overflow-x-clip"
     >
       <AboutHero onExploreClick={scrollToContent} />
-      <AboutContent contentRef={contentRef} />
+      <AboutStory sectionRef={contentRef} />
+      <AboutMissionVision />
+      <AboutOriginStory />
+      <AboutDeveloper />
+      <JoinUs />
     </main>
   );
 }

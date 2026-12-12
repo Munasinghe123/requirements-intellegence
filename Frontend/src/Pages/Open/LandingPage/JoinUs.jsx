@@ -82,7 +82,6 @@ function JoinUs({ className }) {
           "radial-gradient(ellipse 70% 65% at 78% 36%, #072F3D 0%, #041922 42%, #02080E 75%, #000000 100%)",
       }}
     >
-      {/* Full-screen backdrop image */}
       <img
         src={joinUsImg}
         alt=""
@@ -90,13 +89,11 @@ function JoinUs({ className }) {
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center brightness-[0.68] saturate-[0.78] contrast-[1.08]"
       />
 
-      {/* Same vertical gradient overlay used in the hero sections */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-[#02080E]/70 via-[#041922]/45 to-[#04070E]/90"
       />
 
-      {/* Seamless top & bottom dark vignettes */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-32 bg-gradient-to-b from-[#04070E] via-[#04070E]/60 to-transparent"
@@ -106,25 +103,27 @@ function JoinUs({ className }) {
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-44 bg-gradient-to-t from-[#04070E] via-[#04070E]/70 to-transparent"
       />
 
-      {/* Left-aligned content */}
       <div className="relative z-10 w-full px-6 lg:px-30 pt-24 pb-14 sm:pb-18 lg:pb-20">
         <div className="max-w-3xl space-y-8">
           <div className="space-y-5">
-            <h2
-              ref={headingRef}
-              className="text-4xl sm:text-5xl xl:text-6xl font-bold leading-[1.12] tracking-tight text-white"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              <span className="block">Ready to Ship</span>
-              <span className="block">Requirements Without</span>
-              <span className="block text-cyan-300">The Guesswork?</span>
-            </h2>
+            <div className="flex flex-col gap-3">
+              
+              <h2
+                ref={headingRef}
+                className="text-4xl sm:text-5xl xl:text-6xl font-bold leading-[1.12] tracking-tight text-white"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                <span className="block">Ready to Ship</span>
+                <span className="block">Requirements Without</span>
+                <span className="block text-cyan-300">The Guesswork?</span>
+              </h2>
+            </div>
 
             <p
               ref={subtextRef}
               className="max-w-xl text-base sm:text-lg leading-relaxed text-slate-300/90"
             >
-              Try the workspace instantly as a guest, or sign up in seconds.
+              Try the workspace instantly as a guest, or sign up in seconds
             </p>
           </div>
 
@@ -136,7 +135,7 @@ function JoinUs({ className }) {
               <button
                 type="button"
                 onClick={() => navigate(decideRoute(user))}
-                className="w-full whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 active:scale-95 cursor-pointer"
+                className="w-full whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-black transition-all duration-300 hover:brightness-110 active:scale-95 cursor-pointer"
                 style={{
                   background:
                     "linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)",
@@ -150,7 +149,7 @@ function JoinUs({ className }) {
                 type="button"
                 onClick={handleGuestLogin}
                 disabled={guestLoading}
-                className="w-full whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 active:scale-95 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-black transition-all duration-300 hover:brightness-110 active:scale-95 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                 style={{
                   background:
                     "linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)",
@@ -158,7 +157,7 @@ function JoinUs({ className }) {
               >
                 <UserRound size={17} strokeWidth={2.5} />
                 <span>
-                  {guestLoading ? "Entering..." : "Continue as Guest"}
+                  {guestLoading ? "Entering..." : "Continue As Guest"}
                 </span>
               </button>
             )}
@@ -168,7 +167,7 @@ function JoinUs({ className }) {
               onClick={() =>
                 navigate("/signup", { state: { mode: "signup" } })
               }
-              className="w-full whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-black/45 px-7 py-3 text-sm font-semibold uppercase tracking-wide text-white/95 backdrop-blur-md transition-all duration-300 hover:border-white/40 hover:bg-black/65 hover:text-cyan-100 active:scale-95 cursor-pointer"
+              className="w-full whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-black/45 px-7 py-3 text-sm font-semibold text-white/95 backdrop-blur-md transition-all duration-300 hover:border-white/40 hover:bg-black/65 hover:text-cyan-100 active:scale-95 cursor-pointer"
             >
               <LogIn size={16} strokeWidth={2.5} />
               <span>Create New Account</span>

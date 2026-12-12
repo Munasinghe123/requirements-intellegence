@@ -5,17 +5,8 @@ import {
   HelpCircle,
   MessageSquareQuote,
   X,
-  LogIn,
-  UserRound,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-import toast from "react-hot-toast";
-import { authApi } from "../../../api/api";
-import { loginSuccess } from "../../../Redux/UserSlice";
-import { decideRoute } from "../../../components/DecideRoute";
 import { FILTERS } from "./caseStudiesData";
-import heroBgImg from "../../../Images/CaseStudies/hero-bg.jpeg";
 
 export default function CaseStudiesList({
   studiesRef,
@@ -24,12 +15,6 @@ export default function CaseStudiesList({
   filteredCases,
 }) {
   const [selectedCase, setSelectedCase] = useState(null);
-  const [guestLoading, setGuestLoading] = useState(false);
-
-  const navigate = useNavigate();
-  const dispatch = useDispatch();
-  const isAuthenticated = useSelector((state) => state.user.isAuthenticated);
-  const user = useSelector((state) => state.user.userInfo);
 
   useEffect(() => {
     if (!selectedCase) return;
@@ -40,39 +25,22 @@ export default function CaseStudiesList({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedCase]);
 
-  const handleGuestLogin = async () => {
-    if (guestLoading) return;
-    try {
-      setGuestLoading(true);
-      const response = await authApi.post("/auth/guest");
-      dispatch(loginSuccess(response.data));
-      toast.success("Signed in as Guest!");
-      navigate(decideRoute(response.data.user));
-    } catch (error) {
-      const message =
-        error.response?.data?.detail ||
-        error.response?.data?.error ||
-        "Unable to start guest session";
-      toast.error(message);
-    } finally {
-      setGuestLoading(false);
-    }
-  };
-
   return (
     <>
       <div
         ref={studiesRef}
-        className="w-full px-6 lg:px-30 pt-20 sm:pt-24 pb-24"
+        className="w-full px-6 lg:px-30 py-12 sm:py-14"
       >
-        {/* Filter bar */}
-        <div className="border-b border-white/[0.08] pb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-          <h2
-            className="text-xl sm:text-2xl font-bold tracking-tight text-white"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Domain <span className="text-cyan-300">Walkthroughs</span>
-          </h2>
+        <div className="border-b border-white/[0.08] pb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+          <div className="flex flex-col gap-2">
+          
+            <h2
+              className="text-3xl sm:text-4xl xl:text-5xl font-bold leading-[1.15] tracking-tight text-white"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Domain <span className="text-cyan-300">Walkthroughs</span>
+            </h2>
+          </div>
 
           <div className="flex flex-wrap items-center sm:justify-end gap-2 sm:gap-3 shrink-0">
             {FILTERS.map((filter) => {
@@ -95,13 +63,12 @@ export default function CaseStudiesList({
           </div>
         </div>
 
-        {/* Full-bleed cinematic case study cards */}
-        <div className="mt-14 space-y-8">
+        <div className="mt-12 lg:mt-14 space-y-6 lg:space-y-8">
           {filteredCases.map((item) => (
             <article
               key={item.id}
               onClick={() => setSelectedCase(item)}
-              className="cs-reveal group relative min-h-[460px] xl:min-h-[520px] w-full overflow-hidden rounded-[28px] border border-white/[0.09] bg-[#060B14] flex flex-col justify-between p-7 sm:p-10 xl:p-12 cursor-pointer transition-colors duration-300 hover:border-white/25"
+              className="cs-reveal group relative min-h-[480px] lg:h-[calc(100vh-4rem)] lg:min-h-[600px] w-full overflow-hidden rounded-[28px] border border-white/[0.09] bg-[#060B14] flex flex-col justify-between p-6 sm:p-8 xl:p-10 cursor-pointer transition-colors duration-300 hover:border-white/25"
             >
               <img
                 src={item.image}
@@ -118,7 +85,6 @@ export default function CaseStudiesList({
                 className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#04070E]/85 via-[#04070E]/30 to-transparent"
               />
 
-              {/* Top metadata */}
               <div className="relative z-10 flex items-center justify-between gap-4">
                 <div className="inline-flex items-center gap-3">
                   <span
@@ -138,7 +104,6 @@ export default function CaseStudiesList({
                 </span>
               </div>
 
-              {/* Bottom editorial copy + arrow */}
               <div className="relative z-10 mt-auto flex items-end justify-between gap-6 pt-16">
                 <div className="max-w-2xl">
                   <h2
@@ -165,89 +130,8 @@ export default function CaseStudiesList({
             </article>
           ))}
         </div>
-
-        {/* Architectural closing CTA bookending the Hero */}
-        <section
-          className="relative mt-24 overflow-hidden rounded-[28px] border border-white/[0.1] bg-[#050912] p-8 sm:p-12 xl:p-16"
-          style={{
-            backgroundImage:
-              "radial-gradient(ellipse 65% 85% at 88% 50%, #072F3D 0%, #04161F 46%, #050912 100%)",
-          }}
-        >
-          <img
-            src={heroBgImg}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center grayscale opacity-[0.12] brightness-75 contrast-110 blur-[1px]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#04070E]/90 via-[#04070E]/65 to-transparent"
-          />
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-8">
-              <h2
-                className="text-3xl sm:text-5xl xl:text-[54px] font-bold leading-[1.08] tracking-tight text-white"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Run ReqIntel <br/> On Your{" "}
-                <span className="text-cyan-300">Next Call.</span>
-              </h2>
-            </div>
-
-            <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-center">
-              <div className="flex flex-col items-stretch gap-3 w-full sm:w-56">
-                {isAuthenticated ? (
-                  <button
-                    type="button"
-                    onClick={() => navigate(decideRoute(user))}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 active:scale-95 cursor-pointer"
-                    style={{
-                      background:
-                        "linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)",
-                    }}
-                  >
-                    <UserRound size={16} strokeWidth={2.5} />
-                    <span>Open Dashboard</span>
-                  </button>
-                ) : (
-                  <>
-                    <button
-                      type="button"
-                      onClick={handleGuestLogin}
-                      disabled={guestLoading}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
-                      style={{
-                        background:
-                          "linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)",
-                      }}
-                    >
-                      <UserRound size={16} strokeWidth={2.5} />
-                      <span>
-                        {guestLoading ? "Entering..." : "Try as Guest"}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        navigate("/signup", { state: { mode: "signup" } })
-                      }
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-black/40 px-7 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wide text-white backdrop-blur-md transition-all duration-300 hover:border-white/45 hover:bg-white/[0.08] active:scale-95 cursor-pointer"
-                    >
-                      <LogIn size={16} strokeWidth={2.5} />
-                      <span>Sign Up</span>
-                    </button>
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
       </div>
 
-      {/* Editorial Breakdown Modal */}
       {selectedCase && (
         <div
           role="dialog"
@@ -260,7 +144,6 @@ export default function CaseStudiesList({
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-scrollbar rounded-[26px] border border-white/15 bg-[#070C17] text-white shadow-[0_32px_100px_rgba(0,0,0,0.9)]"
           >
-            {/* Modal hero banner */}
             <div className="relative h-48 sm:h-56 w-full overflow-hidden">
               <img
                 src={selectedCase.image}
@@ -296,7 +179,6 @@ export default function CaseStudiesList({
               </div>
             </div>
 
-            {/* Modal body: clean 3-stage artifact flow */}
             <div className="p-6 sm:p-8 space-y-6">
               <div>
                 <h4 className="text-[11px] font-semibold tracking-[0.2em] text-slate-500">
