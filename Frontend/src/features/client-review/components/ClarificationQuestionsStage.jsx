@@ -150,12 +150,12 @@ export default function ClarificationQuestionsStage({
           onClick={onBackToReview}
           className="px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-semibold transition cursor-pointer"
         >
-          Back to Review
+          Back To Review
         </button>
         <button
           onClick={onSubmitAnswers}
           disabled={loading}
-          className="flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-500 to-emerald-600 hover:from-amber-400 hover:to-emerald-500 text-white font-bold text-xs uppercase tracking-wider shadow-[0_0_25px_rgba(245,158,11,0.4)] transition duration-300 cursor-pointer disabled:opacity-50"
+          className="flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-500 to-emerald-600 hover:from-amber-400 hover:to-emerald-500 text-white font-bold text-xs shadow-[0_0_25px_rgba(245,158,11,0.4)] transition duration-300 cursor-pointer disabled:opacity-50"
         >
           {loading ? (
             <>

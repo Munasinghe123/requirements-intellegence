@@ -362,7 +362,7 @@ export default function CreateProjectModal({ isOpen = true, onClose, onCreated }
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="px-5 py-2.5 rounded-full border border-white/10 text-xs font-semibold uppercase tracking-wider text-gray-300 hover:text-white hover:bg-white/5 transition cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-full border border-white/10 text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/5 transition cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
@@ -372,7 +372,7 @@ export default function CreateProjectModal({ isOpen = true, onClose, onCreated }
             type="button"
             onClick={handleCreate}
             disabled={submitting}
-            className="flex items-center gap-2 rounded-full border border-cyan-400/60 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(34,211,238,0.4)] transition duration-300 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 rounded-full border border-cyan-400/60 bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-500 hover:to-cyan-400 px-6 py-2.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(34,211,238,0.4)] transition duration-300 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {submitting ? (
               <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />

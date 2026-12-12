@@ -101,7 +101,7 @@ export default function FAQ({ className }) {
   return (
     <section
       ref={sectionRef}
-      className={`relative ${className || ""} z-10 w-full overflow-hidden bg-[#04070E] py-20 sm:py-24 text-white`}
+      className={`relative ${className || ""} z-10 w-full overflow-hidden bg-[#04070E] py-12 sm:py-14 text-white`}
     >
       <div className="relative z-10 w-full px-6 lg:px-30">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-stretch">
@@ -132,15 +132,15 @@ export default function FAQ({ className }) {
               }}
             />
 
-            <div className="relative z-10">
+            <div className="relative z-10 flex flex-col gap-3">
+              <h3 className="text-xs text-white/60">FAQ</h3>
               <h2
                 className="text-3xl sm:text-4xl xl:text-5xl font-bold leading-[1.15] tracking-tight text-white"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Frequently Asked{" "}
-                <span className="text-cyan-300">Questions</span>
+                Quick{" "}
+                <span className="text-cyan-300">Answers</span>
               </h2>
-             
             </div>
           </div>
 

@@ -6,6 +6,12 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
   body {
     background: #05050f;
     margin: 0;
@@ -15,6 +21,7 @@
   #root {
     background: transparent;
     margin: 0;
+    overflow-x: clip;
   }
 }
 
@@ -25,8 +32,7 @@
   padding: 0.7em 2em;
   font-size: 15px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  text-transform: capitalize;
   border: none;
   cursor: pointer;
   color: #000;
@@ -75,6 +81,39 @@
   transition: all 0.2s ease;
   border: none;
   cursor: pointer;
+}
+
+/* Global browser scrollbar matching .custom-scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.4) rgba(7, 21, 27, 0.5);
+}
+
+html::-webkit-scrollbar,
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+html::-webkit-scrollbar-track,
+::-webkit-scrollbar-track {
+  background: rgba(7, 21, 27, 0.5);
+  border-radius: 8px;
+}
+
+html::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.35);
+  border-radius: 8px;
+  border: 1px solid rgba(34, 211, 238, 0.2);
+  box-shadow: 0 0 6px rgba(34, 211, 238, 0.2);
+  transition: all 0.2s ease;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.65);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.4);
 }
 
 /* Custom UI scrollbar matching cyan cyber theme */

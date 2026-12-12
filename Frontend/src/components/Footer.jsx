@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Mail, ArrowUp } from "lucide-react";
-import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+import {  FaLinkedin, FaXTwitter } from "react-icons/fa6";
 
 const FOOTER_LINKS = [
   
@@ -19,11 +19,7 @@ function Footer() {
           <Link
             to="/"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-2 rounded-full px-6 py-2 text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_20px_rgba(34,211,238,0.55)] active:scale-95 cursor-pointer w-fit"
-            style={{
-              background:
-                "linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)",
-            }}
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/45 px-6 py-2 text-sm font-semibold text-white/95 backdrop-blur-md transition-all duration-300 hover:border-white/40 hover:bg-black/65 hover:text-cyan-100 active:scale-95 cursor-pointer w-fit"
           >
             <ArrowUp size={16} strokeWidth={2.5} />
             <span>Home</span>
@@ -42,15 +38,7 @@ function Footer() {
 
         <div className="flex flex-col sm:items-end gap-3">
           <div className="flex items-center gap-5">
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="text-xl text-white/90 hover:text-cyan-300 hover:scale-110 transition-all"
-            >
-              <FaGithub />
-            </a>
+            
             <a
               href="https://linkedin.com"
               target="_blank"

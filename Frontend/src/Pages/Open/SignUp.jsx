@@ -119,7 +119,6 @@ export default function SignUp() {
 
   return (
     <section className="min-h-screen lg:h-screen w-full bg-black text-white grid grid-cols-1 lg:grid-cols-6 overflow-hidden">
-      {/* Left 4 columns: supporting image + editorial text */}
       <div className="hidden lg:block lg:col-span-4 p-4 xl:p-6">
         <div
           className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[28px] border border-white/10 bg-[#03060B] p-10 xl:p-14"
@@ -167,17 +166,15 @@ export default function SignUp() {
               style={{ fontFamily: "var(--font-display)" }}
             >
               {isLogin
-                ? "Enter your credentials to open your workspace."
+                ? "Enter your credentials to open your workspace"
                 : "Get started with ReqIntel in seconds"}
             </h1>
           </div>
         </div>
       </div>
 
-      {/* Right 2 columns: auth form */}
       <div className="lg:col-span-2 flex flex-col justify-center bg-black px-7 py-12 sm:px-12 lg:px-9 xl:px-12 overflow-y-auto">
         <div className="mx-auto w-full max-w-sm">
-          {/* Mobile header */}
           <div className="mb-8 flex items-center justify-between lg:hidden">
             <Link to="/">
               <img src={logo} alt="ReqIntel" className="h-8 w-auto" />
@@ -289,7 +286,7 @@ export default function SignUp() {
             <button
               type="submit"
               disabled={isSubmitting || guestLoading}
-              className="mt-2 inline-flex w-full items-center justify-center rounded-full py-3 text-sm font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:brightness-110 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+              className="mt-2 inline-flex w-full items-center justify-center rounded-full py-3 text-sm font-semibold text-black transition-all duration-300 hover:brightness-110 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               style={{
                 background:
                   "linear-gradient(90deg, #FFFFFF 0%, #B8F6FF 20%, #2DDCFF 50%, #139DAF 80%)",
@@ -297,8 +294,8 @@ export default function SignUp() {
             >
               {isSubmitting
                 ? isLogin
-                  ? "Signing in..."
-                  : "Creating account..."
+                  ? "Signing In..."
+                  : "Creating Account..."
                 : isLogin
                   ? "Sign In"
                   : "Sign Up"}
@@ -317,24 +314,24 @@ export default function SignUp() {
             <button
               type="button"
               onClick={() => toast("Google OAuth is not configured yet.")}
-              className="flex w-full items-center justify-center gap-2.5 rounded-full border border-white/20 bg-[#040912]/90 py-2.5 text-xs sm:text-sm font-semibold uppercase tracking-wide text-white/95 transition-all duration-300 hover:border-white/40 hover:bg-[#071624] hover:text-cyan-100 active:scale-95 cursor-pointer"
+              className="flex w-full items-center justify-center gap-2.5 rounded-full border border-white/20 bg-[#040912]/90 py-2.5 text-xs sm:text-sm font-semibold text-white/95 transition-all duration-300 hover:border-white/40 hover:bg-[#071624] hover:text-cyan-100 active:scale-95 cursor-pointer"
             >
               <img
                 src={googleIcon}
                 alt="Google"
                 className="h-4 w-4 object-contain"
               />
-              <span>Continue with Google</span>
+              <span>Continue With Google</span>
             </button>
 
             <button
               type="button"
               onClick={handleGuestLogin}
               disabled={guestLoading || isSubmitting}
-              className="flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-transparent py-2.5 text-xs sm:text-sm font-semibold uppercase tracking-wide text-slate-300 transition-all duration-300 hover:border-white/40 hover:bg-[#071624] hover:text-cyan-100 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-transparent py-2.5 text-xs sm:text-sm font-semibold text-slate-300 transition-all duration-300 hover:border-white/40 hover:bg-[#071624] hover:text-cyan-100 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
             >
               <UserRound size={15} />
-              <span>{guestLoading ? "Entering..." : "Try as Guest"}</span>
+              <span>{guestLoading ? "Entering..." : "Try As Guest"}</span>
             </button>
           </div>
 
@@ -345,7 +342,7 @@ export default function SignUp() {
               onClick={() => switchMode(isLogin ? "signup" : "login")}
               className="font-semibold text-cyan-300 hover:text-cyan-200 transition-colors cursor-pointer"
             >
-              {isLogin ? "Sign up" : "Sign in"}
+              {isLogin ? "Sign Up" : "Sign In"}
             </button>
           </p>
         </div>

@@ -47,7 +47,7 @@ export default function UserPage() {
               <button
                 type="button"
                 onClick={() => setIsCreateModalOpen(true)}
-                className="flex items-center gap-2 rounded-full border border-cyan-400/60 bg-cyan-600/80 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(34,211,238,0.4)] transition duration-300 hover:bg-cyan-500 cursor-pointer"
+                className="flex items-center gap-2 rounded-full border border-cyan-400/60 bg-cyan-600/80 px-6 py-3.5 text-xs font-bold text-white shadow-[0_0_20px_rgba(34,211,238,0.4)] transition duration-300 hover:bg-cyan-500 cursor-pointer"
               >
                 <Rocket size={16} />
                 Create Project

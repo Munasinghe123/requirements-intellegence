@@ -179,7 +179,7 @@ export default function Features({ className }) {
   return (
     <section
       ref={sectionRef}
-      className={`relative ${className || ""} z-10 w-full overflow-hidden bg-[#04070E] py-20 sm:py-24 lg:h-screen lg:py-8 lg:flex lg:flex-col lg:justify-center text-white`}
+      className={`relative ${className || ""} z-10 w-full overflow-hidden bg-[#04070E] py-12 sm:py-14 lg:h-screen lg:py-6 lg:flex lg:flex-col lg:justify-center text-white`}
     >
       <div
         className="relative z-[1] -translate-y-3 w-full select-none pointer-events-none text-center"
@@ -209,7 +209,7 @@ export default function Features({ className }) {
 
       <div className="relative z-10 -mt-[4.5vw] sm:-mt-[5vw] lg:-mt-[4.2vw] w-full px-6 lg:px-30">
         <div
-          className="hidden lg:block h-[min(64vh,460px)] xl:h-[min(66vh,500px)] mb-6 xl:mb-8 w-full"
+          className="hidden lg:block h-[68vh] xl:h-[70vh] mb-5 xl:mb-6 w-full"
           style={{ perspective: "1600px" }}
         >
           <div

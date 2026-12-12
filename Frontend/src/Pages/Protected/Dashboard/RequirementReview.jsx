@@ -317,7 +317,7 @@ export default function RequirementReview() {
           <div className="flex items-center gap-4 w-full sm:w-auto">
             <button
               onClick={() => setFeedBackModal(true)}
-              className="flex-1 sm:flex-none px-6 py-3 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 rounded-full font-semibold text-xs uppercase tracking-wider transition duration-300 cursor-pointer"
+              className="flex-1 sm:flex-none px-6 py-3 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 rounded-full font-semibold text-xs transition duration-300 cursor-pointer"
             >
               Refine Requirements
             </button>
@@ -325,7 +325,7 @@ export default function RequirementReview() {
             <button
               onClick={handleApprove}
               disabled={loading}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-8 py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white border border-cyan-300/40 rounded-full font-bold text-xs uppercase tracking-wider shadow-[0_0_25px_rgba(34,211,238,0.4)] transition duration-300 active:scale-95 cursor-pointer disabled:opacity-50"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-8 py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white border border-cyan-300/40 rounded-full font-bold text-xs shadow-[0_0_25px_rgba(34,211,238,0.4)] transition duration-300 active:scale-95 cursor-pointer disabled:opacity-50"
             >
               <CheckCircle2 size={16} />
               {loading ? "Approving..." : "Approve Requirements"}
@@ -360,14 +360,14 @@ export default function RequirementReview() {
             <div className="flex justify-end gap-3 pt-2">
               <button
                 onClick={() => setFeedBackModal(false)}
-                className="px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-gray-400 border border-white/10 rounded-full hover:bg-white/5 transition cursor-pointer"
+                className="px-5 py-2.5 text-xs font-semibold text-gray-400 border border-white/10 rounded-full hover:bg-white/5 transition cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 onClick={handleRefine}
                 disabled={loading}
-                className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white bg-cyan-600 hover:bg-cyan-500 rounded-full shadow-lg transition disabled:opacity-50 cursor-pointer"
+                className="px-6 py-2.5 text-xs font-semibold text-white bg-cyan-600 hover:bg-cyan-500 rounded-full shadow-lg transition disabled:opacity-50 cursor-pointer"
               >
                 {loading ? "Refining..." : "Submit Refinements"}
               </button>

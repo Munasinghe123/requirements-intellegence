@@ -20,15 +20,15 @@ export default function ReviewCompletedStage({ finishing, onGoToDashboard }) {
         <button
           onClick={onGoToDashboard}
           disabled={finishing}
-          className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs uppercase tracking-wider transition cursor-pointer shadow-lg disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition cursor-pointer shadow-lg disabled:opacity-50"
         >
           {finishing ? (
             <>
               <div className="animate-spin h-3.5 w-3.5 border-2 border-white border-t-transparent rounded-full" />
-              <span>Returning to Dashboard...</span>
+              <span>Returning To Dashboard...</span>
             </>
           ) : (
-            <span>Return to Dashboard</span>
+            <span>Return To Dashboard</span>
           )}
         </button>
       </div>

@@ -14,7 +14,7 @@ const STEPS = [
     number: "01",
     title: "Capture Conversations",
     description:
-      "Upload recorded discovery calls, voice memos, and raw specification documents into one shared workspace — no more digging across scattered emails and folders.",
+      "Upload recorded discovery calls, voice memos, and raw specification documents into one shared workspace - no more digging across scattered emails and folders.",
     image: captureConversationsImg,
   },
   {
@@ -35,7 +35,7 @@ const STEPS = [
     number: "04",
     title: "Review & Sign Off",
     description:
-      "Stakeholders review, refine, version, and approve every requirement upfront — locking a clean, signed-off specification before engineering writes a single line of code.",
+      "Stakeholders review, refine, version, and approve every requirement upfront - locking a clean, signed-off specification before engineering writes a single line of code.",
     image: clientReviewImg,
   },
 ];
@@ -96,17 +96,20 @@ export default function HowItWorks({ className }) {
   return (
     <section
       ref={sectionRef}
-      className={`relative ${className || ""} z-10 w-full overflow-x-clip bg-[#04070E] py-20 sm:py-24 text-white`}
+      className={`relative ${className || ""} z-10 w-full overflow-x-clip bg-[#04070E] py-12 sm:py-14 text-white`}
     >
       <div className="relative z-10 w-full px-6 lg:px-30">
         <div className="mb-8 lg:mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 text-left">
-          <h2
-            className="text-3xl sm:text-4xl xl:text-5xl font-bold leading-[1.15] tracking-tight text-white"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Four Steps To <br />
-            <span className="text-cyan-300">Clear Specs</span>
-          </h2>
+          <div className="flex flex-col gap-3">
+            <h3 className="text-xs text-white/60">How it works</h3>
+            <h2
+              className="text-3xl sm:text-4xl xl:text-5xl font-bold leading-[1.15] tracking-tight text-white"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Four Steps To <br />
+              <span className="text-cyan-300">Clear Specs</span>
+            </h2>
+          </div>
 
           <p
             className="text-xs sm:text-sm font-semibold  tracking-[0.24em] text-slate-300/90"
@@ -116,20 +119,18 @@ export default function HowItWorks({ className }) {
           </p>
         </div>
 
-        {/* Sticky Stacked Editorial Rows */}
-        <div className="relative space-y-10 lg:space-y-14">
+        <div className="relative flex flex-col gap-12 lg:gap-16 pb-12">
           {STEPS.map((step, idx) => (
             <article
               key={step.number}
-              className="sticky grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch"
+              className="sticky grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch bg-[#04070E]"
               style={{
-                top: `${88 + idx * 68}px`,
+                top: "88px",
                 zIndex: idx + 1,
               }}
             >
-              {/* Left Side: Clean rounded photo (previous photo peeks above rounded top corners) */}
               <div className="lg:col-span-6">
-                <div className="relative h-[260px] sm:h-[340px] lg:h-[400px] xl:h-[440px] w-full overflow-hidden rounded-2xl bg-[#070C17] shadow-[0_-10px_30px_rgba(0,0,0,0.45)]">
+                <div className="relative h-[280px] sm:h-[360px] lg:h-[calc(100vh-7.5rem)] lg:min-h-[540px] w-full overflow-hidden rounded-2xl bg-[#070C17] shadow-[0_-10px_30px_rgba(0,0,0,0.45)]">
                   <img
                     src={step.image}
                     alt={step.title}
@@ -146,35 +147,33 @@ export default function HowItWorks({ className }) {
                 </div>
               </div>
 
-              {/* Right Side: Solid backdrop panel so each step cleanly masks the previous description while leaving its title row visible */}
-              <div className="lg:col-span-6 bg-[#04070E] border-t border-white/15 pt-4 pb-8">
-                <div className="flex items-start gap-2.5">
-                  <span
-                    className="mt-1 text-xs font-bold tracking-wider text-cyan-300"
-                    style={{ fontFamily: "var(--font-display)" }}
-                  >
-                    {step.number}
-                  </span>
-                  <h3
-                    className="text-2xl sm:text-3xl xl:text-[32px] font-bold leading-[1.18] tracking-tight text-white"
-                    style={{ fontFamily: "var(--font-display)" }}
-                  >
-                    {step.title}
-                  </h3>
-                </div>
+              <div className="relative overflow-hidden lg:col-span-6 bg-[#04070E] border-t border-white/15 pt-4 pb-8">
+                <h3
+                  className="relative z-10 text-2xl sm:text-3xl xl:text-[32px] font-bold leading-[1.18] tracking-tight text-white"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {step.title}
+                </h3>
 
                 <p
-                  className="mt-4 pl-7 text-sm sm:text-base leading-relaxed text-slate-400 max-w-lg"
+                  className="relative z-10 mt-4 text-sm sm:text-base leading-relaxed text-slate-400 max-w-lg"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
                   {step.description}
                 </p>
+
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none select-none absolute -bottom-4 right-0 z-0 text-[120px] sm:text-[150px] lg:text-[190px] xl:text-[220px] font-bold leading-none tracking-tighter bg-gradient-to-b from-cyan-100/[0.16] via-cyan-100/[0.08] to-cyan-200/[0.02] bg-clip-text text-transparent"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {step.number}
+                </span>
               </div>
             </article>
           ))}
         </div>
 
-        {/* Product Demo Video */}
         <div
           ref={videoWrapRef}
           className="mt-20 lg:mt-24 w-full origin-center overflow-hidden rounded-[24px] border border-white/10 bg-[#070C17] shadow-[0_24px_65px_rgba(0,0,0,0.75)] will-change-transform"

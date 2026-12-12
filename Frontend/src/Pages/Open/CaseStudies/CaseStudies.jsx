@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import { CASE_STUDIES } from "./caseStudiesData";
 import CaseStudiesHero from "./CaseStudiesHero";
 import CaseStudiesList from "./CaseStudiesList";
+import JoinUs from "../LandingPage/JoinUs";
 
 export default function CaseStudies() {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -44,7 +45,7 @@ export default function CaseStudies() {
   return (
     <main
       ref={pageRef}
-      className="min-h-screen border-b border-white/30 rounded-b-4xl w-full bg-[#04070E] text-white overflow-hidden"
+      className="min-h-screen w-full bg-[#04070E] text-white overflow-x-clip"
     >
       <CaseStudiesHero
         previewStudy={filteredCases[0] || CASE_STUDIES[0]}
@@ -57,6 +58,8 @@ export default function CaseStudies() {
         onFilterChange={setActiveFilter}
         filteredCases={filteredCases}
       />
+
+      <JoinUs />
     </main>
   );
 }

@@ -68,7 +68,7 @@ function Home() {
   }, []);
 
   return (
-    <div ref={rootRef}>
+    <div ref={rootRef} className="w-full overflow-x-clip">
       <div className="bg-[#04070E]">
         <div className="bg-[#0D1D30]">
           <Hero />

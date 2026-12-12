@@ -52,9 +52,9 @@ export function ProjectNotFoundState({ onBack }) {
       <button
         type="button"
         onClick={onBack}
-        className="px-5 py-2.5 rounded-full border border-cyan-400/40 bg-cyan-500/10 text-cyan-300 text-xs font-semibold uppercase tracking-wider hover:bg-cyan-500/20 transition cursor-pointer"
+        className="px-5 py-2.5 rounded-full border border-cyan-400/40 bg-cyan-500/10 text-cyan-300 text-xs font-semibold hover:bg-cyan-500/20 transition cursor-pointer"
       >
-        Back to Workspace
+        Back To Workspace
       </button>
     </div>
   );

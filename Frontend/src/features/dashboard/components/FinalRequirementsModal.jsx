@@ -102,7 +102,7 @@ export default function FinalRequirementsModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full border border-white/20 bg-white/5 hover:bg-white/10 px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-gray-300 hover:text-white transition cursor-pointer"
+            className="rounded-full border border-white/20 bg-white/5 hover:bg-white/10 px-6 py-2.5 text-xs font-semibold text-gray-300 hover:text-white transition cursor-pointer"
           >
             Close
           </button>

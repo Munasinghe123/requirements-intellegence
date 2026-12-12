@@ -341,7 +341,7 @@ export default function RequirementReviewList({
         <button
           onClick={handleSubmitReview}
           disabled={loading}
-          className="w-full md:w-auto flex items-center justify-center gap-2 px-10 py-3.5 rounded-full bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-bold text-xs uppercase tracking-wider shadow-[0_0_25px_rgba(34,211,238,0.4)] transition duration-300 cursor-pointer disabled:opacity-50"
+          className="w-full md:w-auto flex items-center justify-center gap-2 px-10 py-3.5 rounded-full bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-bold text-xs shadow-[0_0_25px_rgba(34,211,238,0.4)] transition duration-300 cursor-pointer disabled:opacity-50"
         >
           {loading ? (
             <>
